@@ -53,14 +53,21 @@ const b4Files = [
   'src/data/articles-b4-s4.json',
   'src/data/articles-b4-s5.json',
 ];
+const b5Files = [
+  'src/data/articles-b5-s1.json',
+  'src/data/articles-b5-s2.json',
+  'src/data/articles-b5-s3.json',
+  'src/data/articles-b5-s4.json',
+];
 const b2Articles = b2Files.flatMap((f) => readJson(f));
 const b3Articles = b3Files.flatMap((f) => readJson(f));
 const b4Articles = b4Files.flatMap((f) => readJson(f));
+const b5Articles = b5Files.flatMap((f) => readJson(f));
 const homeFaqs = readJson('src/data/home-faqs.json');
 const plan200 = JSON.parse(fs.readFileSync(plan200Path, 'utf-8'));
 
 const allEd = { ...ed1, ...ed2 };
-const articles = [...art1, ...art2, ...b2Articles, ...b3Articles, ...b4Articles];
+const articles = [...art1, ...art2, ...b2Articles, ...b3Articles, ...b4Articles, ...b5Articles];
 
 // 1. Counts
 assert(core.length === 20, `Expected 20 brands, got ${core.length}`);
@@ -68,7 +75,7 @@ assert(lock.rankings.length === 20, `Expected 20 rankings, got ${lock.rankings.l
 assert(hqt.plans.length === 10, `Expected 10 HQT plans, got ${hqt.plans.length}`);
 assert(plans.length === 78, `Expected 78 total plans, got ${plans.length}`);
 assert(Object.keys(allEd).length === 20, `Expected 20 editorial profiles, got ${Object.keys(allEd).length}`);
-assert(articles.length === 160, `Expected 160 published articles (10 + 50 + 50 + 50), got ${articles.length}`);
+assert(articles.length === 200, `Expected EXACTLY 200 published articles, got ${articles.length}`);
 assert(homeFaqs.length === 10, `Expected 10 home FAQs, got ${homeFaqs.length}`);
 assert(plan200.length === 200, `Expected 200 topic plan rows, got ${plan200.length}`);
 
@@ -104,7 +111,7 @@ const allFaqs = [
   ...Object.values(allEd).flatMap((e) => e.faqs || []),
   ...articles.flatMap((a) => a.faqs || []),
 ];
-assert(allFaqs.length === 1810, `Expected 1810 total FAQs (10+200+1600), got ${allFaqs.length}`);
+assert(allFaqs.length === 2210, `Expected 2210 total FAQs (10+200+2000), got ${allFaqs.length}`);
 
 const qSeen = new Set();
 const idSeen = new Set();
@@ -153,6 +160,7 @@ const scanFiles = [
   ...b2Files,
   ...b3Files,
   ...b4Files,
+  ...b5Files,
 ];
 for (const sf of scanFiles) {
   const txt = fs.readFileSync(path.resolve(sf), 'utf-8').replaceAll('MTU 与分片问题', 'MTU_FRAG_TOPIC');
@@ -174,8 +182,8 @@ for (const a of articles) {
   assert(Boolean(a.primaryKeyword) && !aKws.has(a.primaryKeyword), `Duplicate article keyword: ${a.primaryKeyword}`);
   aIds.add(a.id); aSlugs.add(a.slug); aTitles.add(a.title); aKws.add(a.primaryKeyword);
 }
-for (const row of plan200.slice(0, 160)) {
-  assert(aSlugs.has(row.slug), `Plan row missing from published 160: ${row.slug}`);
+for (const row of plan200) {
+  assert(aSlugs.has(row.slug), `Plan row missing from published 200: ${row.slug}`);
 }
 
 // Check 6 distinct articleTypes check across 10 articles

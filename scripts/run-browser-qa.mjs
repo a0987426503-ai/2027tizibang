@@ -318,7 +318,7 @@ try {
   // Articles directory filter
   await nav(cdp, `${baseUrl}/articles/`);
   const artCount = await evalJs(cdp, `document.getElementById('art-count')?.textContent`);
-  interactionChecks.push({ name: 'articles_directory_all_160', pass: artCount === '共 160 篇', detail: artCount });
+  interactionChecks.push({ name: 'articles_directory_all_200', pass: artCount === '共 200 篇', detail: artCount });
 
   // FAQ Hub search & expand
   await nav(cdp, `${baseUrl}/faq/`);
@@ -330,7 +330,7 @@ try {
     const filtered = document.getElementById('faq-count')?.textContent;
     return { init, filtered };
   })()`);
-  interactionChecks.push({ name: 'faq_hub_1810_and_search', pass: faqCheck.init === '共 1810 条' && faqCheck.filtered !== faqCheck.init, detail: JSON.stringify(faqCheck) });
+  interactionChecks.push({ name: 'faq_hub_2210_and_search', pass: faqCheck.init === '共 2210 条' && faqCheck.filtered !== faqCheck.init, detail: JSON.stringify(faqCheck) });
 
   // Tools calculator (annual shared quota must NOT divide GB by 12)
   await nav(cdp, `${baseUrl}/tools/`);
