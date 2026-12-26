@@ -1,0 +1,2251 @@
+[
+  {
+    "id": "art-031",
+    "slug": "fake-ip-vs-redir-host-dns-explained",
+    "title": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+    "h1": "Fake-IP 与 Redir-Host 怎么选：核心机制与排障差异",
+    "description": "从报文流向、本地地址池映射、域名分流命中率和异常定位复杂度四个维度，对比 Mihomo/Clash 生态里 Fake-IP 与 Redir-Host 两种 DNS 接管模式的适用边界与排查要点。",
+    "category": "故障排查",
+    "articleType": "comparison",
+    "primaryKeyword": "Fake-IP和Redir-Host区别",
+    "secondaryKeywords": [
+      "Mihomo DNS模式对比",
+      "假IP地址池冲突",
+      "Redir-Host域名嗅探",
+      "规则分流DNS解析"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "不少桌面与路由器用户把网页首屏慢、局域网服务连不上或规则误匹配归咎于线路质量，根源往往出在客户端的 DNS 工作模式。本文拆解 Fake-IP 与 Redir-Host 的实际报文路径，帮助你根据设备场景和排障习惯做出取舍。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "dalaoyun",
+      "langwang"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "极连云品牌档案",
+        "href": "/brands/jilianyun/"
+      },
+      {
+        "label": "选型口径说明",
+        "href": "/methodology/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "packet-flow-contrast",
+        "heading": "一、两种模式在查询域名时的报文走向差异",
+        "answerFirst": "Fake-IP 立刻返回一个保留网段的占位地址再由内核反查域名，Redir-Host 则先等上游给出真实 IP 再通过连接还原域名。",
+        "paragraphs": [
+          "在传统 Redir-Host 模式下，应用发起请求时，核心模块必须先向配置好的上游 DNS 发起查询并拿到真实 IP，随后才能把 TCP 或 UDP 流量送进规则引擎。如果某个海外域名的解析必须走远端通道，首包建立之前就要多承受一次解析往返，而且一旦某些客户端只靠 IP 发起连接，内核还得依赖 TLS 握手里的 SNI 或 HTTP Host 头部去反向猜测目标域名。",
+          "Fake-IP 改写了这一步时序：本地 DNS 模块维护一段 RFC 2544 基准测试网段（常见默认 198.18.0.0/16），收到查询请求后马上塞回一个临时占位 IP 并把“占位地址 ↔ 原始域名”写入内存映射表。应用拿到占位地址便立刻建连，内核对照映射表就能毫无歧义地命中域名分流规则，需要远端解析的工作也自然下沉给出口节点完成，避免了本地提前发起冗余请求。"
+        ],
+        "table": {
+          "caption": "Fake-IP 与 Redir-Host 核心机制对比（基于 Mihomo 通用行为）",
+          "headers": [
+            "对比维度",
+            "Fake-IP 模式",
+            "Redir-Host 模式"
+          ],
+          "rows": [
+            [
+              "首包解析时序",
+              "本地即时分配占位地址，建连阶段再按需交由远端解析",
+              "需等待上游返回真实地址后再执行规则匹配与转发"
+            ],
+            [
+              "域名规则命中精度",
+              "直接读取内存映射表，不依赖 TLS SNI 嗅探结果",
+              "部分应用或非加密协议可能退化为仅按目标 IP 匹配"
+            ],
+            [
+              "常见兼容副作用",
+              "缓存过期、网段撞车或终端只认真实 IP 时容易连不上",
+              "容易因上游 DNS 选择不当而触发错误地区的 CDN 调度"
+            ],
+            [
+              "排障直观程度",
+              "nslookup 或 ping 看到 198.18.x.x，初学者常误判为异常",
+              "终端查询结果与真实公网 IP 一致，更容易用常规命令核对"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "fake-ip-filter-and-collisions",
+        "heading": "二、Fake-IP 最容易踩到的地址缓存与局域网撞车",
+        "answerFirst": "凡是需要应用自己拿真实地址校验签名、做 P2P 打洞或直连办公内网的域名，都应写进 fake-ip-filter 跳过名单。",
+        "paragraphs": [
+          "占位地址机制的高效建立在“所有流量始终由同一个内核接管”这个前提之上。假如你在休眠唤醒、重启客户端或更换配置文件后，操作系统里仍然残留着上一次会话缓存的 198.18.x.x 记录，而内核内存里的旧映射表已经清空，应用继续往占位地址发包就会瞬间收到连接重置或黑洞超时，外观上极其像订阅节点全线瘫痪。",
+          "另一类高频故障发生在局域网打印机、NAS、游戏联机 STUN 服务与企业内部域名上。这类程序有时会把解析得到的 IP 写死进心跳包或校验字段，如果客户端仍给它们下发 198.18.x.x，远端设备根本无法回包。维护一份精简的 fake-ip-filter 列表（覆盖 +.lan、+.local、时间同步域名及常用内网后缀），远比一遇到小问题就把整套 DNS 模式切走更稳妥。"
+        ],
+        "bullets": [
+          "命令行 ping 或 dig 返回 198.18.0.x 属于正常占位现象，并非遭到本地篡改。",
+          "若怀疑地址映射失步，先清掉系统 DNS 缓存并重新载入核心配置，再观察是否恢复。",
+          "部分容器环境或虚拟机桥接网段可能恰巧占用 198.18.0.0/16，此时把 fake-ip-range 挪到未占用的测试段即可规避。",
+          "涉及 NTP 校时服务器域名建议放进跳过名单，防止启动初期校时请求形成死循环。"
+        ]
+      },
+      {
+        "id": "redir-host-use-cases",
+        "heading": "三、哪些环境更适合回退到 Redir-Host 模式",
+        "answerFirst": "软路由多设备共享、需抓包分析真实地址或运行大量非 HTTP 协议工具时，Redir-Host 往往更少制造意外。",
+        "paragraphs": [
+          "家庭或小型工作室的旁路由要同时服务智能电视、游戏主机、IoT 传感器和开发机，其中不少固件并不支持标准代理协议，而且自带激进的本地地址缓存。一旦旁路由短时重启导致映射表丢失，智能设备可能卡在占位 IP 上好几小时才重新发起解析。Redir-Host 下发的是可长期复用的公网真实地址，容错余地明显更宽裕。",
+          "另外，在排查多线 CDN 调度或验证某款软件到底连向哪个机房时，Redir-Host 能让抓包工具和系统路由表直接呈现目标真实地址，省去逐条翻阅内核连接面板的麻烦。配合 sniffer 域名嗅探开关以及清晰的 fallback / nameserver-policy 分流表，也可以把大部分原本属于 Fake-IP 的规则命中短板补齐。"
+        ],
+        "bullets": [
+          "跨设备共享且对重启恢复敏感的家庭网关，优先考量真实地址的可持续性。",
+          "使用 tcpdump、Wireshark 或 mtr 定位网络抖动时，Redir-Host 更利于对齐观测结果。",
+          "若选择 Redir-Host，务必为直连域名指定就近解析器，防止国内外域名混查导致视频或下载站绕远路。"
+        ]
+      },
+      {
+        "id": "choosing-and-verifying",
+        "heading": "四、结合服务商架构与自身习惯的切换核验步骤",
+        "answerFirst": "单机日常使用优先保留 Fake-IP 并维护跳过名单；确认出现协议不兼容或重启断流后再针对性切换 Redir-Host 对比。",
+        "paragraphs": [
+          "站内归档的 20 家服务商里，多数如环球梯、大佬云、云界线采用 VLESS 单协议配合 IEPL 或 IPLC 专线，极连云、灵动云、浪网则兼顾 Trojan 与 VLESS 双协议。无论你订阅的是哪种线路架构，DNS 模式改变的都是本地分流调度环节，并不会凭空改变远端物理出口的带宽容量。因此切换模式前，先用固定域名对比连接建立状态和规则命中面板，才能分清瓶颈是在本地解析还是远端链路。",
+          "实操上建议每次只改一个配置变量：保留同一节点组与同一测试站点，先在 Fake-IP 下打开内核日志查看匹配结果是 DomainSuffix 还是 Match，并确认有无出现 198.18.x.x 指向错误直连通道的记录；随后再备份配置切换至 Redir-Host 复测相同路径，观察直连与代理两类站点是否同时工作正常，切忌同时改掉 DNS 模式、上游 DoH 地址和节点组。"
+        ]
+      }
+    ],
+    "conclusion": "Fake-IP 换来了干脆的首包分流与精准的域名匹配，代价是对映射表一致性更敏感；Redir-Host 保留了传统解析的透明度与重启韧性，但需要花心思打磨上游分流策略。看懂两者各自擅长的边界，再动手调优跳过名单或嗅探选项，排障效率会成倍提升。",
+    "faqs": [
+      {
+        "id": "faq-art-031-01",
+        "question": "在命令行里 ping 任意海外域名都返回 198.18.0.x 是被劫持了吗？",
+        "answer": "这通常不是被劫持，而是客户端正在运行 Fake-IP 模式。内核会从保留的测试网段里临时挑一个占位地址答复操作系统，好让后续建连时能够精准还原原始域名并套用分流规则。只要连接面板里显示该请求被正确分配到期望节点，且网页能够正常加载，就说明占位映射工作完全正常，无需为此慌张改动系统网卡。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-02",
+        "question": "为什么客户端崩溃或电脑重启后，Fake-IP 环境下个别软件连不上网？",
+        "answer": "原因多半是应用程序自身或者操作系统缓存了上一次会话分配的占位地址，但内核重启后旧的内存映射表已经清空或编号发生变化，导致软件拿着旧地址发包却找不到对应域名。遇到此类现象时，先刷新本机解析缓存，再彻底退出并重开那个报错的软件，或者把对应客户端域名加入跳过名单，通常都能立刻恢复连通。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-03",
+        "question": "切换成 Redir-Host 之后，国内视频网站加载变慢可能是什么原因？",
+        "answer": "Redir-Host 会直接把上游返回的真实 IP 交给应用程序，如果配置里的默认上游混进了海外解析服务器，或者没给常见国内域名设置 nameserver-policy 定向分流，国内视频站就可能把你误判到境外节点，结果绕远路取内容。处理方法是明确指定本地运营商或国内可信解析器负责直连域名，再重新建立会话。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-04",
+        "question": "fake-ip-filter 跳过名单一般应该放进哪些类型的域名？",
+        "answer": "优先放入局域网设备域名、时间同步服务器、游戏主机连通性检测地址，以及任何会校验真实 IP 签名的办公或金融类域名。像 +.lan、+.local、localhost.ptlogin2.qq.com 和常见的 ntp.* 域名都是典型候选。跳过名单保持精简克制即可，不需要把成百上千个普通网站全塞进去，否则会削弱 Fake-IP 的分流优势。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-05",
+        "question": "使用 VLESS 或 Trojan 不同协议会影响 Fake-IP 的选择吗？",
+        "answer": "两者之间没有硬性绑定关系。Fake-IP 与 Redir-Host 解决的是流量进入客户端内核之前以及本地分流阶段的域名处理方式，而 VLESS 与 Trojan 负责的是流向远端节点时的传输与加密封装。无论你选用单一 VLESS 服务商还是双协议方案，决定 DNS 模式的依据依然是终端类型、是否有局域网设备共享以及排障透明度需求。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-06",
+        "question": "Fake-IP 的默认网段和公司内网或虚拟机网段冲突怎么办？",
+        "answer": "少部分办公环境或容器测试网络确实会占用 198.18.0.0/16，一旦撞车就会出现内网地址被内核吞掉或路由乱跳。此时无需彻底放弃 Fake-IP，只要在配置文件的 DNS 区块里修改 fake-ip-range 参数，换到一段当前拓扑完全没有使用过的保留地址段，同时同步检查路由排除表，保存重载即可化解冲突。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-07",
+        "question": "Redir-Host 模式下不开域名嗅探，分流规则会大面积失效吗？",
+        "answer": "并非所有规则都会立刻失效，但凡是仅凭目标 IP 建连的请求、或 DNS 缓存早已落在应用内部的历史连接，在缺少嗅探能力时就只能落入纯 IP 段规则或者兜底规则。如果希望在 Redir-Host 下保留按域名精准分流的能力，建议启用内核自带的 TLS 与 HTTP 域名嗅探模块，同时把明确不需要嗅探的本地内网段加入跳过列表。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-08",
+        "question": "为什么部分 P2P 下载或语音联机软件在 Fake-IP 下显示 NAT 类型受限？",
+        "answer": "很多语音通话和联机大厅程序依赖 STUN 或 TURN 协议探测公网端口，它们需要直接拿到真实 IP 并维持对称的 UDP 会话。如果探测域名被返回了 198.18.x.x 占位地址，打洞逻辑就容易判错出口特征。解决思路是把联机检测域名放进 fake-ip-filter，必要时再搭配直连规则让这些实时 UDP 流量绕开转发队列。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-09",
+        "question": "家庭旁路由接管电视盒子和手机时，哪种 DNS 模式更省心？",
+        "answer": "如果家里有老款电视盒子、投影仪或物联网设备，Redir-Host 配合合理的上游分流通常更少带来莫名其妙的断联。因为这类设备常常自己缓存解析结果好几个小时，旁路由一旦升级核心或意外重启，Fake-IP 映射丢失就会造成半天打不开内容；而真实地址即使旁路由短时重连，也依然能被设备直接继续复用。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      },
+      {
+        "id": "faq-art-031-10",
+        "question": "更新订阅以后我手动改好的 fake-ip-filter 总是被覆盖，该怎么留存？",
+        "answer": "千万不要直接去改写服务商下发的原始配置正文，因为每一次定时拉取都会用远端文件覆盖旧内容。正确的做法是利用桌面客户端内置的合并脚本、覆写扩展或 Parser 规则模块，把自定义的 fake-ip-filter 与 nameserver-policy 单独写在本地覆写层里，这样订阅节点更新时个人 DNS 策略依然能够自动叠加生效。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "fake-ip-vs-redir-host-dns-explained",
+        "sourceTitle": "Fake-IP 与 Redir-Host 两种 DNS 模式对比：分流延迟与排障差异",
+        "sourceUrl": "/articles/fake-ip-vs-redir-host-dns-explained/"
+      }
+    ]
+  },
+  {
+    "id": "art-032",
+    "slug": "windows-system-proxy-leftover-fix",
+    "title": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+    "h1": "客户端已退却断网：Windows 代理残留快速复原",
+    "description": "面向 Windows 10 与 Windows 11 用户的代理残留排查流程，解释异常关机、强制结束进程或切换软件后注册表指针未清空的机理，并给出设置面板、命令行与注册表三层复原办法。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "关掉Clash后无法上网",
+    "secondaryKeywords": [
+      "Windows代理残留修复",
+      "WinINET注册表复位",
+      "WinHTTP代理清空",
+      "本地回环端口失联"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "聊天工具偶尔还能收消息，但所有浏览器网页一律报错连接被拒绝，这是 Windows 代理指针残留的典型特征。本文讲清 WinINET 与 WinHTTP 两套配置的差别，并提供从图形面板到命令行的一键复原动作。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "shandianshu",
+      "kexinyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "全部品牌名录",
+        "href": "/brands/"
+      },
+      {
+        "label": "大佬云品牌档案",
+        "href": "/brands/dalaoyun/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-browsers-fail-alone",
+        "heading": "一、为何退出客户端后微信能收发，网页却全军覆没",
+        "answerFirst": "客户端被强制终止时来不及擦除系统代理地址，浏览器仍把请求投向已关闭的 127.0.0.1 本地监听端口。",
+        "paragraphs": [
+          "Windows 桌面里并不是所有程序都共用同一套网络出口。Chrome、Edge 以及多数基于系统框架的内嵌网页窗口，默认会读取当前用户的 WinINET 代理设定；而部分即时通讯软件的后台传输通道或命令行程序并不听从 WinINET，直接走物理网卡发包。于是当代理客户端因为蓝屏、断电、任务管理器强杀或直接点关机而未能走完退出清理流程时，就会出现极其迷惑的“局部断网”表象。",
+          "其实物理宽带和无线路由器此刻完全健康。只要查看浏览器报错页里的提示，往往能见到代理连接被拒或无法抵达本机回环地址的字样。这等于系统明确告诉你：它正试图把每个网页请求塞给一个早已无人值守的本机端口（常见如 7890、7897 或 10809）。只要把这条陈旧的指针抹掉，网页流量立刻就能重新回到直连网卡上。"
+        ],
+        "table": {
+          "caption": "Windows 常见代理配置层级与典型受影响程序",
+          "headers": [
+            "配置层级",
+            "存放位置",
+            "主要影响的程序",
+            "常见残留症状"
+          ],
+          "rows": [
+            [
+              "WinINET（用户级）",
+              "系统网络设置与 HKCU 注册表",
+              "Edge、Chrome、系统商店及桌面内嵌窗口",
+              "网页报代理连接失败，但独立直连工具正常"
+            ],
+            [
+              "WinHTTP（服务级）",
+              "netsh 系统组件配置",
+              "Windows 更新、后台系统服务与部分脚本",
+              "系统更新转圈、证书吊销检查超时"
+            ],
+            [
+              "环境变量",
+              "用户/系统 HTTP_PROXY 变量",
+              "Git、npm、pip、curl 等终端工具",
+              "命令行拉包报错连接 127.0.0.1 被拒绝"
+            ],
+            [
+              "浏览器扩展",
+              "Chrome / Edge 插件自身存储",
+              "仅对应浏览器窗口",
+              "换用另一款浏览器却完全能上网"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "gui-and-cmd-reset",
+        "heading": "二、三步完成图形界面、注册表与 WinHTTP 复原",
+        "answerFirst": "先在 Windows 设置的代理页停用手动设定；若重启后仍反弹，再补跑注册表与 netsh 复位指令并排查环境变量。",
+        "paragraphs": [
+          "最省事的首选入口是打开系统设置里的“网络和 Internet → 代理”页，把手动代理栏的开关拨回关，同时顺手确认上方的“使用设置脚本”栏里没有遗留陌生的脚本地址。保存后不用重启整台机器，只需把浏览器标签页重新刷新一遍，正常情况下就能立刻回到直连网络。",
+          "如果遭遇开关置灰、拨回后自动弹回，或者命令行与系统更新也跟着卡死，就需要在管理员权限 PowerShell 中清理三处：把用户网络设置注册表分支里的启用位归零、清空旧端口地址，再执行 WinHTTP 复位命令，并顺手核查当前终端是否仍挂着代理变量。"
+        ],
+        "bullets": [
+          "用户层开关归零：定位当前用户 Internet 设置分支，将 ProxyEnable 数值改回 0。",
+          "清除陈旧地址项：在同一分支移除不再使用的 ProxyServer 键值，防止重新打开时读回旧端口。",
+          "系统服务层还原：通过 netsh 执行 WinHTTP 复位指令，输出“直接访问”即说明清理完毕。",
+          "排查终端变量：列举当前进程中名字带 PROXY 的环境变量，若仍指向本机端口，就到高级环境变量面板删掉。"
+        ]
+      },
+      {
+        "id": "why-it-keeps-coming-back",
+        "heading": "三、明明清零了，下次开机却又自动填回怎么办",
+        "answerFirst": "反复反弹通常源于某款代理工具被设成开机自启但核心没拉起、浏览器插件重新接管，或公司域策略自动下发。",
+        "paragraphs": [
+          "部分用户反映手动复位后过几分钟甚至重启一次，代理输入框里又冒出 127.0.0.1:7890。遇到这种现象，先别急着重装系统：第一嫌疑是之前卸载不干净的旧客户端仍在任务管理器“启动”选项卡里留有残留守护进程，它会在登录后往注册表写指针，却因为核心文件已被删而无法真正监听端口。",
+          "第二类常见源头是浏览器里的代理切换扩展或抓包调试工具（例如 Fiddler、Charles）。它们会在启动瞬间接管端口，如果刚好和系统原有设定重叠或崩溃退出，同样会留下一串死指针。至于配发了统一终端管理软件的办公电脑，单位 IT 可能通过组策略锁定了企业内部网关地址，这种情况请先咨询内部运维同事，不要强行改动受控策略，以免违反单位网络安全规范。"
+        ]
+      },
+      {
+        "id": "prevention-habits",
+        "heading": "四、避免下一次异常退出的日常收尾习惯",
+        "answerFirst": "关机或切换另一家客户端之前，先在托盘右键正常退出原程序，让它自动完成端口回收与设定回滚。",
+        "paragraphs": [
+          "很多断网小插曲其实是操作顺序惹的祸：不少人习惯开着主力客户端直接点 Windows 关机，或是电脑卡顿时直接按住电源键重启，结果程序来不及触发退出钩子。如果你平时同时备着两套订阅（比如在环球梯、大佬云或闪电鼠之间按场景切换），最稳妥的做法是在同一款现代客户端内部直接切换配置文件，而不是在桌面上同时开着两款不同客户端互相抢占系统端口。",
+          "若确实需要把客户端彻底停用，养成“托盘图标 → 先关闭系统代理功能 → 再点退出”的顺手动作，哪怕将来某天忘记了，也可以在桌面保留一个仅包含前述几行复位指令的 .bat 或 .ps1 小脚本，断网时双击两秒即可脱困。需要注意的是，从网上随手下载不明来源的“一键修网工具”反而可能带入广告软件或乱改 DNS，用系统自带命令才是最干净的选择。"
+        ]
+      }
+    ],
+    "conclusion": "客户端退出后网页打不开几乎从不是宽带硬件故障，而是本机代理指针没能顺利复位。认清 WinINET、WinHTTP 与环境变量三层位置，备好系统自带的复位命令，并避免双客户端同时抢端口或强制结束进程，就能把这类突发断网压在半分钟内解决。",
+    "faqs": [
+      {
+        "id": "faq-art-032-01",
+        "question": "Windows 网络设置里代理已经关掉了，为什么 Git 和 npm 还是报连接本地端口失败？",
+        "answer": "这是因为 Git、npm、pip 这类终端开发工具默认绕过图形界面的 WinINET 设定，只认进程或系统级环境变量里记录的 HTTP、HTTPS 或通用代理变量。打开终端查看环境变量列表，若仍挂着旧的本机回环端口，删掉后另开一个新终端窗口即可恢复直连拉取。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-02",
+        "question": "为什么把 Edge 浏览器修好了，但微软应用商店或系统更新依然提示无网络？",
+        "answer": "微软应用商店、部分系统内置组件和 Windows 更新服务调用的是底层的 WinHTTP 栈，它和浏览器所用的 WinINET 相互独立。如果曾有人或某个工具执行过代理导入命令，残留就会留在这层。在管理员终端里运行 netsh winhttp reset proxy 并确认输出变为直接访问状态，通常就能解决商店与更新失联。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-03",
+        "question": "使用脚本清掉注册表代理键值后，会不会导致代理客户端以后不能用了？",
+        "answer": "不会产生任何永久损伤。清理动作只是把 ProxyEnable 复位为关闭状态并移除了失效的旧端口记录，不会删除客户端程序、订阅配置或节点清单。下次当你重新打开客户端并主动启用托管时，程序会重新向系统写入当前正在监听的端口，一切功能照常运转，平时卸载旧软件前也可以顺手执行一遍。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-04",
+        "question": "公司电脑的代理设置页面是灰色锁定状态，能用注册表命令强行改掉吗？",
+        "answer": "不建议擅自强行突破锁定。办公电脑出现灰色提示，往往意味着单位 IT 通过域组策略或安全终端工具统一下发了合规代理要求，用来审计访问或连接内部资源。私自篡改不仅会在下次策略刷新时被覆盖，还可能违反单位的信息安全规范。遇到无法联网的情况，应保留截图并直接联系内部运维支持协助处理。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-05",
+        "question": "遇到代理残留断网，有必要运行 Windows 自带的“网络重置”功能吗？",
+        "answer": "大可不必一开始就动用“网络重置”。该功能会卸载并重装所有虚拟与物理网卡驱动，同时清空已保存的 Wi-Fi 密码、VPN 配置和部分静态 IP 参数，还强制重启电脑，代价偏重。绝大多数客户端退出后断网，只需复位 WinINET 或 WinHTTP 代理指针即可秒级复原，只有确认驱动层损坏才考虑重置。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-06",
+        "question": "只有 Chrome 打不开网页，换 Firefox 却完全正常，是系统残留吗？",
+        "answer": "这一单一浏览器的反常现象更可能是扩展插件覆盖造成的，而非全局残留。Firefox 默认采用独立代理偏好；而 Chrome 若启用了 Switchy 类规则插件或某款加速扩展，插件内部配置会压过系统设置。打开扩展管理页逐一停用代理类扩展再刷新网页，即可快速确认。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-07",
+        "question": "以前开启过自动配置脚本（PAC）地址，删掉软件后断网该怎么处理？",
+        "answer": "除了常见的手动代理地址栏之外，Windows 设定页面上方还藏着“使用设置脚本”项。如果旧软件曾经写入过本地或远端 PAC 地址，卸载后浏览器仍会反复尝试下载该脚本并卡死。务必同步把“使用设置脚本”切到关闭并清空里面的 URL 文本，对应注册表项则是 AutoConfigURL，删除后即刻生效。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-08",
+        "question": "抓包工具 Fiddler 或 Charles 没正常关闭也会引起类似断网吗？",
+        "answer": "会的，原理完全一致。抓包调试工具启动时同样会把 WinINET 指向自己的本机监听端口（如 8888），方便拦截浏览器请求。如果遭遇崩溃或忘记在退出前取消捕获，系统依然会把流量送去死掉的抓包端口。只要重新打开抓包工具再正常退出一次，或者直接运行前述代理指针复位命令即可摆脱断网。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-09",
+        "question": "两款客户端同时切换使用，怎么避免端口互相覆盖导致残留？",
+        "answer": "如果你同时保留了两个不同品牌的订阅，没必要在电脑里并排运行两个客户端进程。现代客户端几乎都支持在同一界面内导入多份配置并随时单选启用，这样既不会争抢 7890 这类常用本地端口，也不会让一方退出时误擦另一方正在使用的系统指针。确实需要更换软件时，请先彻底退出旧软件再开新的。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      },
+      {
+        "id": "faq-art-032-10",
+        "question": "清理掉 ProxyEnable 之后，需要重启 Windows 才能恢复上网吗？",
+        "answer": "绝大多数情况下不需要重启。通过系统设置面板保存后，现代浏览器会在一两秒内重新感知代理变化；若是用 PowerShell 直接改了注册表键值，偶尔因为通知广播略有延迟，只需把 Chrome 或 Edge 的所有窗口完全关闭再重新打开，就能立刻读取到最新的直连状态，整个过程通常不超过十秒钟。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "windows-system-proxy-leftover-fix",
+        "sourceTitle": "关闭客户端后所有网页打不开？Windows 系统代理残留一键复原指南",
+        "sourceUrl": "/articles/windows-system-proxy-leftover-fix/"
+      }
+    ]
+  },
+  {
+    "id": "art-033",
+    "slug": "tls-handshake-clock-skew-errors",
+    "title": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+    "h1": "TLS handshake timeout 排障：时钟偏移与证书链核对",
+    "description": "逐层拆解代理日志中 TLS 握手超时与证书报错的常见成因，涵盖本机时钟漂移、SNI 匹配、中间证书链缺失与 HTTPS 检查代理干扰，给出不靠关闭校验的合规排查流程。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "TLS握手超时排查",
+    "secondaryKeywords": [
+      "系统时钟偏差报错",
+      "TLS证书链验证失败",
+      "SNI参数不一致",
+      "VLESS握手排障"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "客户端日志里刷出 TLS handshake timeout 或 x509 错误时，盲目重导订阅往往无济于事。本文带你区分时钟偏移、传输阻断、SNI 参数错配与中间证书异常，按风险从低到高逐项定位。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "guangsuyun",
+      "lingdongyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "光速云品牌档案",
+        "href": "/brands/guangsuyun/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "timeout-vs-cert-error",
+        "heading": "一、先把“握手超时”和“证书校验失败”区分开",
+        "answerFirst": "超时意味着客户端发出的握手包迟迟没等到对端回应，证书报错则是双方已经通上话但身份核验没通过。",
+        "paragraphs": [
+          "看到日志里冒出 TLS 字样时，很多新手习惯把所有问题混为一谈。其实连接超时类报错发生在链路连通与协商初期：可能是本机数据包根本没抵达入口机房、中间链路丢包偏高，或者客户端发出的握手初包特征被当前网络拦截；这类现象单靠调时间是修不好的。",
+          "反过来，如果报错文字指出对端凭证已过期、尚未到生效时刻、签发机构不被信任或域名不匹配，说明底层通道早已搭好，远端也回传了凭证，只是客户端安全核验拒绝放行。把这两类日志分开处理，能立刻省掉大半盲目试错的时间。"
+        ],
+        "table": {
+          "caption": "常见 TLS 相关日志提示与优先排查方向",
+          "headers": [
+            "日志报错类别",
+            "所处握手阶段",
+            "高概率诱因",
+            "首选验证动作"
+          ],
+          "rows": [
+            [
+              "握手等待超时",
+              "初包发送等待回执",
+              "入口阻断、高丢包、端口填错或上游满载",
+              "换用同订阅其他入口或切换手机热点复测"
+            ],
+            [
+              "凭证过期或尚未生效",
+              "时间有效期核验",
+              "设备时钟漂移越界，或对端凭证确已过期",
+              "对照权威 UTC 时间，检查本机日期与时区"
+            ],
+            [
+              "签发机构不被信任",
+              "信任链校验",
+              "系统缺少根证书，或被审查网关动态重签",
+              "借命令行或浏览器检视实际签发组织名称"
+            ],
+            [
+              "协商失败或参数不符",
+              "版本与扩展参数协商",
+              "SNI 域名、ALPN 或 TLS 版本配置与服务端不匹配",
+              "更新订阅并确认客户端内核版本不过旧"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "clock-skew-impact",
+        "heading": "二、时钟偏移为何能让原本正常的连接瞬间全灭",
+        "answerFirst": "TLS 证书校验与部分现代加密握手都会读取本机 UTC 时间戳，偏差过大时会导致合法证书被判无效或握手直接拒绝。",
+        "paragraphs": [
+          "双系统切换（如 Windows 与 Linux 共存）、台式机主板 CMOS 电池耗尽、虚拟机挂起恢复，都是引发本机时钟悄悄走偏的高发场景。很多人误以为只差两三分钟无所谓，但不少安全协议和验证机制对时间窗口极其严格——尤其是刚续期的新证书，若设备时间慢了半小时，证书在系统眼里就会变成“尚未生效”。",
+          "校准时请同时核对两件事：一是具体日期与 UTC 秒数，二是所选时区是否与所在地相符。在 Windows 里可以在时间设定里开启自动同步并手动点一次立即同步；若遇到公司或校园网屏蔽了默认 NTP 端口 123，也可以用手机开启热点临时校时，或者核对一下当前系统时间和公开授时网页显示的 UTC 秒数相差多少。"
+        ],
+        "bullets": [
+          "Windows 与 Linux 双启动用户建议统一让 Windows 将硬件时钟视作 UTC，防止每次重启差出八小时。",
+          "老旧主机每次冷启动时间都归零到出厂年份，根本原因是主板纽扣电池没电，需硬件更换。",
+          "校时完成后重新建立节点连接，并观察日志中 not yet valid 报错是否彻底消失。"
+        ]
+      },
+      {
+        "id": "sni-and-cert-chain",
+        "heading": "三、核对证书链、SNI 与中间安全设备的替换行为",
+        "answerFirst": "不要用勾选“跳过证书验证”来掩盖报错；应当先弄清究竟是谁签发了你收到的证书。",
+        "paragraphs": [
+          "正常情况下，无论节点走哪种现代加密协议，客户端都会拿服务端返回的凭证与系统内置信任库核对，并比对凭证域名是否与订阅中的 SNI 一致。如果很久没拉取新配置，上游更换了入口域名或轮换了 TLS 参数，而本地仍拿旧 SNI 握手，服务端就会直接拒绝或提示域名不符。",
+          "另一类常被忽视的诱因是终端安全套件或公共网络审计网关。某些办公监控组件为了查验加密流，会在系统里装入自签根证书并即时重签回包；个人电脑上部分安全模块的网页加密扫描也可能打断非浏览器进程的标准握手。遇到信任链报错时，可先重拉最新订阅，再通过命令行检视目标域名的实际签发机构；一旦看到陌生组织名，根因便一清二楚。"
+        ]
+      },
+      {
+        "id": "step-by-step-triage",
+        "heading": "四、从低风险到高风险的五步定位清单",
+        "answerFirst": "按“换网络测入口 → 校对时间 → 更新订阅 → 核对内核版本 → 检查本地拦截”的顺序排查，全程保持证书校验开启。",
+        "paragraphs": [
+          "遇到集中大面积超时，第一步是用手机蜂窝热点替掉当前宽带或办公 Wi-Fi 做对照测试。如果切到热点后瞬间畅通，说明节点本身与订阅参数都没坏，阻力位于原本的本地网络或出口策略上；反之，如果多个网络下全都报相同的 TLS handshake timeout，就可以把注意力收回到订阅新鲜度、节点端口维护以及客户端内核兼容性上。",
+          "第二步核对本机日期与时区，第三步重新拉取订阅（像极连云、灵动云这类同时含 Trojan 与 VLESS 的品牌，还可以把两种协议的节点各点一次做交叉比对），第四步确认客户端内核是否太老而缺少较新的 TLS 特性或 Reality 参数解析能力，最后再排查安全工具或网络设备的中间拦截。切记：长期打开允许不安全连接选项等于放弃身份核验，会把通信暴露在中间人篡改风险下。"
+        ]
+      }
+    ],
+    "conclusion": "面对 TLS handshake timeout 或证书链报错，先读懂报错处于握手哪一步，远比盲目折腾重装高效。把时间校准、网络对照、订阅更新和内核升级走成固定动作，既能精准揪出病灶，也能守住最基本的加密校验底线。",
+    "faqs": [
+      {
+        "id": "faq-art-033-01",
+        "question": "日志一直报 TLS handshake timeout，勾选“允许不安全连接”能修好吗？",
+        "answer": "绝大多数情况下修不好，而且非常危险。timeout 说明握手过程根本没收到对端的完整回应，多半是链路丢包、端口阻断或对端无响应，跟证书可信度没有关系，勾选跳过校验丝毫不会加快通信。即便面对真正的证书错误，关掉校验也会让你失去防中间人监听保护，正确做法是更新订阅或查清异常签发机构。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-02",
+        "question": "电脑时间只比标准时间快了几分钟，真的会影响握手吗？",
+        "answer": "对于常规公网网站证书，几分钟偏差通常不会立刻触发有效期报错，但如果遇到部分对时间窗要求严苛的验证协议，或者服务端刚刚签发了一张生效时间贴近当下的新证书，几分钟误差就足以引发拒绝。养成开启系统自动校时并核对 UTC 偏差的习惯，能把时间类故障彻底排除在门外。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-03",
+        "question": "装了 Windows 和 Linux 双系统，每次切回 Windows 就证书报错怎么办？",
+        "answer": "这是因为 Linux 默认把主板硬件时钟当成 UTC 世界时存储，而 Windows 默认把它视作本地时区时间，两者来回切换时系统时钟就会差出整整八小时。解决方式是在 Windows 注册表里添加 RealTimeIsUniversal 项让两者标准一致，或者反过来让 Linux 改读本地时间，同时保持自动校时打开即可根治。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-04",
+        "question": "所有 VLESS 节点同时超时，但 Trojan 节点还能连上，问题出在哪？",
+        "answer": "这种分化现象通常说明你的网络或服务商线路并没有整体瘫痪，问题集中在特定协议参数或客户端解析能力上。比如老版本内核无法识别服务端新增的 Reality 或指纹参数，又或者某条协议所用的传输端口在当前宽带上受到干扰。此时先升级客户端核心到稳定新版，再拉取最新订阅对比测试。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-05",
+        "question": "提示 certificate signed by unknown authority 一定是节点被攻击了吗？",
+        "answer": "不一定，但务必查清原因。常见良性成因包括老旧系统（例如久未更新的 Win7 或精简版 Linux 容器）缺失最新根证书库，以及公司或酒店网络强制弹出的登录认证页劫持了 HTTPS 响应。建议先在浏览器打开一个普通直连页面看是否跳出登录页，再用手机热点复测同一节点；若在干净网络下仍报陌生签发机构，就应联系服务商核实。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-06",
+        "question": "用手机热点能正常握手，回到家用宽带却频繁超时，怎么判断原因？",
+        "answer": "这一对照结果基本排除了账户过期、时间偏差和客户端损坏的可能性，说明问题落在家庭宽带这一侧。常见诱因包括光猫自带的简易安全过滤、路由器 MTU 拆包异常导致大的 TLS 握手包被丢弃，或是特定运营商到节点入口的临时抖动。可以尝试重启光猫与路由器，或临时把客户端连接超时调宽后再观察。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-07",
+        "question": "老电脑上的代理软件提示 TLS 版本过低或不支持 ALPN，要怎么处理？",
+        "answer": "现代服务端普遍只接受 TLS 1.2 或 TLS 1.3 并开启特定 ALPN 协商，若客户端自带的底层库停留于多年前的老版本，双方在第一回合就谈不拢加密套件，直接断开握手。解决方法不是降级安全性，而是把客户端本体升级到仍在活跃维护的分支；若老系统已无法运行新版软件，则应评估更换终端设备。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-08",
+        "question": "如何用命令行快速查看某个域名返回的真实证书有效期与签发者？",
+        "answer": "在 macOS、Linux 或已装工具的 Windows 终端里，可以运行 openssl s_client -connect 域名:443 -servername 域名 并查看输出中的 Verify return code 与证书链信息，也能加上 | openssl x509 -noout -dates -issuer 精简阅读起止时间与签发机构。这一步不会更改系统配置，却能直观分辨是证书过期还是被中间网关重签。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-09",
+        "question": "订阅更新时也报 TLS 握手超时，导致拉不到新节点怎么办？",
+        "answer": "更新订阅本质上也是一次加密拉取请求，若旧监听口已经失效或托管域在直连网下响应迟钝，就会卡死在更新环节。可先把更新方式切到不走代理的直连模式试拉一次，仍超时则改挂手机流量复试；务必留意不要把私有托管地址发给陌生在线转换站代为拉取。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      },
+      {
+        "id": "faq-art-033-10",
+        "question": "在单位或学校网络里遇到 TLS 握手超时，可以换冷门端口硬试吗？",
+        "answer": "不建议通过反复试探端口或修改混淆特征去绕过单位或校园的既有网络管理规定。正规的办公网和校园网通常设有明文告知的上网合规策略，遇到正常学术资料或业务资源访问异常时，正确的路径是留存具体报错日志与时间点，向内部信息中心确认是否需要走审批或改用单位批准的出口渠道。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "tls-handshake-clock-skew-errors",
+        "sourceTitle": "日志报错 TLS handshake timeout 怎么查：系统时钟与证书链核对流程",
+        "sourceUrl": "/articles/tls-handshake-clock-skew-errors/"
+      }
+    ]
+  },
+  {
+    "id": "art-034",
+    "slug": "dns-leak-self-check-workflow",
+    "title": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+    "h1": "代理环境 DNS 异常与本地解析污染自查流程",
+    "description": "给出可落地的五步自查方法，区分浏览器 DoH 旁路、系统默认解析抢答与规则分流缺口引起的 DNS 异常，帮助用户看懂测试结果并合理配置加密上游。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "代理DNS泄漏自查",
+    "secondaryKeywords": [
+      "DNS污染干扰排查",
+      "浏览器DoH旁路",
+      "加密DNS配置核验",
+      "本地解析抢答"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "节点连通指示灯明明亮着，但某些海外站点却打不开、跳转到异常 IP 或出现地区不匹配提示，往往是域名解析走了不该走的路径。本文梳理自查链路与常见误报原因，让普通读者也能自己判断到底是不是 DNS 漏了出去。",
+    "relatedBrands": [
+      "huanqiuti",
+      "shanyue",
+      "yunjixiexian",
+      "muguangjiasu"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "闪跃品牌档案",
+        "href": "/brands/shanyue/"
+      },
+      {
+        "label": "云界线品牌档案",
+        "href": "/brands/yunjixiexian/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "what-counts-as-leak",
+        "heading": "一、先把“合理分流”和“真正的解析泄漏”分清楚",
+        "answerFirst": "规则模式下同时出现国内与海外两组解析服务器是设计使然，只有境外目标域名仍由本地运营商代查才算真正异常。",
+        "paragraphs": [
+          "不少用户在第三方测试网页跑完一轮检测，看到结果表里同时躺着电信、联通或阿里云的解析地址，立刻紧张地以为自己的隐私全面暴露。其实只要你启用的是常规规则分流模式，测试页面里顺带触发的本地探测域名或直连 CDN 子域，本来就应该交由就近的国内解析器处理，这样日常访问国内站点才不会绕出境兜一圈。",
+          "真正需要修补的异常有两种：一是你明明把某个海外域名划进了代理规则组，检测里却冒出了本地宽带的递归解析 IP，导致拿回错误的地址甚至被指向空洞地址；二是局域网中存在多个未加密的 UDP 53 查询通道，例如路由器下发了 IPv6 解析器或者浏览器擅自启用了独立安全 DNS，绕开代理内核的统一调度。"
+        ],
+        "table": {
+          "caption": "代理环境下四类常见 DNS 异常症状对比",
+          "headers": [
+            "异常类型",
+            "外在表现",
+            "典型源头",
+            "推荐排查重点"
+          ],
+          "rows": [
+            [
+              "本地污染结果残留",
+              "海外域名指向私有网段或无响应地址",
+              "直连抢答、系统缓存未清",
+              "核对客户端 DNS 监听与规则命中记录"
+            ],
+            [
+              "浏览器 DoH 旁路",
+              "系统里看正常，仅单一浏览器解析走偏",
+              "Chrome/Edge 开启内置安全 DNS",
+              "核查浏览器隐私设定中的 DNS 提供商"
+            ],
+            [
+              "IPv6 DNS 抢道",
+              "双栈网络下部分查询绕开 IPv4 托管",
+              "路由器 RA/DHCPv6 下发额外解析地址",
+              "检查网卡详情中是否挂有运营商 IPv6 DNS"
+            ],
+            [
+              "出口与解析地错位",
+              "节点在日本，解析服务器却出现在美国或本地",
+              "全局配置将远端查询统一甩往单个上游",
+              "确认代理域名的解析是否走远端出口"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "five-step-self-check",
+        "heading": "二、不依赖复杂工具的五步自查流程",
+        "answerFirst": "依次核对客户端连接面板、浏览器安全 DNS 选项、系统双栈解析地址、缓存污染迹象和在线对照测试。",
+        "paragraphs": [
+          "第一步打开代理客户端的实时连接面板或日志页，手动访问一个明确属于代理规则的海外域名，观察该记录里的目标字段显示的是原始域名还是纯 IP，以及是否被分配给期望的节点组。如果在全局或规则模式下连域名本身都没出现在面板里，而是直接冒出一个莫名其妙的陌生公网 IP，那说明解析在进内核之前就已经被旁路抢走了。",
+          "第二步进入 Chrome、Edge 或 Firefox 的隐私与安全设定页，查看“使用安全 DNS”是否被浏览器默认设成某个特定服务商，必要时改回跟随系统默认或由代理核心统一托管，避免两套加密解析彼此打架。第三步查看操作系统网卡当前正在使用的全部 DNS 地址，留意 IPv4 与 IPv6 列表里有没有混进未预期的运营商地址。"
+        ],
+        "bullets": [
+          "第四步在终端用 nslookup 目标域名 对比 nslookup 目标域名 已知公共加密入口，若前者返回明显不合理的保留段或冷门无关地址，就是本地解析干扰的铁证。",
+          "第五步在临时无痕窗口里打开 DNS 检测页面，同时比对“出口 IP 所在地区”与“境外测试域名所显示的递归解析所在地区”；若两者完全不搭界且冒出本地宽带运营商名称，再回头细查配置。",
+          "每次改完一项参数后，别忘了刷新系统本地解析缓存并关掉原有浏览器标签页重开，防止长连接复用掩盖修正效果。"
+        ]
+      },
+      {
+        "id": "doh-dot-and-remote-dns",
+        "heading": "三、合理安排加密上游与远端代查边界",
+        "answerFirst": "国内直连域名交由国内 DoH/DoT 就近解析，海外代理域名尽量由节点出口侧或经代理隧道发送的加密上游解析。",
+        "paragraphs": [
+          "一个常见误区是认为只要在配置里把所有上游都改成海外 DoH 地址（例如经 TLS 加密的 443 端口请求）就万事大吉。实际上，如果这组海外 DoH 请求没有走代理通道，直连状态下既可能遭遇握手丢包拖慢全网开屏，也可能因为距离遥远导致解析本身慢半拍；反过来，若国内网站也跑去海外 DoH 问地址，拿回的 CDN 节点就会舍近求远。",
+          "更清晰的架构是分工明确：利用 nameserver-policy 或规则集把常见国内域与私有后缀指派给响应迅速的国内加密解析器；而其余未命中直连清单的域名，交由走代理隧道出去的加密上游或直接依赖节点端的远端解析机制处理。这样既不会在本地明文广播你查询了哪些海外站点，又能保住日常访问国内视频与云盘的就近速度。"
+        ]
+      },
+      {
+        "id": "reading-test-results-calmly",
+        "heading": "四、理性解读检测网页与避免过度调参",
+        "answerFirst": "部分检测站本身会被误分入直连名单，导致测出虚假警报；出现单条异常先看日志命中哪条规则。",
+        "paragraphs": [
+          "不少所谓“一键体检”的英文测站使用随机生成的长子域名去探测你究竟走了哪家递归服务器。如果你的本地规则集刚好没收录那个测站的新域名，而它又被误判成了直连，网页自然就会亮起红色警告。遇到这类情况，切忌一头扎进网上搜来的百行魔改 YAML 模板乱粘贴，先在连接面板里输入该测站关键词看它到底命中了哪一条分流规则，往往就能真相大白。",
+          "同时要记得，DNS 解析的稳健性也与客户端的接管模式息息相关。单靠常规浏览器端口代理时，非浏览器软件的命令行查询本就不会经过客户端端口；如果你只是在网页里看资料，浏览器已把域名文本直接交给远端节点（SOCKS5h / HTTP CONNECT），其实就已经避免了本地抢答。根据自身真正的使用面去配置，才不会陷入无休止的体检焦虑。"
+        ]
+      }
+    ],
+    "conclusion": "自查 DNS 异常的核心是“分清设计内分流与意外旁路”。按客户端面板、浏览器独立 DoH、双栈 IPv6 地址与缓存验证逐项核对，再坚持国内外解析分工明确，就能既摆脱污染干扰，又保住清爽稳定的响应节奏。",
+    "faqs": [
+      {
+        "id": "faq-art-034-01",
+        "question": "在检测网站上同时看到国内运营商 DNS 和海外 DNS，是不是一定泄漏了？",
+        "answer": "不一定。只要你开着常规规则分流模式，检测页面有时会混入直连资源，或者某家域名恰好命中了直连规则组，此时系统动用国内解析器本来就是正常设计。判断的关键在于“目标应该走代理的境外随机子域”有没有也由本地宽带运营商去解析；若只有直连类资源走本地，完全无需过度紧张。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-02",
+        "question": "为什么我在代理客户端里配好了加密 DNS，Chrome 里测出来还是走了别家？",
+        "answer": "新版 Chrome 和 Edge 默认可能启用自带的“安全 DNS（DoH）”功能，它会绕过系统原有设定，直接把查询打包发往浏览器内置的云端提供商。你可以打开浏览器隐私与安全设置，检查安全 DNS 的选项是否被锁在某个特定提供商；把它关闭改回交由系统或代理客户端统一接管后，再刷新检测页核对即可。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-03",
+        "question": "仅开浏览器系统托管模式时，海外域名会提前在本机发出 DNS 查询吗？",
+        "answer": "现代浏览器在使用 HTTP 代理或 SOCKS5h 协议时，默认会把完整域名字符串直接交给本地代理端口转发给节点，并不会在操作系统层面提前向本地运营商问出真实 IP。真正容易在本机漏出查询的是那些不听从浏览器设置、或者误用了普通 SOCKS5（不含远程解析标记）的第三方桌面小工具与命令行脚本。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-04",
+        "question": "怀疑某个海外站点被本地污染，刷新系统 DNS 缓存有什么用？",
+        "answer": "如果之前你在没连上代理或者网络刚切换的瞬间访问过那个站点，操作系统可能把当时拿到的错误 IP 或空洞地址缓存下来并保留好几分钟到几小时。即使此刻客户端已经完全正常，浏览器只要继续读取旧缓存还是打不开。在 Windows 运行 ipconfig /flushdns 或在 macOS 刷新对应服务缓存，能立刻强迫系统重新按新通道查询。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-05",
+        "question": "全局配置里把 nameserver 全改成海外公共地址就能彻底防污染吗？",
+        "answer": "恰恰相反，如果这些海外地址是直连状态且采用传统明文 UDP 53 端口发送，查询请求依然可能中途被丢弃或遭到篡改；即使换成 DoH 走加密，直连跨海解析不仅慢，还会让本应就近接入的国内网站拿回境外 CDN。正确方式是区分域名归属：国内域就近加密查询，其余境外域名交由代理通道后的解析器或远端出口完成。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-06",
+        "question": "路由器里打开了 IPv6，为什么更容易出现意外的 DNS 泄漏提示？",
+        "answer": "家庭路由器开启 IPv6 后，通常会通过 RA 或 DHCPv6 向手机和电脑额外下发一组运营商提供的 IPv6 解析地址。部分桌面客户端默认只接管了 IPv4 方向的查询，操作系统遇到双栈环境时就会把一部分解析顺手发给 IPv6 地址。排障时可检查网卡详情里的 IPv6 DNS 列表，并在客户端里同步启用 IPv6 接管或合理限制双栈分流。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-07",
+        "question": "明明已经切换到全局代理模式，为什么终端里执行 nslookup 还是返回本地结果？",
+        "answer": "因为 nslookup 和 dig 是专门绕开普通 HTTP 代理去直连网卡 DNS 服务器的诊断工具。在未做底层全局接管的模式下，它们天生不会把查询交由本地端口处理；若想判断代理通道本身有没有问题，应当看客户端连接面板里的域名记录，或者直接测试借助代理端口发起的 HTTP 请求（如 curl -x）。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-08",
+        "question": "配置了 DoH（DNS over HTTPS）以后，如果节点刚断开会出现断网死锁吗？",
+        "answer": "确实容易发生死锁，尤其是当你把所有域名（包括代理节点自己的服务器域名）都指派给一个“必须走代理才能访问”的上游 DoH 时。解决死锁的关键是配置 default-nameserver 与 proxy-server-nameserver，用几个直连可达的加密或常规基础解析器专门负责解出节点入口与 DoH 域名本身，打破先有鸡还是先有蛋的循环。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-09",
+        "question": "节点切换到了日本机房，但检测页显示的 DNS 地区却在新加坡正常吗？",
+        "answer": "这在大型服务商的专线架构里很常见。不少跨境服务商会把多地入口的出口解析统一托管给同一组就近的高可用递归集群，只要 DNS 解析地本身处于境外可信区域、没有掉回本地宽带运营商，通常并不会触发内容访问失败。只有在极少数对出口与解析地理位置一致性要求极严的站点上，才需要单独微调。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      },
+      {
+        "id": "faq-art-034-10",
+        "question": "把国内直连域名交由国内 DoH 解析，会不会影响服务商套餐流量计费？",
+        "answer": "完全不会浪费你的套餐流量，反而还能省下不必要的消耗。直连规则下的流量与对应的国内解析查询都是直接通过本地宽带发往国内目标，根本不经过跨境节点的计费通道。只有确实命中代理规则组、通过节点传输的数据才会扣减账单上的 GB 额度，因此维护精准的国内外解析分工既快又省流量。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "dns-leak-self-check-workflow",
+        "sourceTitle": "代理环境下如何自查 DNS 解析异常与本地污染干扰",
+        "sourceUrl": "/articles/dns-leak-self-check-workflow/"
+      }
+    ]
+  },
+  {
+    "id": "art-035",
+    "slug": "corporate-vpn-and-proxy-coexistence",
+    "title": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+    "h1": "企业内网 VPN 与个人代理怎么合规并存不打架",
+    "description": "讲解远程办公场景下企业 VPN 与个人代理同时运行导致内网断联、默认路由冲突与内网域名解析失败的原理，并明确遵守公司安全规范前提下的分离路由与错峰切换做法。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "企业VPN和代理冲突",
+    "secondaryKeywords": [
+      "内网路由冲突排查",
+      "远程办公双通道",
+      "Split Tunneling分离",
+      "内网域名解析规则"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 9,
+    "summary": "远程办公时连上公司 VPN 就打不开外部文档，一开个人代理又掉出内网代码库与审批系统，根源在于两套虚拟网卡争抢默认路由和 DNS。本文首先强调合规边界，再讲清技术原理与最稳妥的并存方式。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "guangsuyun",
+      "kexinyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "可信云品牌档案",
+        "href": "/brands/kexinyun/"
+      },
+      {
+        "label": "选型口径说明",
+        "href": "/methodology/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "compliance-boundary-first",
+        "heading": "一、先划清公司设备与个人设备的合规边界",
+        "answerFirst": "公司配发的受控设备应严格遵守 IT 安全政策，不要尝试私自绕开企业网关或拆解单位下发的全局隧道。",
+        "paragraphs": [
+          "在讨论技术并存之前，必须把权限界限摆在最前面。许多企业的 SSL VPN、零信任客户端或桌面终端管理组件，是刻意设计成“全流量回传总部网关审计”的。这么做的目的是防止内网源代码、客户资料或财务文档外流，也保护办公终端免受公网恶意站点侵扰。如果在单位配发的电脑上强行篡改路由表、卸载代理策略或架设未报备的旁路工具，极易触发安全告警甚至触犯合规红线。",
+          "因此，真正健康且可长期坚持的做法是“设备物理隔离”：公司配发设备老老实实只跑单位允许的办公工具与内网 VPN，需要查阅公开海外技术资料或处理个人事务时改用自己的备用电脑、平板或手机。只有在你完全拥有管理权限的个人设备上，且公司远程接入政策允许按需分流（Split Tunneling）的前提下，才适合配置下文提到的路由共存方案。"
+        ]
+      },
+      {
+        "id": "why-default-routes-clash",
+        "heading": "二、两个软件同时开启时，究竟是谁抢了默认路由",
+        "answerFirst": "两套虚拟网卡都想写入更精细的 0.0.0.0/1 与 128.0.0.0/1 路由规则，同时争抢系统首选 DNS 后就会互相断流。",
+        "paragraphs": [
+          "在操作系统的路由表里，目标前缀越长的条目优先级越高。普通 Wi-Fi 默认路由只有宽泛的 0.0.0.0/0，而不少现代 VPN 和接管型代理工具都会悄悄塞入两条拆半的 0.0.0.0/1 和 128.0.0.0/1 来压过物理网卡，实现全流量拦截。当两者同时启动时，后启动的那一方要么把前者的内网网段吞进自己的隧道，要么把自己的控制信道误送进另一方的虚拟网卡，形成回环黑洞。",
+          "比路由抢夺更隐蔽的是内网域名解析打架。公司的代码仓库、OA 和数据库往往使用 .corp、.internal 或仅在内部可达的私有域名，它们只能被企业 VPN 下发的内部 DNS 解析。一旦个人代理客户端把全机所有域名查询都截留下来并扔给公网加密 DNS，即便 IP 路由表看起来完全正确，浏览器依然会因为查无此域名而反复报错。"
+        ],
+        "table": {
+          "caption": "三种远程办公并存思路的风险与适用度对照",
+          "headers": [
+            "并存方案",
+            "内网稳定性",
+            "合规安全度",
+            "最适合的人群"
+          ],
+          "rows": [
+            [
+              "物理双设备分开使用",
+              "互不干扰，零路由冲突",
+              "最高，符合绝大多数企业规定",
+              "使用公司受控笔记本的正式员工"
+            ],
+            [
+              "按时段手动单开切换",
+              "切换瞬间有短暂重连，平时稳定",
+              "较高，不修改企业路由策略",
+              "个人电脑兼顾办公、无同时高频需求"
+            ],
+            [
+              "仅浏览器走代理端口 + VPN 分流",
+              "路由层干净，需补配内网跳过列表",
+              "视公司远程接入策略是否允许而定",
+              "被允许使用 Split Tunneling 的个人设备"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "safe-coexistence-setup",
+        "heading": "三、获准前提下在个人设备上配置干净并存",
+        "answerFirst": "避开全机虚拟网卡重叠接管：让企业 VPN 只管内网段，个人代理仅提供本地端口并把内网段和内部后缀全量直连跳过。",
+        "paragraphs": [
+          "如果企业 IT 本身采用的就是按需分流 VPN（即只把公司 10.x.x.x、172.16.x.x 等私有网段导进办公隧道），在个人电脑上最清爽的并存法是只使用个人代理客户端的本地监听端口模式，而不要同时开两块全接管虚拟网卡。接着把企业内网域名后缀、内网 IP 段和 VPN 服务器公网登录地址全部加入绕过清单与直连规则，保证办公软件发出的每一个字节都原封不动走回企业通道。",
+          "在 DNS 层面上同样要做好分区：把公司内部专用后缀（例如 +.corp.example）在代理客户端的 nameserver-policy 中显式指派给企业 VPN 分配的内网 DNS IP，同时把它们加进 Fake-IP 的跳过名单。若个人工具和公司工具必须同时访问不同窗口，也可以给日常查阅资料的浏览器单独挂一个本地端口扩展，做到“办公浏览器纯直连内网，资料窗口走独立通道”，既干净又容易一眼核查。"
+        ],
+        "bullets": [
+          "先连企业 VPN，确认 route print（Windows）或 netstat -rn（macOS）里已出现内网段，再启动个人客户端。",
+          "将公司 VPN 的接入网关公网域名和 IP 写进 DIRECT，防止加密控制包被嵌套进另一条隧道后频繁掉线。",
+          "确认内网私钥、代码库和内部接口绝对不走任何第三方外部节点，避免数据泄露风险。",
+          "若一启动个人代理企业 VPN 就立刻弹出断开提示，说明企业端启用了完整性保护，应立刻停用并改用物理双设备方案。"
+        ]
+      },
+      {
+        "id": "troubleshooting-conflicts",
+        "heading": "四、遇到连上后内网打不开时的快速复原步骤",
+        "answerFirst": "依次比对路由表优先级、测试内网 IP 与域名连通性，先确认是“查不到域名”还是“包发错了网卡”。",
+        "paragraphs": [
+          "冲突发生时别急着同时狂点重连按钮。先在终端直接测一个已知的企业内网IP（如内部 Git 或跳板地址）能否连通，同时再测一遍对应的内部域名：如果 IP 能通但域名失败，说明病根百分百在 DNS 分流；如果连 IP 都超时，则是路由条目被抢占或者代理把连接误拽走了。把排查面瞬间缩小一半，就能精准改动对应的规则项。",
+          "另外，部分零信任办公软件会在每次连接成功时动态重写系统代理或检查本地网卡变动，一旦发现异常监听便主动断开保护自己。面对这种设计严谨的办公环境，最省心的方案不是反复试探如何瞒过检测，而是回到错峰单开或备用设备并行——既尊重公司的安全底线，也能把精力留给真正的工作本身。"
+        ]
+      }
+    ],
+    "conclusion": "企业 VPN 与个人代理冲突的本质是路由表和 DNS 主导权之争。公司配发终端应无条件遵循 IT 规范，优先采用设备物理隔离；只有获准分流的个人办公机，才适合通过端口模式、内网后缀直连与指定内网解析器实现稳妥并存。",
+    "faqs": [
+      {
+        "id": "faq-art-035-01",
+        "question": "连上公司 VPN 后，为什么一开个人代理客户端 VPN 就会自动掉线？",
+        "answer": "常见原因有两个：一是个人代理把公司 VPN 网关自己的公网连接也拽走了，导致心跳包出口突然切换、服务器主动踢出旧会话；二是企业客户端内置了安全自检，一旦检测到默认路由或虚拟网卡被第三方程序改写就会主动断开以防流量外泄。应先把网关地址设成直连，若仍断开则遵循公司策略改用双设备。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-02",
+        "question": "在公司配发的笔记本上可以自己加路由把部分流量分流出来吗？",
+        "answer": "不建议这样做，绝大多数公司配发电脑都受信息安全制度约束，私自改动路由表、关闭终端保护或绕开企业网关审计可能违反员工行为规范并触发安全中心告警。需要访问与工作无关的外部服务或个人账号时，使用自己的私人手机、平板或家用电脑进行隔离操作，才是既安全又合规的长久方案。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-03",
+        "question": "为什么内网 IP 能直接打开，但公司内部域名（如 oa.internal）却打不开？",
+        "answer": "IP 能通说明底层 VPN 隧道和路由表其实已经正确接通了内网，故障出在域名解析环节。个人代理客户端截留了该内部域名的查询并把它抛给了公网 DNS，而公网服务器根本不知道公司私有地址。把公司内部域名后缀加入跳过名单，并指定交由企业 VPN 分配的内网 DNS IP 解析即可恢复。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-04",
+        "question": "只打开代理客户端的本地端口模式，会不会比全局虚拟网卡更少冲突？",
+        "answer": "会的。本地端口模式不会往操作系统里强行塞入第二块虚拟网卡，也不会改动底层的 0.0.0.0/1 默认路由条目，因此和绝大多数按需分流型企业 VPN 可以和平共处。再配合浏览器端细分的直连排除规则，既能保证办公软件和内网数据库完全走原有通路，又能让需要查阅的外部资料窗格正常连通。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-05",
+        "question": "把公司内网域名放进个人代理时，误走代理节点会有什么风险？",
+        "answer": "一方面内网私有域名或内部 IP 在公网节点上根本不可达，会直接报错打不开；另一方面，如果请求里夹带了内部接口路径、登录令牌或敏感主机名，将其误发往外部第三方代理出口会带来严重的信息泄露隐患。务必把所有 10.0.0.0/8、172.16.0.0/12、192.168.0.0/16 以及企业内部后缀牢牢锁在直连与绕过清单里。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-06",
+        "question": "用 Windows 命令行怎么看当前是哪块网卡抢占了默认路由？",
+        "answer": "打开命令提示符或 PowerShell 输入 route print -4，重点看列表最上方目标为 0.0.0.0 且掩码为 0.0.0.0 或 128.0.0.0 的几行，对照最右边的“跃点数”和网关地址即可辨认。跃点数越低、掩码前缀越精细（如 128.0.0.0）的接口会优先吞掉所有流量，一看就能分清究竟是谁在主导当前出口。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-07",
+        "question": "公司用的是零信任全局网关，为什么连局域网打印机都失联了？",
+        "answer": "部分严格模式下的企业零信任客户端会关闭本地局域网访问权（禁止分流），防止外部设备横向穿透办公终端。遇到这种情况不要强行修改路由去放行，应当先联系公司运维确认该安全策略是否属于预期行为，并在需要打印或传文件时遵守企业指定的合规路径，避免触碰安全基线。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-08",
+        "question": "在 macOS 上同时使用企业 VPN 和个人代理，有哪些更稳妥的小习惯？",
+        "answer": "macOS 用户可以利用“网络设置”里的服务顺序调整与多位置功能，同时在个人代理软件的系统绕过列表里完整填好企业内网网段与域名。如果你只在 Chrome 里查资料而公司办公使用桌面客户端或独立浏览器，也可以通过不同配置档隔离代理状态，减少修改整机默认网络服务带来的连锁干扰。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-09",
+        "question": "为什么连上公司 VPN 后网速变慢，关掉 VPN 又一切飞快？",
+        "answer": "如果企业 VPN 采用全流量回传总部出口的设计，你访问任何外部网页、视频甚至拉取大型软件依赖都会先绕进公司网关，再受限于企业出口带宽与并发人数。这属于正常架构现象，并非你本机宽带或个人代理故障。涉及非工作需要的大文件下载，应遵循单位规定错峰或在私人设备上完成。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      },
+      {
+        "id": "faq-art-035-10",
+        "question": "经常需要远程办公和跨网查阅技术资料的人，怎么安排客户端最省心？",
+        "answer": "最省心的方案是分工清晰：先确保办公电脑严守企业安全政策，只运行授权内网工具；日常查阅公开资料则在私人备用机或独立平板上使用稳定的代理订阅。如果你偶尔需要在无受控策略的个人电脑上分时段切换两套工具，建议养成就事退出其中一套的习惯，尽量避免同时让两套驱动接管同一个系统栈。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "corporate-vpn-and-proxy-coexistence",
+        "sourceTitle": "企业内网 VPN 与个人代理客户端并存方案：避免默认路由互相打架",
+        "sourceUrl": "/articles/corporate-vpn-and-proxy-coexistence/"
+      }
+    ]
+  },
+  {
+    "id": "art-036",
+    "slug": "hotel-and-airport-captive-portal-tips",
+    "title": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+    "h1": "公共 Wi-Fi 认证页不弹出：临时直连登录与重连方法",
+    "description": "面向差旅场景解释酒店、机场与咖啡厅强制门户（Captive Portal）在代理开启时无法唤起认证页面的机理，给出安全放行、手动触发与登录完再恢复连接的操作顺序。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "连酒店WiFi代理弹不出认证",
+    "secondaryKeywords": [
+      "公共WiFi强制门户",
+      "机场WiFi登录超时",
+      "CaptivePortal探测地址",
+      "差旅代理切换顺序"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "入住酒店或候机连上无线后信号满格却刷不出网页，多半是强制认证页被仍在运行的代理规则拦截。本文说明门户探测机制，并整理出手机与电脑都能照搬的临时直连登录步骤和公共网络卫生习惯。",
+    "relatedBrands": [
+      "huanqiuti",
+      "shandianshu",
+      "sujie",
+      "guangnianti"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "闪电鼠品牌档案",
+        "href": "/brands/shandianshu/"
+      },
+      {
+        "label": "速界品牌档案",
+        "href": "/brands/sujie/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-portal-stays-hidden",
+        "heading": "一、信号满格却弹不出登录页的根本原因",
+        "answerFirst": "系统用来探测网络是否通畅的轻量化 HTTP 请求被代理截获或走偏，路由器无法返回 302 跳转至认证界面。",
+        "paragraphs": [
+          "酒店、机场、高铁站和连锁商场的公共无线网络普遍部署了强制门户（Captive Portal）：在你完成房号验证、短信登记或点击服务条款之前，网关只放行极少数内部认证页地址，同时把所有普通的明文 HTTP 探测请求拦截并改写成一个跳转响应，提示手机或笔记本自动弹出登录窗口。",
+          "如果设备上正开着代理客户端，就会出现两种卡死情形：一是探测请求试图直接钻进一条根本还没连上公网的加密节点隧道，结果只换来冷冰冰的连接超时；二是客户端里的本地 DNS 接管给内部认证域名发回了虚假占位 IP，浏览器就算收到了跳转链接也找不到酒店内网里那台登录服务器。此时界面上往往只显示“已连接但无互联网”，完全看不到任何输入验证码的地方。"
+        ],
+        "table": {
+          "caption": "常见系统 Captive Portal 探测机制与受阻表现",
+          "headers": [
+            "操作系统",
+            "典型探测目标",
+            "被代理阻拦后的表现",
+            "快速触发思路"
+          ],
+          "rows": [
+            [
+              "iOS / macOS",
+              "captive.apple.com",
+              "Wi-Fi 图标正常但久久不弹登录窗",
+              "先暂挂连接，再用 Safari 打开明文 HTTP 页面"
+            ],
+            [
+              "Windows 10/11",
+              "msftconnecttest.com",
+              "右下角小地球图标，浏览器打不开网页",
+              "断开代理后访问 neverssl.com 或网关 IP"
+            ],
+            [
+              "Android",
+              "connectivitycheck 系列域名",
+              "状态栏感叹号，点登录提示加载中断",
+              "临时停用代理应用并重连一次当前无线"
+            ],
+            [
+              "公共网关直达",
+              "无线分配的默认网关地址",
+              "任何 HTTPS 外网都只报证书不匹配",
+              "查看 IP 详情里的路由器地址并直接用 HTTP 访问"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "five-step-connect-order",
+        "heading": "二、差旅落地时的五步直连登录标准顺序",
+        "answerFirst": "先把代理切回暂停，用明文 HTTP 地址唤出登录页并完成放行，确认普通国内网页秒开后再恢复节点。",
+        "paragraphs": [
+          "最省力的动作永远是“先放行，后加密”。连上陌生的公共 Wi-Fi 后，第一步先把手机或电脑上的代理客户端临时暂停（或将连接开关置于断开状态），保证系统的 DHCP 解析和 HTTP 探测完全直达酒店路由器。通常停用几秒后，系统弹窗就会自动跃出屏幕。",
+          "如果等了十几秒仍没动静，第二步打开浏览器新建一个空白标签页，手动键入 http://neverssl.com 或 http://captive.apple.com 这类刻意不强制跳转 HTTPS 的明文测试地址——注意前面一定要写 http:// 而不是 https://，因为未认证状态下的 HTTPS 网页往往会被门户拦截后直接报证书警告，浏览器出于安全考虑会直接拦截跳转。等短信验证、房号确认或点击同意条款完成并出现欢迎页，再打开一个普通国内站点确认外网已放行，最后才重新启动代理客户端。"
+        ],
+        "bullets": [
+          "若明文测试页仍打不开，进无线详情抄下“路由器/默认网关”的数字地址，用 http://网关IP 尝试直接唤醒认证屏。",
+          "完成认证后如果部分应用仍显示离线，关闭无线开关五秒再重连通常能刷新会话令牌。",
+          "多终端入住同一间房时，部分酒店按 MAC 地址计数，手机切了随机私有地址可能导致每次重连都要再认证一次。",
+          "校园网或会议室公共无线同样有自己的计费与实名策略，应按现场指引完成认证，不要尝试绕开认证机制。"
+        ]
+      },
+      {
+        "id": "keeping-portal-domains-direct",
+        "heading": "三、把探测域名与私有网段固定加进跳过列表",
+        "answerFirst": "经常出差的人可以把常见系统连通性检测域名写入直连和 Fake-IP 跳过列表，减少每次重连手动切换的麻烦。",
+        "paragraphs": [
+          "对于高频往返于机场和酒店之间的差旅用户，每次落地都要反复停开代理确实略显繁琐。在客户端配置文件里，把各平台用于探测门户的域名（例如 captive.apple.com、connectivitycheck.gstatic.com、www.msftconnecttest.com、detectportal.firefox.com 等）以及常用局域网网关段纳入直连与跳过占位映射的清单，可以让系统原生弹窗机制在多数时候提前拿到正确的跳转指令。",
+          "不过要留意一个现实边界：不少机场和酒店的认证服务器会使用随机生成的内部子域名或临时跳转 IP，而且未认证时所有外网流量都会被网关劫持。因此哪怕配置了探测域名直连，一旦遇到登录页白屏或证书红警，最干脆高效的做法依然是花十秒钟暂停代理、走完认证再恢复，不必为此把规则集改得过于庞杂。"
+        ]
+      },
+      {
+        "id": "public-wifi-hygiene",
+        "heading": "四、公共无线下的安全习惯与流量备选方案",
+        "answerFirst": "认证完成后尽量尽快恢复加密通道，同时关掉系统文件共享；遇到限速或频繁掉线的热点果断切回手机蜂窝。",
+        "paragraphs": [
+          "公共 Wi-Fi 的本质是和同一大厅或楼层里陌生设备共处的开放局域网。在你完成认证、重新拉起代理客户端时，记得检查客户端是否保持正常的证书校验开关，不要因为刚才认证页弹出过证书提醒就误把安全校验长期关掉。在 Windows 里记得把新连上的酒店无线标为“公用网络”，避免暴露本地共享文件夹或调试端口。",
+          "另外，部分酒店宽带对长连接有空闲超时机制，隔一两个小时就会强行踢回认证页；如果你的工作正好处于重要视频会议或提交代码的关键节点，随身备一份轻量的手机蜂窝流量或者低门槛不限时应急流量包（例如归档中可按需消耗的随心小包）来做热点兜底，远比反复蹲在角落刷新酒店认证页更让人踏实。"
+        ]
+      }
+    ],
+    "conclusion": "公共 Wi-Fi 认证页失踪几乎都源自“加密代理抢跑在门户放行之前”。遵循先暂停直连、用明文 HTTP 唤起登录、确认放行后再恢复加密的节奏，并辅以公用网络隔离与蜂窝热点兜底，就能让差旅联网变得清爽可靠。",
+    "faqs": [
+      {
+        "id": "faq-art-036-01",
+        "question": "在酒店连上无线后，浏览器输入 baidu.com 为什么一直报证书警告弹不出登录页？",
+        "answer": "这是因为现代浏览器默认会尝试用 HTTPS 加密方式访问常见大站，而酒店认证网关在放行之前会把连接劫持到自己的本地登录页并递出不匹配的证书。浏览器为了保护你不被冒充网站监听，直接阻断了加载。正确办法是先暂停代理，然后改用不带 s 的明文地址 http://neverssl.com 访问，网关就能顺利跳出认证画面。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-02",
+        "question": "为什么 iPhone 开着按需连接，每次进机场连免费无线都卡死？",
+        "answer": "按需连接会在手机切换无线信号的瞬间立刻尝试拉起隧道，然而此时机场网络还没通过短信验证，根本放行不了任何外部节点的加密包。隧道不断重试超时，就会顺带拖垮系统自己的门户探测请求。遇到机场或咖啡厅网络，先在控制中心把按需开关或代理暂挂，完成认证看到普通网页打开后再恢复即可。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-03",
+        "question": "试了明文测试页还是白屏，怎么找到酒店的认证入口地址？",
+        "answer": "可以打开手机或电脑的无线网络详情页，找到“路由器”或“默认网关”那一栏的局域网数字（常见如 10.x.x.1 或 192.168.x.1），把它直接填进浏览器并加上 http:// 前缀访问。不少商用网关收到直达请求时会主动把你重定向到认证首页；如果依然白屏，顺便核对一下 IP 设置是否误留了手动静态地址。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-04",
+        "question": "酒店明明已经认证成功了，一开代理又立刻掉回无网络状态怎么办？",
+        "answer": "先确认此刻关掉代理后直连国内网页是否仍然正常，若直连正常而开代理全断，可能是酒店网关对常用代理端口做了限制，或者当前节点入口与酒店出口之间抖动较大。此时可以先在订阅里换用另一组不同出口或另一协议的节点试试；如果酒店对第三方加密隧道限制较严，出于稳妥考虑可直接改用手机热点办公。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-05",
+        "question": "为什么第二天早上睡醒，酒店 Wi-Fi 又要求重新弹页面登录？",
+        "answer": "大多数酒店和商场的门户网关都设置了固定会话有效期（比如 12 小时或 24 小时），到期后会自动清除旧设备的放行记录，防止离店住客长期占用带宽。遇到早上突然全节点超时的情况，先暂停代理并用手机看一眼直连网页是否跳回了登录界面，重新点一次确认就能恢复全天连接。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-06",
+        "question": "macOS 电脑每次弹完登录窗口点完成后，Safari 却提示连不上互联网？",
+        "answer": "这是因为 macOS 内置的独立认证弹窗浏览器有时无法正确同步之前已经被代理改写过的 DNS 缓存。登录完如果提示异常，可以先关掉弹窗，在网络偏好里确认 DNS 没有残留旧的手工地址，再把无线关闭几秒重新连接。随后打开常规浏览器确认直连网页顺畅加载，再开启代理客户端。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-07",
+        "question": "在公共 Wi-Fi 上连代理需要特意改成“公用网络”配置吗？",
+        "answer": "非常建议在 Windows 弹出询问时选择“公用网络”。这个选项会收紧系统防火墙策略，关闭同网段设备对你电脑的局域网发现、文件和打印机共享端口，降低陌生人在同一个咖啡厅或机场热点里横向探测你设备的风险。它并不会影响你正常连出外部网页，也不会干扰正规代理客户端的出站通信。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-08",
+        "question": "为了防酒店认证冲突，可以把 DNS 永久固定成公共地址吗？",
+        "answer": "不建议在常跑差旅的设备上长期写死静态 DNS。很多酒店和机场的强制门户依赖自己内网下发的 DNS 来把认证域名解析到局域网登录机 IP；一旦你写死了外部公共 DNS，不仅登录页面根本找不到，认证前外部 DNS 的查询包还会被网关直接丢弃。只有回到家里固定宽带时，才按需设置自定义上游。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-09",
+        "question": "笔记本连着手机热点上网时，还需要走这套认证流程吗？",
+        "answer": "不需要。手机蜂窝数据走的是运营商 SIM 卡身份鉴权，不存在浏览器强制门户页拦截，笔记本连上自己手机开启的个人热点后可以直接启动代理客户端正常连接。遇到机场大厅高峰期公共无线严重拥塞、或者认证页怎么刷新都打不开时，切换手机热点往往是最省心快速的替代路线。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      },
+      {
+        "id": "faq-art-036-10",
+        "question": "在公共场所连完 Wi-Fi 看到弹出证书异常提示，可以直接点继续忽略吗？",
+        "answer": "在完成认证之前看到 HTTP 跳转到登录页是常见流程，但如果认证完成且已经恢复上网之后，访问邮箱、网银或工作系统仍频繁弹出陌生证书警告，绝对不要点继续忽略。那往往意味着当前热点存在异常劫持或网络环境不够可信，应当立刻断开该公共无线并切换至自己的蜂窝数据重新操作。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "hotel-and-airport-captive-portal-tips",
+        "sourceTitle": "酒店与机场公共 Wi-Fi 认证页弹不出来？临时直连登录与重连技巧",
+        "sourceUrl": "/articles/hotel-and-airport-captive-portal-tips/"
+      }
+    ]
+  },
+  {
+    "id": "art-037",
+    "slug": "ipv6-routing-conflict-diagnostics",
+    "title": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+    "h1": "双栈开启 IPv6 后分流偶发失效的排查要点",
+    "description": "针对家庭宽带与手机蜂窝普遍启用 IPv6 双栈的现状，拆解 AAAA 记录抢先、IPv6 旁路直出、节点出口不支持 v6 与规则库缺项四大诱因，并提供可落地的核验方法。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "代理IPv6分流失效",
+    "secondaryKeywords": [
+      "IPv6双栈分流冲突",
+      "AAAA解析抢跑",
+      "客户端ipv6开关",
+      "IPv6旁路泄漏"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "同一条配置在公司纯 IPv4 网络里运行丝滑，回到家里光猫下或切换到 5G 蜂窝后，某些海外站点却突然绕开规则或报错不可达，罪魁祸首往往藏在 IPv6 双栈协商里。本文逐项拆解双栈环境里的常见错位。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "langwang",
+      "feiv"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "浪网品牌档案",
+        "href": "/brands/langwang/"
+      },
+      {
+        "label": "飞V品牌档案",
+        "href": "/brands/feiv/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-dual-stack-breaks-rules",
+        "heading": "一、为何加上 IPv6 以后，本来好好的分流规则会失灵",
+        "answerFirst": "现代操作系统默认遵循 IPv6 优先（Happy Eyeballs），一旦客户端只管了 IPv4 流量或规则缺 IPv6 段，请求就会直接走本地出口。",
+        "paragraphs": [
+          "过去家庭宽带大多只分配 IPv4 地址，代理客户端只需要管好 0.0.0.0/0 这一条大路就能覆盖所有出站请求。如今国内三大运营商的光猫和手机蜂窝网络几乎全部默认下发公网 IPv6 地址，浏览器打开站点时会同时发出 A（IPv4）与 AAAA（IPv6）两类查询，并且优先尝试经由 IPv6 建立连接。",
+          "如果代理客户端核心里关掉了 IPv6 选项、或者虚拟网卡只捕获了 IPv4 路由却没接管 ::/0，就会出现极其隐蔽的“双通道撕裂”：IPv4 请求规规矩矩走进节点，IPv6 请求却悄无声息地从物理网卡直奔公网出去。结果轻则出现地区检测站显示你的宽带归属地、重则目标海外站点直接连接超时。"
+        ],
+        "table": {
+          "caption": "IPv6 双栈环境下四类常见异常与对应现象",
+          "headers": [
+            "异常环节",
+            "典型外在表现",
+            "核心原因",
+            "建议调整思路"
+          ],
+          "rows": [
+            [
+              "IPv6 DNS 未接管",
+              "规则面板看不到域名，却直接出现直连失败",
+              "路由器下发了运营商 IPv6 DNS",
+              "在核心配置中统一接管或过滤非期望 v6 查询"
+            ],
+            [
+              "AAAA 记录空转",
+              "网页打开前先卡顿两三秒再突然秒开",
+              "节点不支持 v6 出口，浏览器等超时后回退 v4",
+              "核实节点 v6 能力，必要时关闭核心内 ipv6 解析"
+            ],
+            [
+              "IP 规则库缺段",
+              "域名规则命中正常，纯 IP 直连规则却失灵",
+              "老规则集只含 IPv4 CIDR，没有 IPv6 段",
+              "更新至同时含 v4/v6 的规则集或优先域名分流"
+            ],
+            [
+              "出口地区显示混乱",
+              "同一网站时而显示节点地区、时而显示本地",
+              "部分接口走 v4 代理，另一部分走 v6 直出",
+              "确保代理模式同时覆盖双栈并关闭多余旁路"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "client-ipv6-settings-explained",
+        "heading": "二、核心配置里的 ipv6 开关到底该开还是该关",
+        "answerFirst": "如果订阅节点本身明确支持双栈且你必须访问纯 v6 资源则开启；否则仅在代理侧关闭 AAAA 解析通常更省心。",
+        "paragraphs": [
+          "很多新手容易混淆“操作系统里的网卡 IPv6”和“代理内核配置文件里的 ipv6 字段”。即便家里宽带已经拥有公网 IPv6、且你平时需要用它直连 NAS、PT 站或校园 IPv6 资源，也完全不必为了修好代理分流就一把掐断整台电脑网卡的 IPv6——那反而会拖垮本地内网服务。",
+          "在代理客户端内部，要分清两个独立动作：第一是决定客户端是否监听和转发 IPv6 流量（如核心全局 ipv6 参数与虚拟网卡的 inet6 路由）；第二是决定 DNS 模块是否向下游返回 AAAA 记录。若你手头订阅的服务商节点入口与出口都以 IPv4 为主，把代理域名解析中的 IPv6 响应收紧或由核心按 IPv4 优先建连，既保留了直连国内视频站的 IPv6 优势，又消除了境外网页等 v6 超时再回退的僵直卡顿。"
+        ],
+        "bullets": [
+          "国内直连网站（如主流视频、云盘和高校资源）通常已完备支持 IPv6，放行直连有助于分担拥堵。",
+          "海外节点如果出口端没有稳定 IPv6 路由，开启客户端 DNS 的 AAAA 返回只会平白增加连接等待。",
+          "使用旁路由接管全家设备时，务必核查主路由是否绕过旁路由直接下发了 RA 通告，防止手机拿着主路由的 v6 网关直接飞走。"
+        ]
+      },
+      {
+        "id": "checking-dual-stack-leak",
+        "heading": "三、三步核实你的请求究竟走了哪一条栈",
+        "answerFirst": "同时测一遍 IPv4 出口、IPv6 出口和客户端连接列表，三处数据互相印证才能抓出旁路。",
+        "paragraphs": [
+          "排查时不要只打开一个只认 IPv4 的测速网页看归属地。第一步分别访问一个仅支持 IPv4 的出口查看页和一个支持双栈显示的检测页，看看两个页面给出的来源地址是否都符合预期；如果 IPv4 显示节点出口、IPv6 却大方地亮出了你家宽带的真实前缀，那就是典型的 IPv6 绕路直出。",
+          "第二步回到客户端实时连接面板里，筛选关键词或按目标地址格式查找有没有冒出带冒号格式的 IPv6 目的记录，并核对它们右侧标出的策略是“代理节点”还是“直连”。第三步检查本地网卡详情里的 IPv6 地址与 DNS 列表，确认是否同时存在两个不同来源的网关通告，尤其是旁路由玩家最容易在此处抓到“主路由偷偷抢单”的证据。"
+        ]
+      },
+      {
+        "id": "mobile-and-home-router-tips",
+        "heading": "四、手机 5G 与家用双路由环境的专项避坑",
+        "answerFirst": "手机蜂窝常以 IPv6-only/464XLAT 工作，确保客户端不过度屏蔽底层转换；双路由环境则需统一由一台网关发地址。",
+        "paragraphs": [
+          "很多人觉得奇怪：明明家里 Wi-Fi 没问题，出门切到 5G 流量后部分小众 App 却突然打不开。其实国内部分地区的蜂窝网络早已转向 IPv6 单栈配合 NAT64/464XLAT 转换技术来节省地址。如果客户端配置里盲目写死“屏蔽全部 IPv6 流量”或拦截了转换前缀，App 就会在纯 v6 环境下瞬间断联。遇到蜂窝切换异常时，优先让手机客户端保持默认的双栈兼容设置，再查规则里有没有硬编码 IPv4 专用地址。",
+          "至于家里使用主路由加旁路由组合的进阶玩家，要牢记 IPv6 的无状态自动配置（SLAAC/RA）和 IPv4 的 DHCP 是两套机制。即使你在主路由 DHCP 里把默认网关指给了旁路由，只要主路由还在广播 IPv6 RA 通告，家里的手机和平板照样会沿着 IPv6 路径直接溜出主路由网关。关掉主路由的局域网 RA 广播，或者改用统一网关方案，才能让全家双栈流量规规矩矩听从同一份分流表。"
+        ]
+      }
+    ],
+    "conclusion": "双栈时代的分流失效，本质是“规则管住了 IPv4，却漏掉了 IPv6 这条高速辅道”。不必一刀切地禁用网卡 IPv6，只要弄清节点出口能力、收紧冗余 AAAA 解析、更新双栈规则集并检查主路由 RA 广播，就能让两套协议各自跑在正确的轨道上。",
+    "faqs": [
+      {
+        "id": "faq-art-037-01",
+        "question": "家里宽带有公网 IPv6，开代理时必须把电脑网卡的 IPv6 关掉吗？",
+        "answer": "通常不需要粗暴地关掉整块网卡的 IPv6。网卡 IPv6 对访问高校资源、直连家里 NAS 和部分国内大站速度很有帮助。真正容易引发分流错乱的是代理核心自身没有接管或正确过滤 AAAA 解析。只要把代理侧的策略理顺，同时避免主路由旁路下发冲突地址，完全可以做到“国内享受 v6 直连、海外走节点稳稳分流”。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-02",
+        "question": "为什么测试网页显示我的 IPv4 在海外节点，IPv6 却还是国内宽带地址？",
+        "answer": "这是最典型的双栈旁路直出症状。原因在于客户端当前的代理模式或虚拟网卡只接管了 IPv4 默认路由，没有把 ::/0 对应的 IPv6 流量也纳入处理，而操作系统在同时拿到两种地址时会优先从物理网卡走 IPv6。检查客户端是否开启 IPv6 接管或合理关闭对代理域名的 AAAA 返回即可修复。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-03",
+        "question": "网页总要转圈两三秒才突然刷出来，跟 IPv6 有关吗？",
+        "answer": "很有可能有关，这正是 Happy Eyeballs 回退机制的特征现象。浏览器同时拿到 AAAA 和 A 记录后先尝试连 IPv6，但若当前节点出口或中间路由不支持 IPv6，请求就会白白干等几秒超时，然后浏览器才被迫切回 IPv4 瞬间完成加载。把核心内 DNS 的 IPv6 解析关掉做一次对照测试，就能立刻验证是否源自此处。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-04",
+        "question": "旁路由已经改好网关指向了，为什么手机刷海外视频还是偶尔绕开旁路由？",
+        "answer": "绝大多数旁路由教程只改了 IPv4 的 DHCP 网关和 DNS，却忘了主路由本身仍在向局域网不停广播 IPv6 RA 通告。现代手机拿到公网 IPv6 地址后，会直接跳过旁路由把流量扔给主路由直出公网。检查主路由管理界面里的 IPv6 局域网分配选项，关闭冲突的 RA 通告或交由旁路由统一管理即可解决。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-05",
+        "question": "如果服务商节点本身只提供 IPv4 入口，我在国内 IPv6-only 蜂窝下能连上吗？",
+        "answer": "通常依然可以连上，前提是运营商的 NAT64/464XLAT 网关工作正常，且你在客户端订阅里使用的是域名而非写死的纯 IPv4 字面量。因为域名能够在纯 v6 环境下被运营商网关合成为可路由的过渡地址。如果在老旧配置里直接把入口写死了纯 IPv4 数字，反而容易在单栈蜂窝下出现无法建连的问题。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-06",
+        "question": "如何快速判断自己当前的分流规则集有没有包含 IPv6 地址段？",
+        "answer": "打开客户端使用的规则集或 GEOIP 列表文件搜索冒号特征（例如 ::/ 前缀或常见 v6 CIDR 片段），或者直接查看维护者的规则说明页。不少几年前的老旧精简规则集只收录了 IPv4 国家段，遇到含 AAAA 的目标就会直接漏进兜底策略。定期更新至现代主流维护分支的规则集能省去大量漏匹配。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-07",
+        "question": "用代理连接时把核心里的 ipv6 设成 false，会影响 BT 下载或连家里 NAS 吗？",
+        "answer": "代理核心里的 ipv6 开关只管辖“经过代理内核接管的流量和内核自身发出的解析”。如果家里 NAS 或直连下载器根本不经过代理端口，或者走的是系统原生直连通道，它们依然可以畅快地使用物理网卡上的公网 IPv6 地址；只有在全局接管模式下拦截了所有连接时，才会连带影响这些内部应用。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-08",
+        "question": "为什么某些站点用手机流量直连打开正常，开了 Wi-Fi 和代理反而报地址不可达？",
+        "answer": "这种对比通常说明Wi-Fi环境下的 IPv6 前缀或 MTU 与代理隧道之间出现了兼容摩擦，或者节点刚好缺少对应站点的 IPv6 出站路由。可以先用无痕窗口对比该站点的 IPv4 和 IPv6 响应情况，若在代理设置中暂关 AAAA 返回后立刻恢复秒开，就印证了是节点端双栈支持不均导致的握手卡顿。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-09",
+        "question": "IPv6 的局部链路地址（fe80:: 开头）出现在连接日志里需要拦截吗？",
+        "answer": "fe80:: 开头的地址属于局域网内部通信专用的链路本地地址，用来做路由器邻居发现、局域网投屏和打印机通讯，根本不会被转发到公网。如果你在代理规则里看到了这类地址，直接放进直连跳过列表即可，切勿误将它送往远端代理节点，否则反而可能拖累家里 AirPlay 或共享盘的正常工作。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      },
+      {
+        "id": "faq-art-037-10",
+        "question": "校园网给每个寝室都分了公网 IPv6，使用代理时该遵循什么原则？",
+        "answer": "校园网的 IPv6 资源通常直连学术库和校内镜像站速度非常理想，而且校内往往有明确的网络使用与计费规范。建议在配置中确保校内域名与教育网段全部直连走校园本身，既避免消耗个人订阅流量，也避免违规路由转发引发校园安全系统告警；遇到校内网络异常时优先联系学校网管部门处理。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "ipv6-routing-conflict-diagnostics",
+        "sourceTitle": "开启 IPv6 后分流规则偶发失效怎么查：双栈环境排查要点",
+        "sourceUrl": "/articles/ipv6-routing-conflict-diagnostics/"
+      }
+    ]
+  },
+  {
+    "id": "art-038",
+    "slug": "webrtc-exposure-and-browser-hygiene",
+    "title": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+    "h1": "浏览器 WebRTC 地址暴露现象与隐私核查指南",
+    "description": "客观解释 WebRTC 在网页音视频通话中探测候选地址的原理，区分内网 mDNS 混淆、公网候选回传与真实隐私风险，并给出主流浏览器的常规设置核查清单。",
+    "category": "运维与安全",
+    "articleType": "guide",
+    "primaryKeyword": "浏览器WebRTC设置",
+    "secondaryKeywords": [
+      "WebRTC候选地址原理",
+      "mDNS隐藏内网IP",
+      "浏览器隐私配置核查",
+      "网页会议兼容平衡"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "打开某些隐私检测页时，标红的 WebRTC 一栏常让新手大惊失色。其实它并非浏览器漏洞，而是实时音视频打洞机制的正常产物。本文讲清真正需要留意的暴露情形，以及如何在保护隐私和不弄坏网页会议之间取得平衡。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "guangsuyun",
+      "yinxingren"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "选型口径说明",
+        "href": "/methodology/"
+      },
+      {
+        "label": "隐形人品牌档案",
+        "href": "/brands/yinxingren/"
+      },
+      {
+        "label": "全部品牌名录",
+        "href": "/brands/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "how-webrtc-candidates-work",
+        "heading": "一、WebRTC 究竟在后台传递了哪几类地址",
+        "answerFirst": "为了建立低延迟的点对点音视频通话，浏览器会借助 STUN 探测并收集局域网、反射公网和中继三类候选地址。",
+        "paragraphs": [
+          "WebRTC 是现代浏览器原生支持的实时通信标准，你在网页版在线会议、远程协作白板或客服语音里点下“开启麦克风”时，背后就是它在工作。为了让身处不同家庭路由器后面的两台电脑尽量直接通话、减少绕行中转服务器造成的卡顿，浏览器会主动向 STUN 服务器发出一枚轻量的 UDP 探测包，借此得知自己对外呈现的地址和端口。",
+          "正因为这一探测多半使用独立的 UDP 套接字发起，如果在常规仅接管网页 HTTP 的代理模式下，探测包可能不会走代理隧道，而是直接经由物理网卡飞向外部 STUN 服务器。结果便是：网页请求明明披着节点的海外出口身份，STUN 探测却把你本机真实的宽带反射公网地址回传给了当前打开的网页脚本。"
+        ],
+        "table": {
+          "caption": "WebRTC 检测报告中三类常见候选字段的真实含义",
+          "headers": [
+            "候选字段类型",
+            "常见显示格式",
+            "隐私敏感度",
+            "一般应对建议"
+          ],
+          "rows": [
+            [
+              "mDNS 混淆名",
+              "随机 UUID 加上 .local 后缀",
+              "低（现代浏览器已隐藏内网 IP）",
+              "属于正常保护机制，无需额外折腾"
+            ],
+            [
+              "私有局域网地址",
+              "192.168.x.x 或 10.x.x.x",
+              "中低（老旧版本或授予媒体权限后出现）",
+              "升级浏览器并核对 mDNS 保护是否开启"
+            ],
+            [
+              "STUN 反射公网地址",
+              "真实宽带 IPv4 或 IPv6 地址",
+              "较高（可能与当前 HTTP 出口地不一致）",
+              "按需收紧 WebRTC 路由策略或开启 UDP 代理"
+            ],
+            [
+              "节点出口或中继地址",
+              "与当前代理节点出口一致的地址",
+              "低（与网页本身看到的信息相符）",
+              "代表流量已对齐，正常保留即可"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "mdns-and-modern-defaults",
+        "heading": "二、先别慌：现代浏览器早已默认遮蔽了内网真实地址",
+        "answerFirst": "看到一长串乱码字母加 .local 结尾时不必担心，那是浏览器用 mDNS 生成的临时别名，用来替你藏起内网 IP。",
+        "paragraphs": [
+          "早些年的网文教程经常用“随便一个网站都能读出你家 192.168.1.105”来渲染焦虑，但如今主流版本的 Chrome、Edge、Safari 和 Firefox 都已经默认部署了 mDNS 随机化机制。只要用户没有主动授予该站点摄像头或麦克风权限，网页拿到的局域网候选就只是一串无意义的临时 .local 主机名，根本无法借此描绘你的内网拓扑。",
+          "因此，在审视检测结果时请把注意力集中在“Public IP / srflx 反射公网地址”那一栏。如果里面空白，或者显示的正是你当前所选节点的出口地区，就代表并不存在明显的双出口错位；只有当检测页明确回显了你家本地宽带的真实公网 IP 时，才值得动用下面几项常规收紧设置。"
+        ]
+      },
+      {
+        "id": "browser-policy-options",
+        "heading": "三、主流浏览器的常规隐私收紧与会议兼容权衡",
+        "answerFirst": "一刀切禁用 WebRTC 会弄坏网页会议和部分验证页；改用“仅走已选代理接口”模式通常是更务实的平衡点。",
+        "paragraphs": [
+          "面对 WebRTC 候选地址错位，盲目安装来源不明的拦截插件有时反而适得其反——不仅会让网页版视频会议、在线语音面试直接失声报错，部分低质量插件还会申请读取全部网页数据的过宽权限。更好的思路是优先使用浏览器原生开关、靠谱的开源隐私选项，或者在代理客户端侧确认 UDP 流量已被合理接管。",
+          "在 Chrome 和 Edge 中，可以借助主流隐私保护组件或企业策略将 WebRTC IP 处理模式设为 disable_non_proxied_udp（禁止绕开代理的直连 UDP 候选），这样网页只能利用当前代理通道或中继服务器通信，不会擅自掏出物理网卡的真实公网地址；Firefox 则可以在高级配置页面核对 media.peerconnection.ice.default_address_only 与 media.peerconnection.ice.proxy_only_if_behind_proxy 两个选项。需要开重要网页视频会议时，只要在可信办公站点临时放行，就能兼顾流畅通话和日常隐私。"
+        ],
+        "bullets": [
+          "优先确认浏览器升级到最新稳定版，确保 mDNS 隐藏局域网地址机制默认生效。",
+          "谨慎授予陌生网页摄像头、麦克风与位置信息权限，授权动作本身有时会放宽地址探测范围。",
+          "定期清理久未使用的浏览器扩展，减少不必要的后台探测与脚本权限叠加。",
+          "若在公司或学校设备上进行远程会议，遵循单位 IT 指定的浏览工具与安全设置即可。"
+        ]
+      },
+      {
+        "id": "broader-browser-hygiene",
+        "heading": "四、比单个 WebRTC 开关更值得养成的浏览器卫生习惯",
+        "answerFirst": "真正决定日常浏览安全感的是“多配置档隔离、第三方跟踪限制、定期清 Cookie 与拒绝不明扩展”这套组合拳。",
+        "paragraphs": [
+          "不少用户在测试网站里把每一项绿灯都刷到满分，却在同一个浏览器窗口里同时登录着真实姓名邮箱、社交媒体、网盘和来历不明的下载页，甚至装着十几个功能重叠的免费脚本扩展。实际上，账号 Cookie 关联和浏览器指纹带来的长期追踪强度，往往远大于单次局域网 mDNS 显示。",
+          "更轻松高效的日常卫生法是利用 Chrome/Edge 的“多个人资料”或 Firefox 容器功能：一个干净的资料专门用于网银、政务和核心工作账号（尽量零扩展、纯直连），另一个资料用于日常海外查阅与测试，偶尔需要核对隐私状态时直接用无痕窗口验证。把场景拆开以后，不仅不会因为隐私策略过严把常用办公页弄挂，整个桌面也清爽得多。"
+        ]
+      }
+    ],
+    "conclusion": "WebRTC 检测页并不是非黑即白的考卷：mDNS 随机别名无需焦虑，真正要留意的是未受代理覆盖的公网反射候选。配合“禁止非代理直连 UDP”或合理的 UDP 接管策略，再加上分资料隔离与精简扩展，就能在通话顺畅和日常隐私之间拿到稳妥平衡。",
+    "faqs": [
+      {
+        "id": "faq-art-038-01",
+        "question": "隐私检测网页里 WebRTC 显示一串带 .local 后缀的乱码，是不是暴露了我家地址？",
+        "answer": "不是的，这恰恰说明现代浏览器的保护机制正在正常生效。那串随机字母数字组合加上 .local 结尾叫做 mDNS 混淆主机名，浏览器故意用它替换掉了你真实的局域网私有 IP，网页脚本读到的只是一个临时化名，无法凭此反推出你的物理位置或家里路由器的网段信息，完全可以放心。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-02",
+        "question": "直接把浏览器的 WebRTC 功能彻底关死会有什么副作用？",
+        "answer": "彻底关死虽然能消除检测页上的对应条目，但代价也非常直接：所有依赖浏览器原生实时通信的服务都会失效，比如网页版 Google Meet、Teams、Zoom 网页端、在线客服语音以及部分远程桌面或语音面试页面可能连不上画面和麦克风。更推荐采用限制非代理 UDP 的折中策略，而不是一刀切禁用。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-03",
+        "question": "为什么开了桌面代理以后，WebRTC 检测里还是冒出了我家宽带的真实公网 IP？",
+        "answer": "通常是因为你当前使用的是常规 HTTP 浏览器代理模式，而 WebRTC 发起 STUN 探测时走的是独立的 UDP 报文，没有被 HTTP 代理端口顺带兜住，于是绕过节点直接从本地宽带发了出去。可以在浏览器中启用禁止非代理直连 UDP 的策略，或者确认所用节点与客户端模式已支持 UDP 统一转发。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-04",
+        "question": "在 Firefox 里不想装额外扩展，能直接调整 WebRTC 的地址暴露范围吗？",
+        "answer": "可以。Firefox 允许用户在高级配置项里微调相关行为，例如启用 media.peerconnection.ice.proxy_only_if_behind_proxy，让浏览器在检测到处于代理后面时只允许通过代理发送探测包；也可以视需求查看 default_address_only 开关。改动前建议先记下原始值，方便日后参加网页视频会议出现卡顿时随时还原。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-05",
+        "question": "Chrome 商店里搜到的“防 WebRTC 泄漏”小插件可以随便装吗？",
+        "answer": "务必保持警惕。很多不知名的单功能小插件虽然宣称只改一项隐私设置，却会在清单里申请读取和修改所有网站内容的宽泛权限，甚至后续被转手收购后植入广告追踪代码。如果确实需要调整策略，优先选择信誉经过长期检验且代码开源的隐私工具（比如官方推荐的策略或老牌开源扩展），装得越少越安全。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-06",
+        "question": "给网页授权麦克风和摄像头权限，会不会让它看到更多本地地址？",
+        "answer": "会的。根据现代浏览器的隐私规范，在未获得媒体权限之前网页只能看到脱敏后的 mDNS 化名；而一旦用户主动点击允许访问摄像头或麦克风，浏览器为了保障后续音视频点对点通话顺畅，会放宽部分候选地址收集限制。因此，只给你真正信任的会议或协作站点授予硬件权限，平时用完即撤。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-07",
+        "question": "WebRTC 里显示的节点出口 IP 跟网站自身读到的 HTTP IP 一样，算泄漏吗？",
+        "answer": "这不算泄漏，反而说明你的代理出口已经和探测通道保持了一致。此时网页无论通过普通 HTTP 请求还是通过 STUN 探测看到的都是你所选代理节点提供的地址，没有泄露物理宽带本身的公网来源。你可以正常进行日常网页浏览，无需再为此叠加额外封锁开关以免影响实时通话。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-08",
+        "question": "手机版 Safari 或 Chrome 也要去折腾 WebRTC 设置吗？",
+        "answer": "手机端普通用户一般没必要过度折腾。移动端浏览器默认对 WebRTC 开放的微调项极少，而且多数手机浏览器本身已隐藏内网地址并在沙盒内限制脚本权限。更有效的移动端卫生做法是保持系统与浏览器版本及时更新、不要随意打开来路不明的短信链接，并在代理软件里把日常敏感国内应用设为绕过直连。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-09",
+        "question": "把 WebRTC 收紧后网页版音视频变卡顿或者连不上，该怎么排查？",
+        "answer": "因为禁用直连 UDP 会迫使会议媒体流全部改道 TURN 中继服务器或经过代理隧道转发，在跨地域中转时容易出现延迟上升、甚至被某些仅支持 UDP 直连的会议室拒绝连接。遇到这种情况，只需把该可信会议域名加入浏览器隐私策略例外列表，或用单独的工作资料窗口开启会议即可立刻恢复流畅。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      },
+      {
+        "id": "faq-art-038-10",
+        "question": "日常网上冲浪时，防住 WebRTC 就等于完全匿名了吗？",
+        "answer": "远不是如此。WebRTC 只是浏览器众多通信接口里的一个切面，登录账户留下的 Cookie、跨站跟踪脚本、屏幕分辨率与字体组成的浏览器指纹，以及你主动填写的表单资料，都会暴露身份关联。更理性的做法是把网银工作账号与日常外访拆分到不同的浏览器资料里，并养成定期清理历史数据与少装陌生扩展的习惯。",
+        "topic": "运维与安全",
+        "sourceType": "article",
+        "sourceSlug": "webrtc-exposure-and-browser-hygiene",
+        "sourceTitle": "浏览器 WebRTC 暴露本地地址现象说明与常规隐私设置核查",
+        "sourceUrl": "/articles/webrtc-exposure-and-browser-hygiene/"
+      }
+    ]
+  },
+  {
+    "id": "art-039",
+    "slug": "domestic-bank-app-proxy-bypass",
+    "title": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+    "h1": "网银与政务软件报错：快速配置直连绕过清单",
+    "description": "说明国内银行 App、政务服务客户端和支付工具在代理开启时提示环境异常或拒绝登录的原因，分别给出手机分应用绕过、桌面忽略列表与独立浏览器资料的实操配置。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "网银App代理绕过设置",
+    "secondaryKeywords": [
+      "分应用代理白名单",
+      "政务软件环境异常",
+      "系统忽略列表配置",
+      "金融安全风控提示"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "转账时突然弹出“当前网络环境存在风险”，或办理社保税务时界面一直白屏转圈，并不代表手机中毒或账户被盗。这类国内高安全级别软件大多内置了代理环境检测与境内属地校验，把它们老老实实放回直连白名单才是正解。",
+    "relatedBrands": [
+      "huanqiuti",
+      "shanyue",
+      "guangsuyun",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "闪跃品牌档案",
+        "href": "/brands/shanyue/"
+      },
+      {
+        "label": "云界线品牌档案",
+        "href": "/brands/yunjixiexian/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-banks-reject-proxy",
+        "heading": "一、金融与政务软件为何对代理环境如此敏感",
+        "answerFirst": "出于反欺诈与资金合规保护，银行和政务应用会主动核验出口归属地、证书环境以及设备是否挂有本地拦截接口。",
+        "paragraphs": [
+          "网银、券商、移动支付和各地政务大厅 App 承担着实名核身和资金划拨职能，其风控模型比普通资讯站点严格得多。只要你的某次请求因为规则漏配、临时切了全局模式或使用了境外 DNS 节点而从海外 IP 冒出来，风控引擎就会立刻认定存在异地盗刷风险，轻则弹滑块验证与短信二次核验，重则直接锁屏提示“网络环境异常”。",
+          "比出口 IP 更敏感的是设备侧的底层接管特征。部分安卓银行客户端会在启动时检查系统是否设置了 HTTP 代理或存在活跃的虚拟网卡接口，一旦发现流量正被某款陌生工具接管，出于防止中间人窥探输入密码的考虑，应用就会主动中断登录流程。因此，遇到提示不要想着如何欺骗检测，直接让金融与政务软件走干净的本地直连通道才是最安全、最顺畅的做法。"
+        ],
+        "table": {
+          "caption": "不同平台绕过网银与政务软件的常用配置入口",
+          "headers": [
+            "设备平台",
+            "推荐绕过方式",
+            "覆盖精度",
+            "操作注意事项"
+          ],
+          "rows": [
+            [
+              "Android 手机",
+              "分应用代理（仅勾选需要走代理的应用）",
+              "按 App 包名彻底隔离，最干净",
+              "采用“白名单只选少数外访应用”优于逐个拉黑银行"
+            ],
+            [
+              "iOS 手机",
+              "域名规则直连 + 快捷指令临时断开",
+              "规则覆盖绝大多数国内域名",
+              "若 App 直接校验 VPN 图标状态，转用快捷指令秒停"
+            ],
+            [
+              "Windows 桌面",
+              "系统代理绕过列表（*.gov.cn / 银行域名）",
+              "覆盖主流浏览器及系统内嵌控件",
+              "若使用 U 盾或安全控件，建议先彻底退出代理再插拔"
+            ],
+            [
+              "macOS 桌面",
+              "网络绕过域名 + 独立纯直连浏览器",
+              "配置档物理隔离，零误伤",
+              "将财务与税务站点固定留在无代理的 Safari 或独立资料中"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "android-and-ios-tips",
+        "heading": "二、手机端配置：安卓白名单最优，苹果配合快捷指令",
+        "answerFirst": "安卓强烈建议启用“仅代理勾选应用”的白名单思维；苹果受限于系统机制，可用规则直连加一键暂停来兼顾。",
+        "paragraphs": [
+          "在安卓版的 Clash Meta、v2rayNG 等客户端中，最省心也最不易漏网的配置是打开“分应用代理”里的白名单模式——也就是只勾选你确实需要通过代理访问的少数几款海外浏览器或工具，其余几百款国内网银、社保、支付、外卖和出行 App 压根不会触碰虚拟网卡。这不仅一次性杜绝了所有环境异常弹窗，还顺带减少了后台流量误扣和续航损耗。",
+          "iOS 端由于系统沙盒限制，不支持按单个 App 彻底绕开虚拟网卡图标，所以少数极为严苛的银行或政务软件只要检测到状态栏挂着 VPN 标记就会弹出风险警告。面对这类软件，日常规则里先确保 GEOSITE:CN、.gov.cn、.edu.cn 和常见银行域名全部指向 DIRECT；遇到无论如何都必须关掉隧道才能人脸核验的场景，用 iOS 快捷指令做个“打开网银前自动关代理、退出后再按需开启”的自动化，比每次进设置页翻找快得多。"
+        ],
+        "bullets": [
+          "办理大额转账、人脸识别开户或个税年度汇算时，尽量在纯蜂窝数据直连下操作，体验最稳。",
+          "安卓如果误用了“全量接管”，即使规则写满直连，部分严苛银行客户端依然可能因检测到虚拟接口拒绝启动。",
+          "不要为了绕过网银检测而安装来源可疑的改包软件或关闭手机系统安全防护。"
+        ]
+      },
+      {
+        "id": "desktop-bypass-list",
+        "heading": "三、桌面端浏览器与税务报税客户端的直连清单",
+        "answerFirst": "在客户端系统绕过列表里补齐 .gov.cn、本地回环和内网地址，并为网银 U 盾业务保留一个零扩展独立浏览器。",
+        "paragraphs": [
+          "Windows 和 macOS 上很多企业财税工具、社保客户端和银行 U 盾网银助手，除了联网走加密通道外，还会频繁访问本机 127.0.0.1 或 localhost 下的某个安全控件端口。如果代理客户端没把本地回环地址稳稳放进绕过列表，网页点击“读取证书”时请求就会被错送到远端节点，表现出来就是插着 U 盾却永远提示未检测到驱动。",
+          "日常可以在客户端的“系统代理忽略列表”里明确写入 localhost、127.*、10.*、172.16.*、192.168.* 以及 *.gov.cn、*.local 等常见模式；同时强烈建议将日常财务与报税页面固定放到一个完全不挂扩展的独立浏览器里（例如专门留给直连办公的 Edge 或 Safari 资料）。如果遇到特定网银弹窗提示环境不安全，直接右键暂退代理客户端，办完业务再打开，安全感远胜一切复杂技巧。"
+        ]
+      },
+      {
+        "id": "risk-control-recovery",
+        "heading": "四、不小心触发异地风控锁定时如何正确处置",
+        "answerFirst": "立刻断开代理回到手机原生地蜂窝直连，按 App 官方提示完成二次核验或致电客服核实，切勿反复切换节点重试。",
+        "paragraphs": [
+          "有时候只是忘记切回规则模式，带着全球节点点开了一次银行或支付应用，屏幕立刻跳出冻结保护或要求刷脸核验。这时候最忌讳的动作是慌张地连换三个不同地区节点继续反复登录——短时间内从多个境外地区连续发起认证，反而会把临时提醒升级成更高等级的安全锁。",
+          "正确的冷静处置顺序是：先退出该金融应用后台，关掉代理软件回到国内原生宽带或手机流量，等待一两分钟后再重新打开应用完成实名核验；如果依然提示交易受限，直接拨打卡片背面的官方客服电话说明刚才误开了网络工具，按正规流程解除即可。平时保持“金融政务走纯直连”的肌肉记忆，就能把这类麻烦降到接近零。"
+        ]
+      }
+    ],
+    "conclusion": "网银和政务软件报错不是在为难用户，而是守卫资金和身份安全的常规防线。安卓善用分应用白名单，iOS 配合直连规则与自动化开关，桌面端守好本地回环忽略清单并分离办公浏览器，办业务时干干净净回归直连，既省心也更安全。",
+    "faqs": [
+      {
+        "id": "faq-art-039-01",
+        "question": "开着代理不小心打开一次银行 App 提示环境异常，账户会被永久封掉吗？",
+        "answer": "绝大多数情况下不会永久封禁。银行系统触发的提示通常是临时性的反欺诈保护，目的在于确认操作者是本人而非异地盗刷。只要立刻退出 App、关闭代理并切换回本地手机蜂窝网络，按照官方界面完成人脸或短信验证即可恢复；若仍受限，致电银行官方客服核实身份就能正常解除。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-02",
+        "question": "安卓手机上用“白名单模式”和“黑名单模式”给网银绕过，哪个更好？",
+        "answer": "毫无疑问是“白名单模式（仅代理已勾选应用）”更好用。黑名单需要你每次新装一个银行、医保或外卖软件就手动去补勾一次，难免遗漏；而白名单只把真正有外访需求的少数几款软件放进名单，所有国内金融与政务软件从安装那一刻起就天然走纯净直连，兼顾稳定性与续航表现。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-03",
+        "question": "规则里明明写了国内直连，为什么某些银行 App 还是弹风险提示？",
+        "answer": "这是因为部分金融客户端的安全组件并不只检查你的出口 IP 在哪，还会直接读取系统状态栏是否挂有活跃的 VPN 接口或本机代理端口配置。即便流量本身确实直连回国，只要客户端检测到接管环境依然会谨慎拦阻。遇到此类严格检测时，安卓改用白名单隔离，苹果则在办理业务前临时暂停代理。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-04",
+        "question": "在电脑网页上插了网银 U 盾却提示“未检测到安全控件”，可能和代理有关吗？",
+        "answer": "很有可能有关。大多数网银和报税网页都会通过本机回环地址（如 127.0.0.1 的某个特定端口）去唤醒本地安装的安全控件服务。如果代理忽略列表里漏掉了本地回环地址，网页向本机控件发出的握手就会被错抛到外部端口导致失败。核对并补齐 localhost 和 127.* 绕过规则后再刷新页面试试。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-05",
+        "question": "为什么开着代理时刷政务服务 App，偶尔连验证码图片都加载不出来？",
+        "answer": "政务系统通常对访问来源的国内属地和解析一致性校验极严，如果该应用用到的某个第三方验证码接口域名不在你的直连列表里，被误送去海外节点访问，就会被接口直接拒绝或响应超时。把 *.gov.cn 整段纳入直连，并在操作前确保系统 DNS 与本地一致，或者干脆直连办理最省心。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-06",
+        "question": "iPhone 上怎么做到打开指定银行 App 时少去手动关代理？",
+        "answer": "可以借助苹果系统自带的“快捷指令”自动化功能：新增一条以“App 被打开时”为触发条件的自动化，选定常用的银行或政务应用，动作设为调用所装代理客户端提供的关闭或断开指令（需客户端本身支持快捷指令动作），并关掉“运行前询问”。这样打开瞬间自动切回直连，免去每次进设置页翻找的麻烦。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-07",
+        "question": "把公司财务报税软件也走代理节点会有什么隐患？",
+        "answer": "一方面，报税与开票系统大多要求境内真实企业属地 IP，误走节点会直接导致登录失败或触发税务端风控核查；另一方面，财务报表与涉密凭据不应绕行任何第三方中转节点。务必遵循单位财务与信息安全要求，把报税终端或独立办公浏览器固定在纯粹直连的网络环境里使用。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-08",
+        "question": "微信或支付宝在日常开着代理时也要加进直连绕过列表吗？",
+        "answer": "建议尽量让它们走直连。微信支付、支付宝涉及日常高频实名收付款和本地生活定位，若不小心误走境外节点出口，容易引发付款时频繁要求人脸二次验证、小程序定位跑偏或朋友圈图文变慢。在安卓白名单下直接不勾选它们，在规则模式下保持国内域名直连，能省去很多日常小磕碰。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-09",
+        "question": "不小心触发风控后，马上切换一个香港或台湾节点重试有用吗？",
+        "answer": "千万不要这样做，这么做只会加重风控判定。风控系统最敏感的行为之一就是短时间内账户从多个不同境外出口连续发起登录，这在后台特征上极其接近被盗号撞库。正确的做法是立刻退回国内原生宽带或关闭 Wi-Fi 改用手机 4G/5G 蜂窝直连，按正常流程完成一次身份核验。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      },
+      {
+        "id": "faq-art-039-10",
+        "question": "桌面端系统代理忽略列表里填写忽略域名时，格式要注意什么？",
+        "answer": "Windows 和 macOS 的分隔符略有区别：Windows 图形界面忽略列表使用分号分隔（例如 localhost;127.*;*.gov.cn），而 macOS 网络设置里通常使用逗号或换行列表。如果是在代理客户端自己的 YAML 覆写配置里添加 skip-domain 或 bypass，请严格参照该软件文档要求填写通配符与数组缩进，保存后用直连网页复测生效。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "domestic-bank-app-proxy-bypass",
+        "sourceTitle": "开着代理打开网银或政务软件报错？快速配置直连绕过清单",
+        "sourceUrl": "/articles/domestic-bank-app-proxy-bypass/"
+      }
+    ]
+  },
+  {
+    "id": "art-040",
+    "slug": "evening-peak-packet-loss-checklist",
+    "title": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+    "h1": "晚高峰卡顿定位：本地宽带拥塞与入口波动怎么分",
+    "description": "建立不依赖夸张测速截图的对照诊断方法，教你在晚间用网高峰时段用三组对比测试快速分辨瓶颈究竟出在家里 Wi-Fi、运营商本地出口还是服务商节点入口。",
+    "category": "故障排查",
+    "articleType": "troubleshooting",
+    "primaryKeyword": "代理晚高峰卡顿排查",
+    "secondaryKeywords": [
+      "本地宽带晚高峰拥塞",
+      "节点入口波动定位",
+      "对照测试排查思路",
+      "工单报障证据收集"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "每到晚间八点到十一点视频缓冲转圈、消息发得慢，很多人的第一反应是抱怨订阅线路不好用。事实上本地光猫发热、合租宽带抢占与入口运营商互联拥堵都会制造一模一样的体感。本文提供一套低门槛对照排查清单。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "shanyue",
+      "lingdongyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "高频问答汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "环球梯品牌档案",
+        "href": "/brands/huanqiuti/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-feelings-mislead",
+        "heading": "一、为何不能光凭“打开慢”三个字就断定是节点问题",
+        "answerFirst": "从你的指尖到目标网站中间隔着无线信号、家庭路由、运营商城域网、服务商入口、跨境干线和远端站点六段路径。",
+        "paragraphs": [
+          "白天一个人居家办公时整栋楼宽带空闲，任何一点小瓶颈都被掩盖了；一到晚间全家开电视、邻近楼宇密集追剧打游戏、合租室友同步上传大文件，中间六段里的任何一段堵车都会让你看到一模一样的转圈图标。此时不加验证就立刻换节点甚至盲目更换服务商，往往花完了冤枉钱却还是同样卡。",
+          "另外要注意区分“峰值带宽”和“响应抖动”。有人习惯在卡顿时随手点开大型测速网页看一个最高数字，发现跑得不错就以为网络健康，却没意识到刷网页、发消息和视频首屏更看重小包往返是否稳定不丢包。只要丢包率稍高触发 TCP 频繁重传，哪怕总带宽富裕，网页照样会一顿一顿地像卡死一样。"
+        ],
+        "table": {
+          "caption": "晚高峰四类常见卡顿源头的快速对照表",
+          "headers": [
+            "瓶颈位置",
+            "本地直连表现",
+            "切手机热点后表现",
+            "换同家其他入口后"
+          ],
+          "rows": [
+            [
+              "家里 Wi-Fi 或路由器",
+              "国内大站也抖动、拖慢",
+              "明显好转且稳定流畅",
+              "依旧卡顿，换节点无效"
+            ],
+            [
+              "宽带运营商晚间拥堵",
+              "国内测速波动、上传被占满",
+              "海外节点和国内网页同步恢复",
+              "多数节点一起变慢"
+            ],
+            [
+              "单个服务商入口波动",
+              "国内直连网页秒开飞快",
+              "依旧只有这一条入口慢",
+              "换用另一入口或协议节点立刻好转"
+            ],
+            [
+              "目标站点本身限流",
+              "国内直连和其他海外站都快",
+              "换热点、换节点依然只卡这一站",
+              "仅该单个站点慢，其余站点正常"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "three-control-tests",
+        "heading": "二、五分钟跑完三组低成本对照测试",
+        "answerFirst": "依次做“国内直连基准”“网线或手机热点对照”“同订阅异入口切换”三组测试，不用复杂仪表盘也能锁死病根。",
+        "paragraphs": [
+          "第一组测试看国内基准：在卡顿发生的当下，暂停代理或挑一个确定直连的国内主流视频及测速站点，观察加载是否干脆、同时家里有没有人正在开着 BT/云盘同步占满上行带宽。记住一个冷门常识：家宽的上行一旦被备份软件或监控摄像头吃干抹净，TCP 的确认回包发不出去，下行网页一样会像断网一样慢。",
+          "第二组测试换接入方式：直接用网线插上路由器，排除隔墙 2.4GHz 信号干扰与邻居家同信道冲突；或者直接让电脑暂时连上手机蜂窝热点，再访问刚才那个卡顿的海外站点。如果插上网线或切了热点立刻丝滑，问题就被牢牢锁死在你家本地网络侧。第三组测试换节点：在原宽带下保持目标网站不变，先后试两条不同地区入口或不同协议（例如双协议品牌里的 VLESS 与 Trojan 交叉比对），如果只有单个节点抖动而其他入口正常，说明只是单机负载或局部入口波动。"
+        ],
+        "bullets": [
+          "对照测试必须都在同一个晚高峰时间窗内完成，拿早晨九点的状态去比晚上九点没有任何参考价值。",
+          "尽量用同一个固定海外页面做参照，避免把对方网站自身的冷门内容加载慢误算到线路头上。",
+          "留意客户端右上角的实时连接日志，看卡顿时是否密集出现重连或握手超时提示。"
+        ]
+      },
+      {
+        "id": "home-network-quick-fixes",
+        "heading": "三、排除节点锅之后，家里宽带最常见的三个拖后腿原因",
+        "answerFirst": "先查有没有后台静默大流量上传，再查 2.4GHz 信道拥堵，最后留意老旧光猫与路由器的长时间发热降频。",
+        "paragraphs": [
+          "在个人用户的排障反馈里，晚高峰卡顿有相当大比例出在自家墙内。首先打开路由器后台或电脑任务管理器看一眼实时速率：晚上常有手机自动往云相册批量备份白天拍的视频、游戏平台静默更新补丁或网盘后台做种，把家宽狭窄的上行通道堵得水泄不通，连带着正常发出的网页请求排队严重。",
+          "其次，老旧路由器在晚上周边居民全部上线后，2.4GHz 频段会挤满十几个重叠热点，丢包率急剧抬升；把办公主力设备切到 5GHz 频段或拉一根超五类以上网线往往能带来立竿见影的改善。最后，如果光猫或无线路由器连续几个月没重启、夏天还塞在密闭弱电箱里闷着散热，内存碎片与高温降频也会引发间歇性丢包，适度通风重启通常能立刻清爽下来。"
+        ]
+      },
+      {
+        "id": "collecting-evidence-for-support",
+        "heading": "四、确认属于节点入口波动时，怎么有效沟通或切换备线",
+        "answerFirst": "提报障工单时附上发生时段、所属运营商、直连与热点对照结论和报错日志截图，避免只写“很卡”两个字。",
+        "paragraphs": [
+          "如果三组对照都指向“国内直连完全健康、切热点也同样慢、只有特定服务商的某个节点在晚高峰持续丢包”，那就是合理的节点入口波动反馈时机。给客服发工单时，别只笼统留一句“晚上用不了”，清晰写出你所在省份和宽带运营商（电信/联通/移动）、卡顿具体起止时间、哪几个节点名称受影响以及客户端里的关键报错字段，能让运维工程师迅速对齐机房监控图表并排查问题。",
+          "站在长期使用的角度，没有哪一家服务商的单一入口能承诺永远免疫运营商跨网互联波动。平时主力预算之外，搭配一个不同入口架构或不同计费周期的小额备用方案（例如按量扣减不限期的应急小包），在晚高峰临时遇到主线入口维护时顺手切过去完成当晚工作，才是普通用户最省心、最从容的应对之道。"
+        ]
+      }
+    ],
+    "conclusion": "区分晚高峰卡顿的秘诀不在于找更花哨的测速软件，而在于学会控制变量：用国内直连测底盘、用热点和网线剥离内网、用多入口对比锁定单点。弄清病根再动手优化或提工单，既不冤枉好线路，也能把时间花在刀刃上。",
+    "faqs": [
+      {
+        "id": "faq-art-040-01",
+        "question": "晚上刷海外视频卡顿，怎么一分钟确认是不是自己家里上行带宽被占满了？",
+        "answer": "打开路由器管理后台或电脑的任务管理器、活动监视器，盯着“上传/发送”速率看十秒钟。如果发现家里并没人在发视频文件，上传带宽却几乎跑满，多半是网盘后台同步、云相册自动备份或下载工具在后台做种。暂停这些大上传任务后立刻重试海外网页，如果瞬间顺畅就说明卡顿源自自家出口拥堵。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-02",
+        "question": "节点延迟测试能看到绿色小数字，为什么实际看网页还是转圈卡顿？",
+        "answer": "客户端界面上的延迟测试一般只发一个极小的探测请求测一次往返，只能粗略反映当下有没有通，并不能体现连续传输时的丢包率、带宽上限或高并发稳定性。如果链路上出现间歇性丢包，或者目标网站本身限速，小包测延迟看起来很漂亮，实际加载大图片或视频流照样会频繁停顿重传。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-03",
+        "question": "同一个服务商的节点，电信宽带晚上卡但联通朋友说流畅，这是正常的吗？",
+        "answer": "这种情况在现实里很常见。不同运营商之间的省际互联与去往服务商入口机房的路由策略各不相同，有时某一条入口在晚高峰只针对某一家宽带出现了跨网拥塞，而另一家运营商却绕开了拥堵节点。排查时可以试试该订阅里标有不同入口地域的线路，或优先留意标有多线接入的备用方案。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-04",
+        "question": "晚高峰把手机从 Wi-Fi 切到 5G 流量后海外网页瞬间变快，说明什么？",
+        "answer": "这一对照基本证明你的订阅账号和远端节点并没有整体宕机，瓶颈落在了家庭宽带这一段——可能是无线信号干扰严重、光猫或路由器过载、合租有人下载占满带宽，也可能是你家宽带运营商晚间对当前入口方向波动偏大。可以先尝试给电脑插上网线或重启光猫复测，排除无线内耗。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-05",
+        "question": "连上 2.4GHz 无线和 5GHz 无线在晚高峰体感差别会很大吗？",
+        "answer": "在公寓楼或密集小区里差别往往非常明显。晚上八点后周边几十户家庭的路由器同时活跃，窄小的 2.4GHz 频段很容易受到同频碰撞以及蓝牙设备、微波炉干扰，导致无线空口丢包飙升。只要设备离路由器不隔太多厚承重墙，把电脑和手机切到更干净的 5GHz 频段通常能立刻降低无端卡顿。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-06",
+        "question": "光猫和路由器一直藏在弱电箱里常年不重启，真的会导致丢包吗？",
+        "answer": "确实容易发生。弱电箱空间密闭、散热条件有限，老旧光猫和入门级路由器在连续高负荷运行几个月后，容易积累内存占用并因芯片高温触发降频，具体症状就是白天空闲还行、一到晚上并发连接数一多就频繁小断流或加载变慢。适度改善通风条件并定期安排重启，是成本最低的维护手段。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-07",
+        "question": "只遇到某个特定海外网站很慢，但其他所有海外网站都很流畅，怎么判断？",
+        "answer": "这多半不是本地宽带也不是整条节点入口的锅，而是目标网站服务器自身的晚间并发限流、或者是你当前所选节点的出口地域到那个站点之间绕路了。可以在订阅里换一个相邻地区的出口节点试试，如果换地区后恢复秒开，就说明问题出在节点出口和目标站点之间的互联路径上。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-08",
+        "question": "双协议服务商提供的 VLESS 和 Trojan 节点，在晚高峰互相切换有意义吗？",
+        "answer": "有一定排查价值，但要看背后是不是同一组物理入口。如果两类协议走的是不同的接入端口或不同入口机房，切换过去有时确实能避开拥堵点；如果背后共用同一条已经饱和的出口带宽，切换协议通常改变不了拥塞现实。切换时顺带对比日志和实际网页体感，就能分辨究竟是端口干扰还是容量饱和。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-09",
+        "question": "向服务商发工单反馈晚高峰卡顿时，提供哪几项信息最管用？",
+        "answer": "最有价值的四要素是：具体卡顿时间段（例如每晚八点半到十点）、你所在的地区与宽带运营商名称、受影响的具体节点名称，以及对照测试的结论（如同一时刻国内直连正常、切热点仍波动）。另外可以附上几行脱敏后的客户端报错日志，避免把私人订阅链接或账户密码粘贴在截图里。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      },
+      {
+        "id": "faq-art-040-10",
+        "question": "不想被晚高峰偶尔波动耽误急事，普通用户最划算的备份策略是什么？",
+        "answer": "没必要为了防偶发波动同时买两份高价大流量月付。最务实的方案是保留一份贴合日常用量的主力订阅，再额外配一份按总量扣减且不限到期日的小额备用包（最好来自不同服务商以避开单一机房故障）。平时基本不动用备用包，只在关键会议或主力晚间波动时应急切换，成本可控又安心。",
+        "topic": "故障排查",
+        "sourceType": "article",
+        "sourceSlug": "evening-peak-packet-loss-checklist",
+        "sourceTitle": "晚高峰卡顿怎么区分是本地宽带拥塞还是节点入口波动",
+        "sourceUrl": "/articles/evening-peak-packet-loss-checklist/"
+      }
+    ]
+  }
+]

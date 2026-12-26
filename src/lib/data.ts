@@ -5,6 +5,11 @@ import brandsEd2 from '../data/brands-editorial-11-20.json';
 import plansRaw from '../data/plans.json';
 import articlesPart1 from '../data/articles-part1.json';
 import articlesPart2 from '../data/articles-part2.json';
+import articlesB2S1 from '../data/articles-b2-s1.json';
+import articlesB2S2 from '../data/articles-b2-s2.json';
+import articlesB2S3 from '../data/articles-b2-s3.json';
+import articlesB2S4 from '../data/articles-b2-s4.json';
+import articlesB2S5 from '../data/articles-b2-s5.json';
 import homeFaqsRaw from '../data/home-faqs.json';
 import {
   BrandProfileSchema,
@@ -60,7 +65,15 @@ export function getBrandEntry(slug: string) {
 }
 
 export function getArticles(): Article[] {
-  return [...(articlesPart1 as unknown[]), ...(articlesPart2 as unknown[])]
+  return [
+    ...(articlesPart1 as unknown[]),
+    ...(articlesPart2 as unknown[]),
+    ...(articlesB2S1 as unknown[]),
+    ...(articlesB2S2 as unknown[]),
+    ...(articlesB2S3 as unknown[]),
+    ...(articlesB2S4 as unknown[]),
+    ...(articlesB2S5 as unknown[]),
+  ]
     .map((a) => ArticleSchema.parse(a))
     .sort((a, b) => {
       if (a.datePublished !== b.datePublished) return b.datePublished.localeCompare(a.datePublished);

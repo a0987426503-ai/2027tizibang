@@ -68,6 +68,8 @@ function writeManifestAndReadme(stageDir, meta) {
 
 const fullCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf-8' }).trim();
 const shortCommit = fullCommit.slice(0, 7);
+const zipLabel = (process.env.ZIP_LABEL || 'batch2-60').trim();
+const stageTag = zipLabel.toUpperCase();
 
 // 1. Source ZIP from exact git archive + MANIFEST.txt / SHA256SUMS.txt / README.md (NO qa-output/planning/visual/dist)
 const srcStage = path.join(OUT_DIR, '_stage_src');
@@ -95,13 +97,13 @@ if (forbiddenInSrc.length > 0) {
 }
 
 writeManifestAndReadme(srcStage, {
-  title: '2027梯子帮 TASK 01 正式源码包',
+  title: `2027梯子帮 ${stageTag} 正式源码包`,
   commit: fullCommit,
   kind: 'Source ZIP (Clean Git Snapshot + Integrity Manifest)',
   desc: '仅包含正式追踪源码、配置与脚本，不含 qa-output、视觉截图、内部 planning 规划目录、构建产物 dist 或 node_modules。内部 200 篇规划文件独立归档于 QA 证据包；在干净目录复验 qa:ssot 时可通过 --plan-path 或环境变量 PLAN_200_PATH 传入。',
 });
 
-const srcZip = path.join(OUT_DIR, `2027tizibang-top-task01-source-${shortCommit}.zip`);
+const srcZip = path.join(OUT_DIR, `2027tizibang-top-${zipLabel}-source-${shortCommit}.zip`);
 createZipFromDir(srcStage, srcZip);
 const srcCheck = testZipWithPwsh(srcZip);
 fs.rmSync(srcStage, { recursive: true, force: true });
@@ -118,8 +120,10 @@ const qaFiles = [
   'verify-ssot.json', 'verify-pricing.json', 'qa-verify.json',
   'sitemap-audit.md', 'faq-audit.md', 'h1-seo-audit.md', 'url-h1-mapping.csv',
   'sensitive-scan.md', 'originality-baseline.json', 'originality-baseline.md',
-  'pilot10-originality-report.md', 'visual-diff.json', 'visual-diff.md',
-  'browser-qa.json', 'npm-audit.json', 'npm-audit-before.json', 'qa-all.log', 'qa-final-polish.log', 'git-audit.txt',
+  'articles-originality-report.md', 'pilot10-originality-report.md',
+  'visual-diff.json', 'visual-diff.md', 'browser-qa.json',
+  'npm-audit.json', 'npm-audit-before.json', 'qa-all.log', 'qa-final-polish.log',
+  'clean-recheck-f368c76.log', 'clean-recheck.log', 'git-audit.txt',
 ];
 for (const f of qaFiles) {
   const src = path.join(WORKSPACE, 'qa-output', f);
@@ -129,12 +133,12 @@ if (fs.existsSync(path.join(WORKSPACE, 'planning'))) {
   fs.cpSync(path.join(WORKSPACE, 'planning'), path.join(qaStage, 'planning'), { recursive: true });
 }
 writeManifestAndReadme(qaStage, {
-  title: '2027梯子帮 TASK 01 QA 原始证据包',
+  title: `2027梯子帮 ${stageTag} QA 原始证据包`,
   commit: fullCommit,
   kind: 'QA / Raw Evidence ZIP',
-  desc: '包含完整 QA 日志、SSOT/价格核验、Sitemap 双向对账、FAQ 审计、原创性分层检测、10 篇验证报告、浏览器测试结果及内部 200 篇规划台账。',
+  desc: '包含完整 QA 日志、SSOT/价格核验、Sitemap 双向对账、FAQ 审计、原创性分层检测、全部已发布文章原创性报告、浏览器测试结果及内部 200 篇规划台账。',
 });
-const qaZip = path.join(OUT_DIR, `2027tizibang-top-task01-qa-evidence-${shortCommit}.zip`);
+const qaZip = path.join(OUT_DIR, `2027tizibang-top-${zipLabel}-qa-evidence-${shortCommit}.zip`);
 createZipFromDir(qaStage, qaZip);
 const qaCheck = testZipWithPwsh(qaZip);
 fs.rmSync(qaStage, { recursive: true, force: true });
@@ -153,12 +157,12 @@ for (const f of ['top1-5-side-by-side.png', 'top6-10-side-by-side.png', 'visual-
 }
 fs.copyFileSync(path.join(WORKSPACE, 'scripts', 'check-template-diff.mjs'), path.join(visStage, 'check-template-diff.mjs'));
 writeManifestAndReadme(visStage, {
-  title: '2027梯子帮 TASK 01 视觉证据包',
+  title: `2027梯子帮 ${stageTag} 视觉证据包`,
   commit: fullCommit,
   kind: 'Visual Evidence ZIP',
   desc: '包含当前站关键页桌面/移动/320px截图、最相似 TOP 10 历史站原始截图及并排对比图、视觉检测脚本与结果。',
 });
-const visZip = path.join(OUT_DIR, `2027tizibang-top-task01-visual-evidence-${shortCommit}.zip`);
+const visZip = path.join(OUT_DIR, `2027tizibang-top-${zipLabel}-visual-evidence-${shortCommit}.zip`);
 createZipFromDir(visStage, visZip);
 const visCheck = testZipWithPwsh(visZip);
 fs.rmSync(visStage, { recursive: true, force: true });

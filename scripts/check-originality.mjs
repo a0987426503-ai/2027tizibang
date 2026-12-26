@@ -333,21 +333,22 @@ const md = [
 ];
 fs.writeFileSync(path.join(QA_OUT, 'originality-baseline.md'), md.join('\n') + '\n', 'utf-8');
 
-const pilotRows = pageResults.filter((r) => r.route.startsWith('/articles/') && r.route !== '/articles/');
-const pilotPass = pilotRows.length === 10 && pilotRows.every((r) => r.pass);
-const pilotMd = [
-  '# 10篇正式标准文章原创性验证报告（TASK 01）',
+const articleRows = pageResults.filter((r) => r.route.startsWith('/articles/') && r.route !== '/articles/');
+const articlesPass = articleRows.length > 0 && articleRows.every((r) => r.pass);
+const articlesOver = articleRows.filter((r) => !r.pass).length;
+const articlesMd = [
+  `# 正式文章跨站原创性检测报告（共 ${articleRows.length} 篇）`,
   '',
-  `- **结论：** **${pilotPass ? 'PASS' : 'FAIL'}**`,
+  `- **结论：** **${articlesPass ? 'PASS' : 'FAIL'}**`,
   `- **对照语料：** ${readableSites.length} 个历史站 / ${histPagesScanned} 页面（全量无抽样）`,
   `- **适用门禁：** 普通独立内容页 Strict ≤ 10.00% + 标题/FAQ/连续40字复制零容忍`,
-  `- **样本数：** ${pilotRows.length} 篇`,
+  `- **受检文章数：** ${articleRows.length} 篇（超标：${articlesOver} 篇）`,
   '',
   '| 路由 | Raw | Strict | 最高相似源 | 零容忍(T/F/40字) | 命中采样 | 判定 |',
   '| :--- | ---: | ---: | :--- | :--- | :--- | :---: |',
-  ...pilotRows.map((r) => `| \`${r.route}\` | ${r.rawRatio}% | ${r.strictRatio}% | \`${r.topSourceSite}\` | ${r.titleDup ? 1 : 0}/${r.faqDupCount}/${r.copy40Count} | ${r.sampleStrictHits.join('、') || '-'} | ${r.pass ? 'PASS' : 'FAIL'} |`),
+  ...articleRows.map((r) => `| \`${r.route}\` | ${r.rawRatio}% | ${r.strictRatio}% | \`${r.topSourceSite}\` | ${r.titleDup ? 1 : 0}/${r.faqDupCount}/${r.copy40Count} | ${r.sampleStrictHits.join('、') || '-'} | ${r.pass ? 'PASS' : 'FAIL'} |`),
 ];
-fs.writeFileSync(path.join(QA_OUT, 'pilot10-originality-report.md'), pilotMd.join('\n') + '\n', 'utf-8');
+fs.writeFileSync(path.join(QA_OUT, 'articles-originality-report.md'), articlesMd.join('\n') + '\n', 'utf-8');
 
-console.log(JSON.stringify({ status, avgRaw, avgStrict, overThresholdCount, zeroTolHits, byCat, pilotCount: pilotRows.length, pilotPass }, null, 2));
+console.log(JSON.stringify({ status, avgRaw, avgStrict, overThresholdCount, zeroTolHits, byCat, articleCount: articleRows.length, articlesOver, articlesPass }, null, 2));
 if (status !== 'PASS') process.exit(1);

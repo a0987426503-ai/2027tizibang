@@ -36,6 +36,8 @@ function stripTags(html) {
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -328,14 +330,23 @@ fs.writeFileSync(
 );
 
 const totalRenderedFaqPairs = faqRows.reduce((s, r) => s + r.domCount, 0);
+const faqHubRow = faqRows.find((r) => r.route === '/faq/');
+const uniqueFaqCount = faqHubRow ? faqHubRow.domCount : 0;
+const articleFaqPages = faqRows.filter((r) => r.route.startsWith('/articles/') && r.route !== '/articles/');
+const brandFaqPages = faqRows.filter((r) => r.route.startsWith('/brands/') && r.route !== '/brands/');
+const homeFaqRow = faqRows.find((r) => r.route === '/');
+const homeFaqCount = homeFaqRow ? homeFaqRow.domCount : 0;
+const brandFaqSum = brandFaqPages.reduce((s, r) => s + r.domCount, 0);
+const articleFaqSum = articleFaqPages.reduce((s, r) => s + r.domCount, 0);
+
 fs.writeFileSync(
   path.join(QA_OUT, 'faq-audit.md'),
   [
     '# FAQ 数量、汉字厚度与 DOM/JSON-LD 对账报告',
     '',
     `- 涉及含 FAQ 页面数：**${faqRows.length}**`,
-    `- 全站去重唯一 FAQ 实体数：**310**（首页 10 + 20 家品牌档案 200 + 10 篇正式文章 100）`,
-    `- 跨页面实际渲染 FAQ pair 总数：**${totalRenderedFaqPairs}**（差值 310 来自 \`/faq/\` 问答中心聚合全量唯一问答）`,
+    `- 全站去重唯一 FAQ 实体数（\`/faq/\`）：**${uniqueFaqCount}**（首页 ${homeFaqCount} + ${brandFaqPages.length} 家品牌档案 ${brandFaqSum} + ${articleFaqPages.length} 篇正式文章 ${articleFaqSum}）`,
+    `- 跨页面实际渲染 FAQ pair 总数：**${totalRenderedFaqPairs}**（差值 ${totalRenderedFaqPairs - uniqueFaqCount} 来自 \`/faq/\` 问答中心聚合全量唯一问答）`,
     '',
     '| 路由 | DOM 条数 | JSON-LD 条数 | 最短汉字数 | 最长汉字数 | 1:1 一致 |',
     '| :--- | ---: | ---: | ---: | ---: | :---: |',

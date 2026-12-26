@@ -1,0 +1,2263 @@
+[
+  {
+    "id": "art-011",
+    "slug": "v2rayn-windows-beginner-handbook",
+    "title": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+    "h1": "v2rayN Windows 版配置手册：核心、分组与路由",
+    "description": "面向 Windows 桌面端读者拆解 v2rayN 的目录结构、Xray 与 sing-box 核心升级、多品牌订阅分组隔离及路由策略选择，结合 2026-12 归档的 VLESS 与双协议服务商给出实用排布方案。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "v2rayN配置教程",
+    "secondaryKeywords": [
+      "v2rayN核心更新",
+      "v2rayN订阅分组",
+      "Windows路由模式",
+      "Xray内核切换"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "v2rayN 在 Windows 平台长期充当多内核调度外壳的角色。本文跳过泛泛的界面截图描述，直接理清核心目录分工、订阅分组命名与路由优先级逻辑，帮助你把多份 VLESS 或双协议订阅管得干净利落。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "dalaoyun",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "极连云品牌档案",
+        "href": "/brands/jilianyun/"
+      },
+      {
+        "label": "环球梯品牌档案",
+        "href": "/brands/huanqiuti/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "v2rayn-directory-and-core-roles",
+        "heading": "一、先把外壳程序与底层内核的职责拆开看",
+        "answerFirst": "v2rayN 本身只负责管理节点列表与生成配置，真正处理 VLESS 或 Trojan 数据包的是 bin 目录下的独立内核。",
+        "paragraphs": [
+          "很多桌面使用者在导入新订阅后遇到协议不支持或参数缺失，第一反应是重装整套软件，其实问题多半出在底层核心版本落后于服务端字段。解压 v2rayN 发行包后，主界面程序只是图形调度层，实际负责握手、分流和本地监听的可执行文件存放在 bin/xray、bin/sing_box、bin/mihomo 等子目录里。",
+          "在 2026-12 归档的 20 家服务商名录中，全部 20 家均提供 VLESS，极连云、灵动云与浪网三家额外保留 Trojan 协议。把不同核心的职责理顺之后，你可以让 Xray 处理常规 VLESS 节点，遇到需要混合协议或更精细 DNS 规则的场景再切到 sing-box 核心，不必因为某一条新参数异常就推倒重做整套配置。"
+        ],
+        "bullets": [
+          "解压路径尽量避开包含中文括号、空格或受系统写保护的 Program Files 目录，降低写入临时配置失败的概率。",
+          "更新内核时优先单独核对 Xray-core 与 geoip.dat、geosite.dat 规则库版本，避免外壳升级了但地理库停在两年前。",
+          "下载带完整核心的压缩包或使用内置检查更新入口前，先退出正在运行的驻留进程，防止文件被占用导致替换不完整。"
+        ]
+      },
+      {
+        "id": "v2rayn-subscription-grouping-ledger",
+        "heading": "二、用订阅分组把主力线路与应急备线物理隔开",
+        "answerFirst": "给每家服务商建立独立分组并设置清晰的备注前缀，能避免多份订阅混在同一列表里误删或误切。",
+        "paragraphs": [
+          "随着手里同时保有主力月付和低频备用包，所有节点堆在默认列表里会迅速失控。v2rayN 的订阅分组机制允许你把每一条链接绑定到独立标签页，同时单独设定是否参与自动拉取、是否启用自定义 User-Agent 以及各自关联的别名规则。把“主力-月付”和“备线-不限时”分开存放，月底排查剩余流量或切换供应商时一目了然。",
+          "在预算搭配上，例如主力侧归档了环球梯的环球轻享（8折参考 ¥15.2/月，原 ¥19，110GB，与优惠码 HQ66 不叠加）或大佬云月付 100GB（原价 ¥19.99/月），备线侧则可放进极连云轻量月付 60GB（原价 ¥9.9/月，含 Trojan 与 VLESS 双协议）。分别建组后，就算某一分组远端地址临时维护，也不会影响另一分组的节点索引与历史延迟记录。"
+        ],
+        "table": {
+          "caption": "v2rayN 多分组规划示例（结合 2026-12 归档协议与计费特征）",
+          "headers": [
+            "分组名称",
+            "对应角色与归档样例",
+            "协议与核心建议",
+            "自动更新策略"
+          ],
+          "rows": [
+            [
+              "A-主力日常",
+              "环球轻享 110GB / 云界线 150GB",
+              "VLESS · Xray 核心",
+              "手动或 24 小时拉取"
+            ],
+            [
+              "B-双协议备线",
+              "极连云 60GB（¥9.9/月）",
+              "Trojan + VLESS · Xray 或 sing-box",
+              "按周更新，保持独立排序"
+            ],
+            [
+              "C-应急不限时",
+              "大佬云闲云 78GB（¥99）",
+              "VLESS · 按需手动启用",
+              "关闭自动更新，用前刷新"
+            ],
+            [
+              "D-临时验证",
+              "单月测试订阅",
+              "独立路由测试",
+              "到期后整组移除不留残余"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "v2rayn-routing-modes-explained",
+        "heading": "三、理清路由模式与域名策略，减少无谓代理流量",
+        "answerFirst": "桌面端日常办公应以预设的“绕过大陆”或自定义分流规则为准，把直连列表与代理列表分开维护。",
+        "paragraphs": [
+          "v2rayN 的路由设置窗口将规则按从上到下的顺序逐条匹配，命中第一条后即刻停止判断。因此，把私有局域网网段与高频内网办公域名放在靠前位置，可以避免远程桌面、打印机地址或公司内网 Git 仓库误走海外节点，既拖慢访问响应，又无端消耗按月重置的套餐额度。",
+          "在域名解析策略（domainStrategy）方面，IPIfNonMatch 适合绝大多数兼顾国内直连与海外分流的桌面环境：域名规则未命中时才会触发解析并对照 IP 库判断是否归属境内；而 AsIs 完全不做提前解析，响应更快但对依赖 IP 段兜底的规则略显粗放。把本地路由集导出为 JSON 备份一份，重装系统或换电脑时可直接导入。"
+        ],
+        "bullets": [
+          "私有地址 geoip:private 与本地回环网段始终置顶设为直连，避免干扰虚拟机和容器网络。",
+          "将常见大体积系统镜像域名、网盘同步客户端域名归入直连规则，保护月度配额不被后台静默吃光。",
+          "需要临时核对某条国外域名的出口归属时，利用主界面底部信息日志面板观察真实命中的出站标签（proxy 或 direct）。"
+        ]
+      },
+      {
+        "id": "v2rayn-maintenance-and-backup",
+        "heading": "四、日志排查与本地配置迁移的稳妥习惯",
+        "answerFirst": "升级主程序前先留存 guiConfigs 目录，遇到连不通先读内核输出日志，比盲目重导入订阅更高效。",
+        "paragraphs": [
+          "Windows 桌面环境的端口占用和参数错位都能在 v2rayN 的消息日志区看到直接线索。例如当软件提示本地 SOCKS 或 HTTP 端口已被占据，说明上一次进程异常驻留或与其他调试代理工具撞车，把默认入站端口改为非冲突数值或结束残余内核进程即可定位。切忌遇到报错就反复删除重添订阅，那只会抹掉你原本调整好的路由优先级。",
+          "长期维护建议给软件文件夹建立一套简明习惯：每次大版本迭代前压缩备份 guiConfigs 里的数据库与自定义规则 JSON；但不要把包含明文订阅地址的备份包上传到公共云盘或发给陌生人协助排查。需要求助时，只截取报错行与脱敏后的协议类型，即可保护账户额度不被盗刷。"
+        ]
+      }
+    ],
+    "conclusion": "把 v2rayN 用稳的关键并不在于堆砌花哨插件，而在于看清外壳与核心的边界、按服务商和用途切分订阅分组，并用一套可备份的路由规则约束日常流量。配合 2026-12 归档数据中清晰的协议与计费结构，Windows 桌面端完全可以做到低维护成本、高可读性与可控风险。",
+    "faqs": [
+      {
+        "id": "faq-art-011-01",
+        "question": "v2rayN 目录里的 bin/xray 和主程序 guiConfigs 分别保存什么内容？",
+        "answer": "主程序所在目录中的 bin 子目录存放实际承担协议握手与数据包转发的独立内核文件，例如 Xray 与 sing-box，以及地理分流数据文件。guiConfigs 目录则集中保存你的节点数据库、订阅分组关系、自定义路由条文与界面偏好。理解这一分工后，更新核心时只需替换 bin 里的对应文件，迁移设备时只需备份 guiConfigs，既降低误删节点风险，也避免每次版本升级后重做所有个性化设置。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-02",
+        "question": "在 v2rayN 中同时导入环球梯和极连云的订阅会不会互相覆盖？",
+        "answer": "只要你为两家服务商各自新建独立的订阅分组，导入与刷新就不会互相覆盖。v2rayN 在拉取更新时会依据分组标识仅清理并重写对应组内的远端节点，不会触碰其他分组的数据以及你手动标记的排序。把环球梯的 VLESS 主力节点与极连云包含 Trojan 和 VLESS 的双协议备线分两组放置，既方便月底对账用量，也能在某一条远端订阅暂时维护时保持另一组节点正常切换。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-03",
+        "question": "v2rayN 的路由域名策略选 AsIs 和 IPIfNonMatch 实际差别在哪里？",
+        "answer": "AsIs 策略直接依据域名字符串对照规则库匹配，不主动在匹配阶段发起域名解析，因此首次连接耗时略短，但如果某个境外小众站点未被域名列表收录，就容易漏判。IPIfNonMatch 策略在域名规则未命中时会先解析出目标地址，再比对地理 IP 库决定直连或代理，分流准确度明显更高。对于兼顾境内办公和海外资料查阅的桌面电脑，把默认域名策略设为 IPIfNonMatch 通常更稳妥。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-04",
+        "question": "为什么 v2rayN 解压到 Program Files 目录后常出现保存配置失败？",
+        "answer": "Windows 对 Program Files 路径施加了较严格的标准用户写入限制，便携版软件尝试在该目录下修改 SQLite 节点库、写入临时 JSON 或自动替换地理规则文件时，容易因权限不足静默失败或报错。把整个 v2rayN 文件夹放到非系统盘的纯英文简短路径下，例如 D 盘独立工具目录，可以彻底绕开权限冲突，同时方便日后整目录打包备份与跨盘符迁移，无需频繁右键提权运行。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-05",
+        "question": "在 v2rayN 里给每个节点选核心时，VLESS 默认该配 Xray 还是 sing-box？",
+        "answer": "若服务商下发的是常规 VLESS 订阅且参数字段完整，使用 Xray 核心往往兼容性最直接，启动速度和日志可读性也便于新手排查。只有在订阅里混有特殊传输选项、需要统一接管多种新旧协议，或者你打算在同一客户端内复用针对 sing-box 调优过的 DNS 分流规则时，才值得切换至 sing-box 核心。遇到单条节点异常时，可以在该节点的编辑窗口单独指定核心，而不必改变全局默认设置。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-06",
+        "question": "v2rayN 主界面日志显示本地端口被占用，最稳妥的改法是什么？",
+        "answer": "遇到端口占用提示时，先在任务管理器结束可能残留的 xray.exe 或 sing-box.exe 旧进程，再检查是否同时打开了抓包调试工具、模拟器或其他代理程序。若确定需要多款工具并存，可直接进入 v2rayN 的参数设置页面，把默认本地混合监听端口改成五位数的高位空闲端口，比如 10818 之类不易冲突的数值。改动后记得同步更新依赖该端口的命令行环境变量或浏览器扩展配置。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-07",
+        "question": "GeoIP 和 GeoSite 规则文件很久没更新会给日常分流带来什么问题？",
+        "answer": "这两份数据文件相当于客户端识别境内与境外网站归属的本地字典。长期停留在旧版本时，新上线的国内云服务域名可能被误判走海外代理，白白消耗月度套餐流量；同时部分新迁移网段也可能错走直连导致访问异常。定期通过内置更新入口同步一份新版规则库，或每季度手工替换一次对应文件，就能让绕过大陆的默认分流规则保持贴合当前网络归属，不必频繁手动补充零散条目。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-08",
+        "question": "为什么不建议把 v2rayN 的订阅自动更新周期调成几分钟一次？",
+        "answer": "服务商远端接口通常会对高频拉取请求做速率限制，几分钟一次的轮询不仅可能触发临时封禁返回空节点，还会在你正在浏览网页时频繁重载本地节点列表。绝大多数归档服务商的线路地址不会在一天之内反复变动，将常规主力分组设为手动刷新或每二十四小时拉取一次，把应急不限时流量包分组关闭自动更新，既能保持列表新鲜，又避免无意义的后台请求打扰正常使用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-09",
+        "question": "在 Windows 更换新电脑时，怎么把 v2rayN 的分组与路由规则无痛带走？",
+        "answer": "直接拷贝整个便携文件夹是最省事的方式，前提是旧电脑上先完全退出主程序与后台内核，确保数据库文件写入完毕且没有锁文件残留。若只打算在新电脑上安装新版程序而保留旧规则，可先用内置导出功能将自定义路由集存为独立文件，再复制 guiConfigs 里的配置数据库进行覆盖。完成迁移后先逐项检查订阅链接是否仍有效，且避免将带有明文订阅的压缩包留在共享网盘里。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      },
+      {
+        "id": "faq-art-011-10",
+        "question": "使用 v2rayN 管理多套订阅时，怎么防止国内大文件下载偷跑代理流量？",
+        "answer": "除了启用绕过大陆的基础路由集，最有效的方法是把系统更新分发域名、主流国内网盘同步进程以及软件商店下载源显式归入直连规则。你还可以定期打开底部连接日志或实时统计窗口，按流量或连接频次扫一眼是否存在异常高占用的域名走到了代理出站标签。一旦发现某个国内镜像站被错分，立刻将该域名写入自定义直连规则并置顶保存，长期下来能替月付小包省出不少可用配额。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayn-windows-beginner-handbook",
+        "sourceTitle": "v2rayN Windows 版从零配置：核心更新、订阅分组与路由模式说明",
+        "sourceUrl": "/articles/v2rayn-windows-beginner-handbook/"
+      }
+    ]
+  },
+  {
+    "id": "art-012",
+    "slug": "flclash-cross-platform-setup-guide",
+    "title": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+    "h1": "FlClash 上手指南：跨端同步与轻量规则",
+    "description": "介绍基于 Flutter 与 Mihomo 内核的 FlClash 客户端在桌面与安卓端的统一配置思路、订阅同步、轻量化规则覆写方法，以及与 Clash Verge Rev、v2rayN 的定位差别。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "FlClash使用教程",
+    "secondaryKeywords": [
+      "FlClash跨平台同步",
+      "Mihomo内核配置",
+      "FlClash规则覆写",
+      "轻量代理客户端"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "如果你想在 Windows、macOS、Linux 和安卓手机上保持同一套交互逻辑，FlClash 凭借统一的 Flutter 界面与内置 Mihomo 内核省去了反复适配的学习成本。本文重点梳理跨端配置复用与轻量规则管理。",
+    "relatedBrands": [
+      "huanqiuti",
+      "shanyue",
+      "guangsuyun",
+      "liulianyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "工具与测算入口",
+        "href": "/tools/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "闪跃品牌档案",
+        "href": "/brands/shanyue/"
+      },
+      {
+        "label": "光速云品牌档案",
+        "href": "/brands/guangsuyun/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "flclash-positioning-and-mihomo",
+        "heading": "一、先搞清 FlClash 与其他 Clash 分支的定位差异",
+        "answerFirst": "FlClash 用同一套精简界面驱动桌面与安卓端的 Mihomo 内核，适合追求跨设备一致体验而非极客脚本堆叠的用户。",
+        "paragraphs": [
+          "围绕 Mihomo（Clash Meta）内核的图形壳越来越多，不同工具的侧重差异其实相当明显。Clash Verge Rev 在桌面端提供了丰富的扩充配置编辑器与窗口定制项，但在手机上无法直接安装；FlClash 采用跨平台界面框架构建，桌面电脑与安卓手机的菜单层级、策略组展示和配置备份结构几乎一一对应，减少在多端来回摸索的时间。",
+          "在协议兼容面方面，2026-12 归档的 20 家服务商全部支持 VLESS，另有极连云、灵动云与浪网兼顾 Trojan。由于 Mihomo 内核原生兼容 VLESS 与 Trojan，只要服务商下发的是标准 Clash YAML 格式，直接导入 FlClash 即可识别全部归档品牌，无需额外部署中转脚本。"
+        ],
+        "table": {
+          "caption": "FlClash 与常见跨端工具的适用侧重对照",
+          "headers": [
+            "客户端",
+            "覆盖平台",
+            "底层核心",
+            "更适合的使用偏好"
+          ],
+          "rows": [
+            [
+              "FlClash",
+              "Windows / macOS / Linux / Android",
+              "Mihomo",
+              "统一界面、轻量日常规则、多端备份同步"
+            ],
+            [
+              "Clash Verge Rev",
+              "Windows / macOS / Linux",
+              "Mihomo",
+              "纯桌面深耕、精细脚本与外观调整"
+            ],
+            [
+              "v2rayN",
+              "Windows / Linux / macOS",
+              "Xray / sing-box / Mihomo",
+              "偏爱多核心自由切换与单节点编辑"
+            ],
+            [
+              "Clash Meta for Android",
+              "Android",
+              "Mihomo",
+              "只在安卓手机端深度控制应用分流"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "flclash-profile-and-sync",
+        "heading": "二、用 WebDAV 或本地备份管理跨端配置一致性",
+        "answerFirst": "把多设备配置收敛到同一份主备份，能避免手机与电脑各自维护一套失步的分流规则和策略组名称。",
+        "paragraphs": [
+          "多端用户最容易遇到的尴尬是：在办公电脑上辛苦把公司内网域名设为直连、把海外常用研发仓库固定到稳定策略组，回到家打开安卓手机却发现一切还要重来一遍。FlClash 支持通过 WebDAV 或本地压缩包导出当前配置档案，涵盖订阅索引、界面设置与附加覆写条目，从而让你只需在一个主力终端上完成规则调整。",
+          "同步时有一个很重要的安全边界：若使用公共云盘提供的 WebDAV 接口存放备份文件，应优先开启独立应用密码并评估备份包里是否含有明文订阅 URL。如果对第三方网盘信任度不高，也可以每季度通过局域网直接传输本地导出文件，既保留了配置一致性，又把订阅凭据完全锁在自己手里。"
+        ],
+        "bullets": [
+          "同步前先统一各端 FlClash 大版本号，避免低版本读取高版本新增配置字段时出现默认值回退。",
+          "将桌面与手机共用的策略组命名保持简短英文或中文短词，例如“日常”“备线”，方便小屏快速点选。",
+          "主力套餐与备用套餐若来自不同服务商（如闪跃跃迁 Warp 1TB 全年总量原价 ¥134 搭配光速云年付 60GB/月原价 ¥96），分开保存为独立配置档案，按需切换比混装更清晰。"
+        ]
+      },
+      {
+        "id": "flclash-lightweight-override",
+        "heading": "三、学会轻量级覆写，别把精力浪费在重构整份 YAML",
+        "answerFirst": "利用附加规则与最小覆写替代直接改写订阅 YAML 原文，刷新订阅时本地自定义条目才不会消失。",
+        "paragraphs": [
+          "直接打开下载下来的订阅 YAML 文件手工增删规则，是新手最常踩的坑——只要下次点一下刷新，服务端下发的新文件就会把本地改动抹得一干二净。FlClash 的正确思路是保持远端订阅文件只读，把自己的少量补充条目放进客户端内置的覆写或附加规则模块中，由客户端在生成运行时配置时自动合并。",
+          "保持规则清单精简同样关系到手机端续航与启动速度。很多网络教程动辄教人引入十几条外部远端规则集，结果每次重启客户端都要先拉取大体积文本，弱网环境下反而卡住。对于绝大多数日常场景，靠服务商自带的基础分流叠加十来条个人直连或指定出口规则，就足以兼顾低功耗与准确分流。"
+        ]
+      },
+      {
+        "id": "flclash-mihomo-core-hygiene",
+        "heading": "四、关注内核同步节奏与桌面/移动功耗平衡",
+        "answerFirst": "跟进 FlClash 官方发布页的稳定版更新即可顺带获得匹配的 Mihomo 内核，无需随意手动替换第三方二进制。",
+        "paragraphs": [
+          "FlClash 将 Mihomo 内核直接打包或紧密耦合于主发行包内，这种集成策略的优点是版本匹配度高，减少用户自行拼装导致的参数错位。日常维护时保持在稳定发行分支，遇到新的 VLESS 参数字段或内存管理优化时再整包升级，比零散下载试验版内核稳妥得多。",
+          "在安卓手机上长期驻留 FlClash 时，建议留意后台流量统计与节点测速频率。频繁触发全局延迟测试不仅会唤醒蜂窝基带拉高耗电，还会在流量偏紧的套餐（例如榴莲云轻享包 140GB 原价 ¥24/月或环球学生套餐 8折参考 ¥76.8/年）上积攒无谓的探测开销。把测速动作留到感觉卡顿时手动点一次，体验往往更干净。"
+        ]
+      }
+    ],
+    "conclusion": "FlClash 的长处在于克制与统一：它用一套简洁的跨平台界面降低了 Mihomo 内核的使用门槛，又靠备份同步和轻量覆写省去了重复维护多端的麻烦。先搭好两份清晰的订阅档案，再把个人规则收敛成精简覆写，就能在电脑与手机上获得一致且低打扰的使用节奏。",
+    "faqs": [
+      {
+        "id": "faq-art-012-01",
+        "question": "FlClash 和 Clash Verge Rev 都用 Mihomo 内核，普通读者该先装哪一个？",
+        "answer": "如果你平时只在 Windows 或 macOS 桌面端办公，并且喜欢编写复杂的预处理脚本、细调界面样式与分屏日志，Clash Verge Rev 的桌面功能会更丰富。如果你同时拥有安卓手机和电脑，希望在两类设备上保持几乎一样的界面层级、操作习惯和配置备份格式，FlClash 会更省心。两者的底层内核兼容范围基本一致，均可正常识别 20 家归档服务商提供的标准 VLESS 或双协议订阅。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-02",
+        "question": "把 FlClash 备份传到 WebDAV 网盘时需要注意哪些订阅安全问题？",
+        "answer": "备份文件里往往打包了你的全部配置档案以及原始订阅地址，任何人拿到这份压缩包都能导入并使用你的套餐流量。因此启用 WebDAV 同步前，务必先在网盘后台创建一个仅用于该工具的独立应用密码，避免暴露主账号密码；同时确保同步路径不是公开分享目录。如果所选网盘条款不支持强访问隔离，改用局域网内手动导出和导入本地备份包会更安全可靠。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-03",
+        "question": "在 FlClash 里为什么不推荐直接编辑下载好的订阅 YAML 原文？",
+        "answer": "因为订阅 YAML 原文属于远端托管副本，每当你点击刷新订阅或到达自动同步周期，服务端重新下发的内容就会完整替换本地旧文件，你辛苦添加的个人直连域名和策略分组指向都会瞬间丢失。正确的维护方式是保持原始订阅档案洁净，只把需要长期保留的少量自定义条目写进客户端的覆写或附加规则中。这样即使频繁拉取服务商新节点，你的本地偏好也会自动叠加生效。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-04",
+        "question": "FlClash 在 macOS 上是否同时支持苹果芯片和旧款 Intel 机型？",
+        "answer": "通常发行页会区分针对苹果 M 系列芯片的 arm64 安装包以及针对 Intel 处理器的 amd64 安装包。下载前在系统菜单的“关于本机”里核对芯片类型，选择对应架构既能避免通过转译层运行带来的额外内存开销，也能让后台驻留时的风扇噪音与续航表现更稳定。若误装了另一架构导致打不开或启动异常，卸载后重新匹配对应版本的稳定发行包即可恢复。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-05",
+        "question": "为什么 FlClash 导入订阅后只看到很少节点，却在网页端显示有很多？",
+        "answer": "常见原因有两类：一是复制订阅时误选了面向旧版协议的精简转换链接，导致仅支持新内核的 VLESS 节点被服务端自动过滤掉；二是订阅档案在客户端内套用了过滤关键字或只保留了特定地区的策略组筛选条件。你可以先确认服务端后台是否提供面向 Clash Meta 或 Mihomo 的专用订阅格式，再排查当前配置档案下是否误填了节点名称排除正则，逐项还原后重新拉取即可。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-06",
+        "question": "安卓端 FlClash 能否替代 Clash Meta for Android 实现按应用分流？",
+        "answer": "FlClash 安卓版同样提供基于包名的访问控制开关，支持选择仅代理勾选应用或排除特定国内应用。如果你平时只需要排除银行、支付与常用国产社交软件，FlClash 的精简界面已经完全够用，还能和桌面端共享备份结构。若你追求极细粒度的安卓通知栏定制、快捷瓷砖动作或对特定子网路由做深度调校，专门面向移动平台开发的 Clash Meta for Android 仍有一些细节优势。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-07",
+        "question": "多条外部远端规则集挂在 FlClash 上会让手机明显更费电吗？",
+        "answer": "会的，尤其在频繁切换无线网与移动数据的通勤环境下。每当客户端重载配置或到达更新间隔，外部规则集都需要重新联网校验、下载并解析进内存，规则条数越多，解析阶段占用的 CPU 与内存峰值就越高。对于大多数轻度与中度用户，优先沿用服务商自带的精简分流，再补上十来条自己常用域名的本地覆写规则，既让启动更干脆，也减轻移动设备的续航负担。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-08",
+        "question": "FlClash 的配置覆写里适合存放哪类规则而不易与远端冲突？",
+        "answer": "最适合写进覆写模块的是你个人长期不变的业务例外规则，例如公司内网私有网段、常用科研文献站、特定国内镜像域名以及个人自建 NAS 地址。这些条目数量少、指向明确，且不会随服务商更换入口节点而失效。相反，不要在覆写里写死某个具体的节点显示名称，因为服务商调整线路编号后容易导致策略指向悬空，统一指向“主力选择”或“自动切换”这类策略组名称更耐变更。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-09",
+        "question": "在 FlClash 内使用多份订阅时，应该合并为一个文件还是独立档案？",
+        "answer": "更推荐按服务商拆成相互独立的配置档案，而不是拼成一张超长列表。独立档案的最大好处是故障隔离和账单清晰：当主力订阅到期、额度耗尽或远端地址变更时，只需轻点切换到备用档案即可接管网络，不必去混合文件里猜哪条节点属于哪家服务商。对于同时持有按月重置主力与一次性不限时备线的用户，分开建档还能防止日常浏览不小心误扣单价更高的应急流量。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      },
+      {
+        "id": "faq-art-012-10",
+        "question": "FlClash 提示订阅拉取超时，但浏览器打开该网址却有内容是什么原因？",
+        "answer": "这通常说明网络层面能连通远端域名，问题出在客户端发出拉取请求时的附加头或代理回路差异。你可以先检查 FlClash 设置里是否启用了“通过当前代理更新订阅”的选项——若当前节点本身已失效，拉取就会陷入死循环超时，切回直连更新即可恢复。此外，部分面板会根据 User-Agent 识别是否返回 YAML 格式，将请求的标识保持为客户端默认值或兼容 ClashMeta 往往能立刻解决解析异常。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "flclash-cross-platform-setup-guide",
+        "sourceTitle": "FlClash 跨平台客户端上手指南：Mihomo 内核同步与轻量规则管理",
+        "sourceUrl": "/articles/flclash-cross-platform-setup-guide/"
+      }
+    ]
+  },
+  {
+    "id": "art-013",
+    "slug": "clash-meta-for-android-per-app-routing",
+    "title": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+    "h1": "Clash Meta 安卓端分应用代理与省电控流",
+    "description": "拆解 Clash Meta for Android（CMFA）访问控制里的白名单与黑名单取舍、应用包名筛选原则、DNS 配合与后台保活细节，帮助安卓用户压低耗电并守住月度套餐额度。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "Clash Meta安卓分应用代理",
+    "secondaryKeywords": [
+      "CMFA白名单模式",
+      "安卓代理省电设置",
+      "安卓控流分应用",
+      "Clash Meta访问控制"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "在安卓手机上把所有 App 流量一股脑塞进代理通道，不仅会让国产应用频繁风控或降速，还会大幅拉高续航损耗。本文用白名单筛选思路把 Clash Meta for Android 的分应用代理拆成可执行清单。",
+    "relatedBrands": [
+      "huanqiuti",
+      "shandianshu",
+      "shenxingjiasu",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "闪电鼠品牌档案",
+        "href": "/brands/shandianshu/"
+      },
+      {
+        "label": "常见问题汇总",
+        "href": "/faq/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "cmfa-allowlist-vs-denylist",
+        "heading": "一、为什么白名单模式比黑名单模式更适合长期控流",
+        "answerFirst": "白名单只接管你亲手勾选的海外应用，其余系统服务与国产 App 全部彻底绕过代理层，从根源上杜绝偷跑与误伤。",
+        "paragraphs": [
+          "Clash Meta for Android（CMFA）的“网络 → 访问控制模式”里提供两个方向相反的开关：拒绝所选应用（黑名单）与仅允许所选应用（白名单）。黑名单的隐患在于手机里随时会安装新 App 或出现隐藏的系统更新组件，你不可能每装一款国内购物、视频或网银应用就立刻想起去勾选排除，漏掉一次就可能导致账号触发异地提醒或白白跑掉数 GB 流量。",
+          "切换到白名单模式后，思维方式正好倒过来——只有明确需要跨区访问的工具才会进入虚拟通道。例如在月配额 60GB 至 150GB 之间的套餐（如云界线 150GB 月付原价 ¥22、闪电鼠轻快版 120GB 原价 ¥22 或环球学生套餐 8折参考 ¥76.8/年）上，这套做法能把绝大多数无谓的后台心跳与国内 CDN 流量直接挡在代理账单之外。"
+        ],
+        "table": {
+          "caption": "CMFA 访问控制三种模式的流量与维护对比",
+          "headers": [
+            "模式选项",
+            "默认未勾选应用去向",
+            "电量与CPU消耗",
+            "适用场景"
+          ],
+          "rows": [
+            [
+              "允许所有应用",
+              "全部经过客户端规则判断",
+              "较高（包转发开销最大）",
+              "短期排障或需全机接管时"
+            ],
+            [
+              "拒绝所选应用（黑名单）",
+              "经过代理规则判断",
+              "中等（需持续维护排除表）",
+              "海外工具远多于国内 App"
+            ],
+            [
+              "仅允许所选应用（白名单）",
+              "系统原生直连，完全不进内核",
+              "最低（极简稳定）",
+              "绝大多数境内日常手机用户"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "cmfa-app-selection-checklist",
+        "heading": "二、白名单勾选清单：哪些该进、哪些绝对别勾",
+        "answerFirst": "按“明确海外业务”筛选用户应用，慎勾系统底层框架、国内即时通讯与手机厂商自带服务。",
+        "paragraphs": [
+          "首次整理白名单时，建议先打开 CMFA 的“显示系统应用”开关确认一遍，随后立刻把它关掉回到用户应用视图，这样列表会干净很多。真正需要放行的通常只有几类：海外浏览器（若你习惯用独立浏览器查境外资料）、国际通讯软件、学术或代码协作 App 以及少数需要跨区登录的云盘或影音应用。",
+          "需要格外留意的是双重用途应用。比如某些既看国内资讯又偶尔点外链的综合浏览器，如果整 app 放入白名单，打开国内新闻图集也会先经内核过滤一遍——虽然规则模式仍会直连，但连接建立延迟与耗电依然略高于彻底绕开。更清爽的做法是手机装两个浏览器：一个日常国内使用不勾选，另一个专看海外文档并放进白名单。"
+        ],
+        "bullets": [
+          "应放行：纯海外社交、学术文献客户端、海外版邮箱与独立外文资料浏览器。",
+          "避免放行：国内手机银行、政务服务、打车外卖、视频门户、微信及本地生活类 App。",
+          "特别核对：手机自带的应用商店、系统 OTA 更新器、相册云备份组件均不要勾选，防止一晚耗尽月付流量。"
+        ]
+      },
+      {
+        "id": "cmfa-dns-and-battery-tuning",
+        "heading": "三、搭配覆盖设置与省电策略，减少锁屏断流",
+        "answerFirst": "安卓端省电不等于无限杀后台；把 CMFA 移出激进省电名单并关闭无效自动测速，才能同时稳住连接与续航。",
+        "paragraphs": [
+          "许多读者抱怨启用分应用白名单后，锁屏二十分钟再唤醒消息就收不到了。这往往不是规则问题，而是国产安卓 ROM 的后台冻结策略把 Mihomo 核心进程挂起了。在系统电池管理里把 CMFA 设为“无限制”或允许后台自启动，并顺手锁定后台任务卡片，比频繁手动重连省电得多。",
+          "另外还要看 CMFA 覆盖配置里的 DNS 行为。当仅允许少数应用走通道时，直连应用依旧使用运营商或当前 Wi-Fi 下发的 DNS，响应最快；而被勾选的应用则会交由内核处理解析。检查“配置 → 覆写”确认未把测速间隔压得过短，也避免无谓开启全局 IPv6 劫持（若你的宽带与运营商本身并未稳定配发外网 IPv6），可以显著减少手机基带反复唤醒的次数。"
+        ]
+      },
+      {
+        "id": "cmfa-data-usage-verification",
+        "heading": "四、怎么验证白名单是否真的替你省了流量",
+        "answerFirst": "对照系统自带“流量使用情况”和 CMFA 内部连接记录，十秒就能确认国内 App 有没有误进通道。",
+        "paragraphs": [
+          "配完白名单别只靠感觉判断，打开 CMFA 的“连接”实时列表，然后切回微信刷几条朋友圈图片或打开国内视频首页，再切回 CMFA 看一眼列表——如果那里完全没有出现对应的国内包名记录，说明白名单在操作系统底层已经成功把它们隔离开了，既没有走代理也没有浪费内核解析算力。",
+          "对于多设备用户，把白名单方案配合轻中量套餐组合会非常踏实。比如手机端配一份神行加速尝鲜包 120GB（原价 ¥23/月）或榴莲云、环球梯的小额年付方案，同时保留桌面端按月独立统计；每月底打开服务商后台流量曲线核对一次，如果手机耗量比切换白名单前明显平滑，就说明规则已经落到实处。"
+        ]
+      }
+    ],
+    "conclusion": "白名单模式的本质是做减法：把不需要代理的绝大多数应用交还给安卓系统原生网络，只留出一条干净窄道给真正需要跨区访问的工具。一旦养成装新 App 默认不入白名单的习惯，耗电下降、国产应用不报错、套餐流量更好预测这三件事会同时水到渠成。",
+    "faqs": [
+      {
+        "id": "faq-art-013-01",
+        "question": "CMFA 开启白名单后，我勾选了海外浏览器，为什么它访问国内网页还是很慢？",
+        "answer": "访问控制白名单只决定哪些 App 的流量会被送入 CMFA 内核，进入内核之后依然受你的分流模式影响。如果此时你把模式错选成了“全局”，那么这个浏览器打开国内网页也会被迫绕道海外节点；将模式改回“规则”即可让国内域名走直连。此外，如果确实频繁用同一个浏览器混看国内外网站，更清爽的方案是拆成两个独立浏览器，分别留在白名单内外。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-02",
+        "question": "安卓微信和支付宝如果错勾进 CMFA 白名单，会带来什么风险？",
+        "answer": "虽然在规则模式下国内服务器大概率仍会被判为直连，但一旦某条 CDN 域名归类有误或切换成了全局模式，支付与即时通讯应用就可能通过海外出口发起登录请求。这容易触发风控提示、验证码弹窗甚至临时限制部分功能，而且音视频通话经过转发层也会增大延迟与电量开销。将银行、支付、微信及本地生活服务统一留在白名单之外是最稳妥的做法。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-03",
+        "question": "CMFA 里开启白名单后，系统自带的 Play 商店要不要顺手勾上？",
+        "answer": "如果你平时只在境外商店获取更新且希望直接走通道，可以勾选 Play 商店，但一定要留意它静默自动更新大体积游戏和系统组件所带来的流量账单。特别是使用每月 60GB 左右年付小包的用户，最好先在商店设置里关闭“通过移动网络自动更新应用”，甚至改成“仅手动更新”，需要下载大包时心里有数，避免一觉醒来月度额度被后台更新吃光大半。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-04",
+        "question": "使用分应用白名单模式时，CMFA 的系统通知栏 VPN 图标还会一直显示吗？",
+        "answer": "会一直显示，这是安卓操作系统对任何注册了本地虚拟通道服务的应用的强制状态提示，并不代表你整台手机的流量都在走代理节点或正在扣减套餐额度。只要在访问控制里确认处于“仅允许所选应用”模式，未被勾选的国产软件在操作系统层面就已经完全绕过 CMFA，图标常驻只是说明这条窄通道正在随时待命，供白名单里的那几款应用调用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-05",
+        "question": "CMFA 的访问控制勾选列表里找不到某个刚安装的应用怎么办？",
+        "answer": "多数情况下是因为刚装完应用后客户端尚未刷新包名缓存，先彻底划掉 CMFA 后台卡片并重新进入访问控制页面通常就会出现。如果目标应用属于工作资料空间、手机分身或双开应用，某些安卓系统会把它们归入独立用户 ID 下，普通视图里未必可见，需要核对系统对多开环境的隔离权限；此外也可检查是否无意中打开了仅显示系统应用的筛选按钮。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-06",
+        "question": "安卓 14 及以上版本手机用 CMFA 白名单时，为什么有时修改后没生效？",
+        "answer": "CMFA 的访问控制变更不会热重载进已经在运行的虚拟通道会话，保存白名单勾选后必须回到首页先点停止，再重新点启动，新规则才会写入安卓系统路由表。另外如果该 App 刚在后台维持着长连接，也可以顺手结束一次目标 App 进程再打开，确保新的网络请求重新经过更新后的通道策略，这样就不会出现“刚取消勾选却依然显示代理记录”的错觉。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-07",
+        "question": "用 CMFA 白名单模式能顺便解决部分国产 App 检测代理环境的提示吗？",
+        "answer": "对于大多数通过网络出口归属判断的国产 App，排除在白名单之外就彻底消除了异常 IP 触发的问题。但需要知道少数风控极严的应用还会直接调用系统接口读取“当前是否存在活动虚拟通道网卡”，即便流量没有经过通道，只要状态栏有图标它就可能弹出提示。遇到这类极端情况，临时在首页断开 CMFA 完成操作后再打开，比折腾各种隐藏插件更干净可靠。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-08",
+        "question": "CMFA 开启覆盖配置里的“跳过证书校验”选项能提高连接成功率吗？",
+        "answer": "不建议为了图省事在客户端里全局开启跳过证书校验。该选项会直接关闭传输层对远端服务器身份证书的验证环节，虽然偶尔能绕开某个配置粗糙的测试站点报错，但在日常使用尤其是登录海外账号、查阅工作邮件时，会削弱原本的加密防篡改保护。如果遇到握手失败提示，正确步骤是核对订阅参数是否完整、核心是否支持对应协议，或联系服务商更换正常节点。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-09",
+        "question": "如果我用安卓手机给电脑开热点，CMFA 白名单里的设置会作用于热点设备吗？",
+        "answer": "通常不会直接生效。安卓系统的标准热点转发流量默认走系统原生网络栈，并不会自动被 CMFA 这类常规分应用通道接管。想让连热点的笔记本电脑也稳定走代理，更稳妥的做法是在电脑端单独安装 v2rayN 或 FlClash 直接导入订阅；这样电脑与手机各自的流量、分流规则和耗电互不干扰，排查问题时也更容易定位到底是哪一端出现的波动。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      },
+      {
+        "id": "faq-art-013-10",
+        "question": "CMFA 里的两个独立配置档案可以各自拥有不同的白名单勾选列表吗？",
+        "answer": "不能按配置档案独立存放。访问控制里的应用白名单属于客户端全局“网络设置”层面的开关，与具体加载了哪一份服务商订阅无关。切换订阅档案后，同一批白名单应用会继续沿用，而节点列表与分流策略会随新档案更新。这其实反而简化了管理——你只需要维护一次手机上的海外应用清单，日后无论更换主力还是切到备用订阅，都不用再重新勾选一遍。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "clash-meta-for-android-per-app-routing",
+        "sourceTitle": "Clash Meta for Android 分应用代理设置：白名单模式省电又控流",
+        "sourceUrl": "/articles/clash-meta-for-android-per-app-routing/"
+      }
+    ]
+  },
+  {
+    "id": "art-014",
+    "slug": "v2rayng-android-minimal-config",
+    "title": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+    "h1": "v2rayNG 安卓极简配置与订阅排障清单",
+    "description": "面向偏好纯净轻量的安卓用户，说明 v2rayNG 的最小可用参数、绕过局域网与大陆地址配置、订阅分组管理，以及导入失败、节点空白或延迟异常的逐步排查思路。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "v2rayNG设置教程",
+    "secondaryKeywords": [
+      "v2rayNG绕过大陆",
+      "v2rayNG订阅更新失败",
+      "安卓VLESS客户端",
+      "v2rayNG分组管理"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "不是每个人都需要策略组面板和外部规则集。v2rayNG 以极低的内存占用和直观的节点列表，成为许多备用机和单协议 VLESS 用户的首选。本文梳理一套最小可用设置与订阅故障定位流程。",
+    "relatedBrands": [
+      "jilianyun",
+      "guangnianti",
+      "tiziyun",
+      "kexinyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "可信云品牌档案",
+        "href": "/brands/kexinyun/"
+      },
+      {
+        "label": "光年梯品牌档案",
+        "href": "/brands/guangnianti/"
+      },
+      {
+        "label": "梯子云品牌档案",
+        "href": "/brands/tiziyun/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "v2rayng-minimal-baseline",
+        "heading": "一、三项核心开关构成 v2rayNG 的最小可用基线",
+        "answerFirst": "保持“绕过局域网及大陆地址”、开启“分应用代理”并关闭多余本地 DNS 改写，就能让 v2rayNG 轻快运行。",
+        "paragraphs": [
+          "相比界面偏重仪表盘风格的多核客户端，v2rayNG 的设计非常克制：首页就是一张节点清单，底部一个启动圆钮。对于只打算接入一两份纯 VLESS 订阅的读者（如 2026-12 归档中的光年梯入门月付 110GB 原价 ¥18、梯子云月付 125GB 原价 ¥25 或可信云基础版 150GB 原价 ¥25），这种直来直去的交互反而减少了配置走样的机会。",
+          "在初次启用时，只需要盯紧三个开关就足够：路由模式选择“绕过局域网及大陆地址”；打开设置中的“分应用代理”把非必要的国产 App 排除在外（或切到仅选中海外工具）；保持本地 HTTP 与 SOCKS 端口为默认值不去乱改。如果同时使用双协议服务商如极连云（Trojan + VLESS），v2rayNG 也能在同一个分组列表里清晰标出每条节点的协议标签。"
+        ],
+        "bullets": [
+          "预定义规则集优先保留内置的“绕过局域网及大陆地址”，避免在旧手机上长期启用全局代理模式。",
+          "定期在侧边栏检查地理数据文件更新日期，确保新分配的境内 IP 段依然走本地直连。",
+          "如非调试需要，关闭详细调试日志等级，减少存储空间占用与频繁磁盘写入。"
+        ]
+      },
+      {
+        "id": "v2rayng-subscription-format-check",
+        "heading": "二、订阅导入与更新排障：按四步顺序逐项排除",
+        "answerFirst": "遇到订阅拉取报错或列表空白，先看链接格式是否匹配通用节点串，再查网络环境与分组设置。",
+        "paragraphs": [
+          "很多人在 v2rayNG 里反复点击更新却弹出失败提示，症结其实很简单——误把专供 Clash 使用的 YAML 订阅地址填进来了。v2rayNG 原生读取的是 Base64 编码的通用 URI 列表（或兼容 Xray 生态的独立分享格式），它不会直接解析缩进式的 Clash 配置文件。先回服务商面板确认复制的是通用订阅或 V2Ray 专用订阅，就能化解一大半“导入无节点”的故障。",
+          "另外还要排查一个隐蔽陷阱：点击右上角菜单的“更新订阅”时，v2rayNG 默认提供“通过当前代理更新”与直接更新两种路径。若手机刚好连着一条已经失效或流量归零的旧节点，此时走代理更新必然超时失败。把更新动作切为直连方式（或先断开首页连接按钮再刷新），往往马上就能重新拉回完整节点。"
+        ],
+        "table": {
+          "caption": "v2rayNG 常见订阅异常现象与对应定位动作",
+          "headers": [
+            "常见报错或现象",
+            "最可能原因",
+            "优先核对动作"
+          ],
+          "rows": [
+            [
+              "更新成功但列表为 0 条",
+              "填错了 Clash YAML 格式或套餐已耗尽",
+              "核对面板剩余额度，改复制通用节点订阅"
+            ],
+            [
+              "提示连接超时或 SSL 握手失败",
+              "当前节点失效阻碍更新，或网络拦截订阅域名",
+              "先断开代理再刷新，或切换 5G/Wi-Fi 重试"
+            ],
+            [
+              "节点出现但缺少部分 VLESS 新线路",
+              "客户端版本过旧不含最新 Xray 内核",
+              "从官方发布渠道升级新版 APK"
+            ],
+            [
+              "更新后原本备注顺序全乱",
+              "远端节点名变动或启用了按延迟自动重排",
+              "关闭无谓的自动排序，善用分组标签隔离"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "v2rayng-group-and-latency-habits",
+        "heading": "三、分组管理与延迟测试的实用克制",
+        "answerFirst": "用独立分组隔离主力与备用包，测速优先用单次真连接测试而非频繁全量跑批。",
+        "paragraphs": [
+          "当手机里同时留着一份按月重置的主力订阅和一份备用的低频包时，不要把两个订阅地址塞进同一默认视图。v2rayNG 支持新建多个订阅分组并赋予简短备注，你在顶部切换标签即可在几秒内完成两家服务商的来回切换，彻底避免“到底连了哪一家”的混淆，也方便对照各家面板检查当月消耗。",
+          "在测试按钮的使用上也有讲究：菜单里的“测试全部配置真连接”会同时向列表里所有节点发起真实 TLS 请求。如果列表里有几十条节点且每小时都跑一遍，在流量偏紧的套餐上虽不至于直接烧干额度，但足以让旧机型发烫并误触发个别入口的并发限速。需要挑节点时，对当前想用的三五条单点测一下即可。"
+        ]
+      },
+      {
+        "id": "v2rayng-old-phone-and-backup-role",
+        "heading": "四、作为备用机或双线兜底工具的长期维护",
+        "answerFirst": "v2rayNG 在低内存旧手机上表现轻盈，配合一份不限时流量包或双协议备线非常稳妥。",
+        "paragraphs": [
+          "不少读者家里都有一台退下来的安卓备用机或电子墨水屏阅读器，内存只有 3GB 到 4GB，装上大型多核客户端经常切后台就被系统清理掉。这类设备上运行精简的 v2rayNG，只导入一条 VLESS 或 Trojan 主力节点，平时几乎不占多余资源，拿来查资料、同步笔记或充当应急热点终端都十分称职。",
+          "定期维护只需要每季度确认两件事：一是客户端发行包里的 Xray 核心版本是否过旧，防止服务商升级参数后突然连不上；二是对照 2026-12 归档账本中的重置周期核对备用订阅是否仍在有效状态，比如梯子云一次性不限时 120GB（原价 ¥169）或光年梯年付 50GB/月（原价 ¥89），确保真正遇到主力线路维护时能立刻顶上。"
+        ]
+      }
+    ],
+    "conclusion": "v2rayNG 的价值恰恰在于没有花哨外壳：把绕过大陆地址、分应用代理和独立订阅分组这三件基础工作做扎实，再用正确的通用订阅格式避开导入误区，就能在主力机或旧备用机上换来极其清爽稳定的日常体验。",
+    "faqs": [
+      {
+        "id": "faq-art-014-01",
+        "question": "为什么把服务商的 Clash 订阅链接粘贴进 v2rayNG 后一直提示解析失败？",
+        "answer": "两款生态采用的订阅语法完全不同：Clash 系列客户端读取的是缩进结构的 YAML 配置文件，内部同时包含代理节点、策略组和分流规则；而 v2rayNG 期望读取的是经过编码的通用节点 URI 清单。解决方法很简单，登录服务商用户面板，找到专门标明适用于 V2Ray 或通用节点的订阅链接重新复制导入；如果面板未提供拆分选项，则改用 FlClash 或 Clash Meta for Android 更直接。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-02",
+        "question": "v2rayNG 里的“绕过局域网及大陆地址”模式会不会让微信和抖音走代理？",
+        "answer": "正常情况下不会，该模式会借助内置的 GeoIP 与 GeoSite 规则文件识别局域网私有段及绝大多数国内服务器地址，让它们直接通过本地网络发出。但若你长时间没有更新过地理规则库，个别新上线的国内服务可能暂时未被收录而误走通道。最稳妥的组合是在启用绕过大陆的同时再开启分应用代理，从系统应用层级直接把微信、抖音及手机银行彻底排除在外。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-03",
+        "question": "在 v2rayNG 中点击“真连接测试”显示有毫秒数值，打开网页却提示超时怎么办？",
+        "answer": "真连接测试通常只向一个轻量探针地址发送简短的头部请求，说明节点的基础握手与转发通路是通的，但并不保证目标网站在出口 IP 上可正常响应，也不等于本地 DNS 解析一切正常。遇到这种情况，先确认手机没有误开“全局”却选了异常的自定义 DNS，再试着换同一分组里的另一条节点对比；如果所有网站都异常，则检查客户端底部日志区是否有明确的解析报错。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-04",
+        "question": "v2rayNG 提示“通过代理更新订阅”和“不通过代理更新”日常该点哪一个？",
+        "answer": "如果你当前的网络环境下可以直连访问服务商订阅域名，优先点“不通过代理更新”，这样最干净也最快，尤其在旧节点已经失效或流量归零时，它不会因为回路卡死而报错。只有当你明确知道服务商的订阅域名在本地运营商网络下被阻断、且你手头恰好有一条尚可正常工作的节点时，才需要临时点选“通过代理更新”来刷新新节点列表。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-05",
+        "question": "v2rayNG 长期不更新 APK 会导致 VLESS 新节点导入后直接报错吗？",
+        "answer": "很有可能。VLESS 生态在近两年持续演进了传输参数与安全校验字段，早期的旧版 APK 内置的 Xray 核心并不认识新添加的属性，轻则在更新订阅时静默丢弃新节点，重则在点击启动时直接提示核心异常退出。建议保持从官方开源仓库或可信发布页每半年检查一次大版本更新，更新前顺手记下分组数量，确认新版本兼容后直接覆盖安装即可保留配置。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-06",
+        "question": "如何在 v2rayNG 的设置里手动更新 geoip.dat 和 geosite.dat 规则库？",
+        "answer": "在侧边栏菜单中找到“地理数据文件管理”或对应资产入口，软件通常内置了指向官方规则仓库的默认条目。点击右上角更新图标即可重新拉取最新数据并覆盖旧文件；若直连下载较慢，可以在节点已联通的状态下通过当前通道更新，更新完毕后记得断开并重连一次主页开关，确保内核重新加载新的规则字典。完成后可用常见国内域名测一下是否正常直连。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-07",
+        "question": "为什么 v2rayNG 的“测试全部配置真连接”和“TCP ping 测试”结果经常不一致？",
+        "answer": "两者衡量的环节完全不同。TCP ping 只验证你到入口服务器的传输层端口能不能敲通，不涉及加密握手、节点认证和真实出站，哪怕账号过期或密码错误也可能测出一个看似很低的数字。真连接测试则会完整走完协议握手并向测试地址发回响应，因此更能反映节点是否真正可用。日常挑节点时应以真连接结果为准，不必再盯着单纯的端口 ping 值纠结。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-08",
+        "question": "v2rayNG 和 Clash Meta for Android 同时装在一台手机上可以吗？",
+        "answer": "完全可以同时安装，但切记同一时刻只能启动其中一款。因为安卓操作系统一次只允许一个应用接管全局虚拟通道接口，当你启动第二款软件时，系统会自动强制挤掉前一款的后台连接，如果两者都打开了保活选项甚至可能出现互相抢占断流的怪现象。比较合理的分工是平时只用其中一款主力，另一款平时彻底关闭，仅在需要切换订阅格式或排查故障时临时启用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-09",
+        "question": "v2rayNG 的自定义 DNS 字段如果填错了会导致全部国内网站都打不开吗？",
+        "answer": "是的，特别是当你在“境内 DNS”字段里误填了一个不可直连的海外解析地址，或者把端口和协议格式拼错时，客户端的解析查询会全部超时卡死，表现为无论国内还是海外网页都打不开。日常极简使用其实完全不必动自定义 DNS，直接留空沿用软件默认值就足够稳定。若之前改乱了导致断网，清空自定义 DNS 输入框并重启一次连接即可立刻恢复正常解析。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      },
+      {
+        "id": "faq-art-014-10",
+        "question": "在低配置安卓旧手机上使用 v2rayNG，还有哪些能延长续航的小调整？",
+        "answer": "除了保持白名单式分应用代理与绕过大陆模式外，可以在设置里关闭“启用本地 DNS”和多余的统计悬浮选项，并把流量速率通知栏显示关掉以减少前台界面频繁重绘。如果旧手机平时只连家庭无线网不带出门，还可以关闭随系统启动时的自动批量测速。做到这几点后，v2rayNG 在待机状态下的耗电几乎与普通系统组件无异，非常适合充当稳定备用端。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "v2rayng-android-minimal-config",
+        "sourceTitle": "v2rayNG 安卓端极简配置：绕过大陆地址与订阅更新排障步骤",
+        "sourceUrl": "/articles/v2rayng-android-minimal-config/"
+      }
+    ]
+  },
+  {
+    "id": "art-015",
+    "slug": "stash-ios-rule-set-and-modules",
+    "title": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+    "h1": "iOS Stash 上手：YAML 兼容与模块覆写",
+    "description": "面向苹果生态用户讲解 Stash 对 Clash YAML 订阅的兼容边界、Rule-Set 规则集引用方式、覆写模块（Override）管理技巧，以及与 Shadowrocket、Surge 的实际取舍。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "Stash客户端教程",
+    "secondaryKeywords": [
+      "Stash Clash YAML兼容",
+      "Stash覆写模块",
+      "iOS规则集设置",
+      "Stash对比小火箭"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "Stash 把 Clash YAML 语法带进了苹果生态，还补充了可视化覆写模块与策略组交互。本文理清它对 VLESS 与 Trojan 订阅的兼容细节，并教你用独立覆写文件避免每次刷新覆盖本地改动。",
+    "relatedBrands": [
+      "huanqiuti",
+      "lingdongyun",
+      "langwang",
+      "muguangjiasu"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "浪网品牌档案",
+        "href": "/brands/langwang/"
+      },
+      {
+        "label": "选型口径说明",
+        "href": "/methodology/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "stash-yaml-compatibility",
+        "heading": "一、Stash 对 Clash YAML 与归档协议的兼容边界",
+        "answerFirst": "Stash 可直接吃进标准 Clash YAML 订阅并兼容 VLESS 与 Trojan，但少数桌面端专属扩展字段仍会被忽略或报错。",
+        "paragraphs": [
+          "如果你在电脑端已经习惯了 Clash Verge Rev 或 FlClash 的 YAML 架构与策略组命名，到了 iPhone 或 iPad 上换用 Stash 的迁移成本非常低。Stash 原生围绕 Clash 配置文件模型设计，对 2026-12 归档的 20 家服务商全部 VLESS 节点以及灵动云、浪网、极连云提供的 Trojan 节点都能良好识别，导入体验接近桌面端。",
+          "不过兼容并不等于百分百逐字等价。某些只针对桌面 Mihomo 最新试验版新增的 YAML 参数、或者第三方转换器生成的不规范字段，在 Stash 解析时可能会弹出语法提醒。一旦导入时看到红色提示行，优先检查是不是复制了含有非标准参数的定制链接，切换回服务商提供的干净标准订阅即可避免无谓折腾。"
+        ],
+        "table": {
+          "caption": "iOS 端三款主流工具的规则与订阅定位对照",
+          "headers": [
+            "客户端",
+            "核心配置语法",
+            "对 20 家归档 VLESS 兼容性",
+            "更适合的人群"
+          ],
+          "rows": [
+            [
+              "Stash",
+              "Clash YAML + 覆写模块",
+              "原生兼容全部 20 家（含 3 家双协议）",
+              "电脑已用 Clash 生态、习惯 YAML 管理规则"
+            ],
+            [
+              "Shadowrocket",
+              "通用 URI + Conf 模块",
+              "兼容全部 20 家（需注意版本更新）",
+              "偏爱直观单节点列表与轻量开关"
+            ],
+            [
+              "Surge",
+              "Surge 专有 Conf",
+              "需核对边界（仅 3 家双协议支持 Trojan 原生）",
+              "深耕苹果生态脚本、已有成熟规则资产"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "stash-override-separation",
+        "heading": "二、用独立覆写文件（Override）锁住个人调整",
+        "answerFirst": "把自定义直连域名、策略组调整和 DNS 微调拆进 Override 覆写文件，远端订阅再怎么刷新也不会覆盖本地规则。",
+        "paragraphs": [
+          "Stash 最值得掌握的功能不是首页测速卡片，而是“覆写（Override）”机制。许多新手刚装好 Stash，直接在配置编辑器里改主 YAML 文件，结果几天后点了一次“更新订阅”，自己加进去的公司邮箱直连规则和银行域名例外就全没了。把这些本地偏好抽离出来写成一个独立的 .stoverride 文件并启用关联，每次运行配置时客户端会自动将覆写叠加到最新订阅之上。",
+          "写覆写文件时遵守最小化原则同样关键：只放真正属于你自己的差异项，不要把整份几千行的主规则复制粘贴进覆写里。这样做不仅便于肉眼审阅，而且当你以后切换另一家归档服务商（比如从暮光加速月付 120GB 原价 ¥20 切换到环球梯环球畅游 8折参考 ¥31.2/月，原 ¥39）时，只要策略组名字对得上，同一份个人覆写几乎可以原封不动沿用。"
+        ],
+        "bullets": [
+          "用 rules: 字段前置个人直连例外与特定业务域名，确保优先级高于主配置兜底规则。",
+          "避免在覆写中硬编码易变的具体节点名字，统一引用策略组名称或正则筛选条件。",
+          "启用第三方公开覆写模块前先通读文本内容，拒绝开启来源不明的证书解密或脚本重写模块。"
+        ]
+      },
+      {
+        "id": "stash-ruleset-and-memory-limit",
+        "heading": "三、控制规则集体积，适配 iOS 扩展内存上限",
+        "answerFirst": "iOS 对网络扩展进程设置了严格的硬性内存上限，精简 Rule-Set 数量是防止 Stash 在后台悄然断开的头等大事。",
+        "paragraphs": [
+          "与电脑端动辄数 GB 可用内存不同，苹果系统给后台网络扩展（Network Extension）划定的内存配额十分紧张，一旦扩展进程超限就会被系统直接终止，前台表现为状态栏图标突然消失。在 Stash 里盲目挂载十几条巨型远端 Rule-Set 规则集或者动辄几万行的纯正则列表，正是触发内存溢出闪退的最常见诱因。",
+          "更聪明的做法是使用轻量的 domain 或 ipcidr 精简规则集合，并尽量依赖主订阅自带的基础分流框架。日常只给确实需要单独指定地区出口的服务增设一两条小型规则集，既让每次冷启动更迅速，也能让 iPhone 在锁屏待机和移动网络切换之间保持长久连贯。"
+        ]
+      },
+      {
+        "id": "stash-icloud-and-multi-apple",
+        "heading": "四、iCloud 同步与 iPhone/iPad/Mac 多端衔接",
+        "answerFirst": "Stash 支持通过 iCloud 在多台苹果设备间同步配置与覆写，但要注意避免不同系统版本的设备同时误改同一份文件。",
+        "paragraphs": [
+          "同时拥有 iPhone、iPad 甚至 Mac 的读者，开启 Stash 的同步功能后，在电脑大屏上用编辑器把覆写文件改好，片刻之后手机端就能拉到完全一致的规则。这对习惯统一管理工作与个人设备的用户尤为省心，尤其是当你同时留着两份独立订阅（例如灵动云年付 70GB/年全年总量原价 ¥99 当低频备线，浪网月付 150GB 原价 ¥30 当主力）时，在任意终端都能看齐同一套策略逻辑。",
+          "需要留心的细节是账户隐私与安全边界：同步到云盘的覆写文件尽量只保存纯规则与策略逻辑，不夹杂其他服务的明文令牌；遇到大版本升级前顺手在本地导出一份文本副本，即便哪天某条规则语法不兼容，也能立刻回退。"
+        ]
+      }
+    ],
+    "conclusion": "Stash 的强项在于把桌面端熟悉的 YAML 体系与苹果端顺滑的覆写管理结合到了一起。只要守住三条底线——用独立覆写隔离个人改动、精简规则集照顾 iOS 内存上限、审慎选用第三方脚本模块——它就能在多台苹果设备上长期安静而可控地运行。",
+    "faqs": [
+      {
+        "id": "faq-art-015-01",
+        "question": "把电脑 Clash Verge Rev 的配置文件原封不动导进 Stash 能直接用吗？",
+        "answer": "大部分标准字段可以直接复用，包括节点列表、常规策略组以及基础分流规则，尤其是 20 家归档服务商提供的常规 VLESS 与 Trojan 参数均在 Stash 兼容范围内。不过两款工具并非完全相同的代码库，少数面向桌面 Mihomo 最新版本引入的实验性字段或本地文件相对路径，在 iOS 端可能会被跳过或触发提示。导入后建议先看一眼 Stash 的校验报错面板，剔除不兼容行即可正常使用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-02",
+        "question": "Stash 的覆写（Override）和直接修改主配置文件有什么本质区别？",
+        "answer": "直接编辑主配置文件属于修改远端订阅的本地副本，一旦触发自动更新或手动刷新，服务端发来的新内容就会完整覆写掉你的所有本地改动。而覆写文件是独立存放的补丁层，仅在客户端生成最终运行时配置时自动叠加到主配置之上。无论主订阅刷新多少次，你写在覆写里的直连域名、自定义策略项都不会丢失，后续切换新服务商时也更容易整套复用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-03",
+        "question": "为什么 Stash 在 iPhone 锁屏一段时间后有时会自己退出断开？",
+        "answer": "除了个别蜂窝基带切换波动外，最常见的原因是后台网络扩展触碰到了 iOS 严格的硬性内存上限。每当你加载过于庞大的远端规则集、开启过多的重写脚本模块或打开全局解密功能时，扩展进程内存占用就会飙升，系统便会静默终止它以保护前台应用。将规则集换成精简版本、关闭不必要的脚本模块后，Stash 在后台的常驻稳定性通常会有立竿见影的改善。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-04",
+        "question": "Stash 里的第三方模块写着“去广告”或“脚本增强”，可以放心全开吗？",
+        "answer": "强烈不建议来者不拒地开启来源不明的模块，尤其是那些要求启用中间人解密（MitM）并信任本地根证书的脚本模块。虽然它们确实能改写特定网页或接口响应，但也意味着该模块理论上能够查看对应域名的明文内容，并可能干扰银行、企业办公或登录验证流程。日常只使用自己看得懂内容的纯规则类覆写，避开需要解密敏感域名的第三方脚本，才是稳妥的使用原则。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-05",
+        "question": "在 Stash 中使用 Rule-Set 规则集时，为什么推荐用域名集而非大量正则？",
+        "answer": "域名匹配集通常基于哈希或字典树结构存储，查找一条网址归属的耗时极短且内存占用极小；而正则表达式需要逐字符回溯比对，规则一多就会在每次发起新连接时明显拖慢解析速度并推高扩展内存消耗。对于日常使用来说，优先引用维护良好的精简域名集与 IP 网段集，只有在极少数结构特殊、域名无法穷举的例外场景下才补上一两条简短正则，最为平衡。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-06",
+        "question": "已经买了 Shadowrocket 的 iPhone 用户还有必要再花钱买 Stash 吗？",
+        "answer": "看你平时主力电脑用什么生态。如果你只用手机或者平时习惯单节点直观列表、极少修改复杂策略组，Shadowrocket 已经足够胜任 20 家归档服务商的 VLESS 与双协议节点，没必要重复支出。只有当你在电脑上已经长期依赖 Clash YAML 配置体系、渴望在手机上原样沿用策略组与覆写工作流，并希望与 Mac、iPad 共享一套 YAML 资产时，Stash 的附加价值才会充分体现出来。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-07",
+        "question": "Stash 导入双协议服务商（如灵动云或浪网）的订阅后怎么区分协议？",
+        "answer": "在 Stash 的策略组节点卡片上，每条节点名称下方或详情页里都会直接标出对应的传输协议标识，例如 VLESS 或 Trojan。你可以点进节点详情逐项核对，或者直接在服务商下发的分组结构里观察命名标签。如果平时遇到某一运营商环境对单一协议出现波动，在同一策略组内手动切换到另一种协议的节点对比，就能迅速确认是不是协议层兼容性造成的干扰。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-08",
+        "question": "Stash 从外区商店下载安装后，需要登录哪些账号才能正常同步？",
+        "answer": "日常导入订阅和启用覆写并不要求额外注册任何第三方账号，软件本身通过本地配置驱动。若你打算利用 iCloud 在 iPhone、iPad 与 Mac 之间同步自己的覆写文件与配置索引，只需设备登录同一个个人 Apple 账户并开启对应同步开关即可。同时记得只从正规官方渠道获取应用，绝不使用网上流传的公共共享 Apple 账户去下载和更新这类网络工具。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-09",
+        "question": "Stash 更新主订阅后，怎么核对自己写的覆写规则到底有没有排在最前面？",
+        "answer": "可以在 Stash 内的“查看运行时配置”或“请求记录”工具里直接检验。先打开运行时预览搜索你添加过的域名，确认它出现在规则数组靠前的位置；随后再在手机上访问一次该域名，切回 Stash 的实时请求面板看命中的规则来源与实际出站策略。通过这一实测闭环，比凭猜测反复修改覆写顺序可靠得多，也能及时发现是不是被更早的宽泛规则抢先截获。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      },
+      {
+        "id": "faq-art-015-10",
+        "question": "iPhone 上用 Stash 配合双线备用时，切换订阅档案需要断开再重连吗？",
+        "answer": "不需要繁琐的删除重导，但在切换另一份独立配置文件时，客户端内部会自动重载网络扩展进程以应用新的节点集与规则，期间可能会出现一两秒的短暂重连闪烁。如果你平时只在同一家或两家服务商之间偶尔应急，确保每次切换完在请求记录里看到新订阅节点已接管即可；同时记得不要给备用流量包开启高频自动测速，免得在不常用期间产生不必要的探测消耗。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "stash-ios-rule-set-and-modules",
+        "sourceTitle": "iOS Stash 客户端基础操作：Clash YAML 兼容要点与模块覆写思路",
+        "sourceUrl": "/articles/stash-ios-rule-set-and-modules/"
+      }
+    ]
+  },
+  {
+    "id": "art-016",
+    "slug": "sing-box-mobile-and-desktop-basics",
+    "title": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+    "h1": "sing-box 全平台入门：JSON 结构与多端同步",
+    "description": "讲解 sing-box 官方客户端与生态衍生工具的定位差异、JSON 配置里的五大核心区块、与 Clash YAML 订阅的格式区别，以及跨平台升级与多端同步时的避坑要点。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "sing-box入门配置",
+    "secondaryKeywords": [
+      "sing-box JSON结构",
+      "sing-box多端同步",
+      "sing-box订阅转换",
+      "VLESS新内核配置"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "sing-box 凭借现代化的 JSON 结构与统一跨平台内核，正在成为不少多设备用户的长期底座。本文拆解一份标准配置里五个关键字段的职责，帮你理解它为何不能直接套用旧格式，并做好版本与多端管理。",
+    "relatedBrands": [
+      "huanqiuti",
+      "sujie",
+      "feiv",
+      "yinxingren"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "速界品牌档案",
+        "href": "/brands/sujie/"
+      },
+      {
+        "label": "飞V品牌档案",
+        "href": "/brands/feiv/"
+      },
+      {
+        "label": "隐形人品牌档案",
+        "href": "/brands/yinxingren/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "singbox-json-anatomy",
+        "heading": "一、看懂 sing-box 配置里的五大核心 JSON 区块",
+        "answerFirst": "标准 sing-box 配置由 dns、inbounds、outbounds、route 和 log 五大对象拼成，字段语义比 YAML 更严谨。",
+        "paragraphs": [
+          "初次打开一份 sing-box 配置文件，很多人会被大括号和引号吓退，其实拆开看结构反而比老式规则文件更直白。dns 区块决定域名如何分流解析；inbounds 定义客户端在本地打开哪些接收端口或虚拟通道；outbounds 列出所有具体的 VLESS、Trojan 节点以及直连和拦截出口；route 负责把不同流量指派到相应出口；log 则记录诊断等级与输出路径。",
+          "正因为 sing-box 的字段校验非常严格，它不能直接吃进 Clash 系列使用的缩进式 YAML 文件，也不能直接拿通用 Base64 节点列表当成完整配置运行。对于 2026-12 归档的 20 家服务商（如速界极速版 150GB 原价 ¥25/月、飞V 进阶 380GB 原价 ¥50/月或隐形人黄金 360GB 原价 ¥48/月），导入前先确认面板是否提供原生的 sing-box JSON 订阅入口，省得手写转换。"
+        ],
+        "table": {
+          "caption": "sing-box JSON 顶层五大区块分工对照",
+          "headers": [
+            "顶层字段",
+            "核心职责",
+            "新手最易改错之处",
+            "日常维护建议"
+          ],
+          "rows": [
+            [
+              "dns",
+              "区分境内外域名解析通道与缓存",
+              "把远端解析地址错设成无出口直连",
+              "沿用服务商模板自带结构"
+            ],
+            [
+              "inbounds",
+              "声明本地接收端口与透明接管方式",
+              "端口冲突或地址掩码写成非法段",
+              "桌面与手机各自保留默认模板"
+            ],
+            [
+              "outbounds",
+              "存放 VLESS / Trojan 节点与选择器",
+              "漏写必填的 tag 引用导致启动报错",
+              "由远端订阅统一更新维护"
+            ],
+            [
+              "route",
+              "按域名、IP 或规则集分派流量出口",
+              "引用已废弃的旧字段或丢失 rule_set 链接",
+              "仅叠加少量个人置顶例外"
+            ],
+            [
+              "log",
+              "控制错误提示与调试输出级别",
+              "长期开启 trace 级拖慢磁盘与续航",
+              "平时保持 warn 或 error"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "singbox-official-vs-gui-shells",
+        "heading": "二、官方客户端与衍生可视化外壳怎么选",
+        "answerFirst": "苹果与安卓端官方图形壳足够轻快，桌面端如果不爱折腾手写 JSON，可借助 v2rayN 或封装外壳托管 sing-box 内核。",
+        "paragraphs": [
+          "sing-box 项目在 iOS（SFM/SFI）、macOS 和 Android 上均提供了界面克制的官方应用，特点是内存占用低、与内核新特性几乎零延迟同步；但它们刻意省去了花哨的订阅转换器，更偏爱标准的远端 JSON 档案。如果你平时习惯直接在桌面手边点选节点、改改分组别名，也可以继续用 v2rayN 调用 bin/sing_box 核心，兼顾顺手的界面与现代内核。",
+          "无论选哪一种外壳，有一条安全铁律不变：千万不要为了生成 JSON 文件，把自己的真实订阅链接粘贴到来源不明的公共在线转换网站。如果服务商后台暂未下发 sing-box 原生链接，优先选已经支持标准 Clash YAML 的 FlClash 或 Mihomo 生态客户端，比冒着凭据泄露的风险去借道第三方转换安全得多。"
+        ],
+        "bullets": [
+          "iOS/macOS 官方端侧重精简实用，适合配置一次后长期静默运行。",
+          "Android 端导入 JSON 后记得核对按应用筛选设置，避免国产影音与系统更新跑进通道。",
+          "桌面端若偏好单一客户端管理多家服务商，可让 v2rayN 或 Hiddify 作为 sing-box 外壳层。"
+        ]
+      },
+      {
+        "id": "singbox-version-breaking-changes",
+        "heading": "三、防范跨大版本字段变更，升级前看清兼容性",
+        "answerFirst": "sing-box 迭代节奏紧凑，跨小版本常伴随旧字段弃用，同步多端配置时务必先对齐内核版本号。",
+        "paragraphs": [
+          "用过 sing-box 一段时间的读者大多体会过它的“果断”：从老式 geoip/geosite 迁移到轻量的二进制 rule_set（.srs），再到大版本里调整出站与路由写法，每次瘦身都让内存占用更低，但也要求配置模板跟着同步升级。如果电脑已经升到新版内核而手机还停在旧版，同一份远端 JSON 往往会出现一端正常运行、另一端启动即报参数错误的情况。",
+          "应对方法其实很简单：在跨平台同步配置前，把主力电脑与手机的客户端版本号尽量拉齐在同一代际；每次遇到提示“某字段已废弃”时，不要盲目忽略警告继续用，趁早备份一份旧配置，再用新版校验命令或面板最新下发的 JSON 模板替换即可长期安稳。"
+        ]
+      },
+      {
+        "id": "singbox-multi-device-sync",
+        "heading": "四、多端共用 JSON 订阅时的差异化细节",
+        "answerFirst": "远端订阅负责下发节点与规则，本地入站监听参数（如混合端口与平台网卡）应随设备系统分别维护。",
+        "paragraphs": [
+          "很多人在多台设备同步 sing-box 时直接把整份电脑配置文件原封不动拷贝到手机，结果导入立刻报错。根源在于 inbounds 区块里与操作系统强绑定的细节——例如桌面端习惯监听某个本地 SOCKS/HTTP 混合端口供命令行调用，而移动端需要由系统网络扩展接管流量。把远端节点订阅和本地平台入站分开，才能实现真正省心的跨端协作。",
+          "搭配 2026-12 归档套餐使用时，同样建议按用途区分档案。例如日常主力端挂一份隐形人年付轻量 80GB/月（原价 ¥109）或速界年付 70GB/月（原价 ¥90），大流量下载设备挂环球梯环球进阶（8折参考 ¥41.6/月，原 ¥52，420GB，不叠加 HQ66）或飞V 进阶 380GB（原价 ¥50/月），各自独立拉取配置，既好统计单机耗量，也能及时发现异常流量峰值。"
+        ]
+      }
+    ],
+    "conclusion": "sing-box 并非只属于程序员的命令行玩具，只要先看清五大顶层 JSON 区块的分工，守住不向陌生转换站投递订阅链接的安全底线，并保持多端核心版本一致，就能享受到极低的内存开销与干净的现代分流体验。",
+    "faqs": [
+      {
+        "id": "faq-art-016-01",
+        "question": "为什么我把 Clash 的 YAML 订阅直接塞进 sing-box 官方客户端会报错？",
+        "answer": "两者采用完全不同的配置语言和结构规范。Clash 生态读取基于缩进的 YAML 文件，而 sing-box 官方端只接受符合其严格 Schema 的 JSON 文档。如果直接塞入 YAML，客户端在解析第一步就会抛出语法错误。正确做法是回到服务商后台查找标明适用于 sing-box 的专用 JSON 链接；若面板暂未提供，则直接改用原生支持 YAML 的 FlClash 或 Stash 更稳妥。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-02",
+        "question": "sing-box 里的 srs 规则集和旧版 geoip.dat 规则库相比有什么优势？",
+        "answer": "旧版 geoip 和 geosite 文件通常打包了全球绝大多数域名与网段，哪怕你只关心少数几条分流条件，启动时也得把整套庞大文件解析进内存。新版 srs 二进制规则集则把规则按主题拆成按需加载的小文件，不仅下载体积大幅缩水，而且查询效率更高、内存占用显著下降。这对受限于后台扩展内存配额的 iPhone 和低配置路由器尤其友好。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-03",
+        "question": "遇到服务商不提供 sing-box 格式时，能用网上的在线订阅转换工具吗？",
+        "answer": "不建议使用来路不明的公共在线转换网站。因为把真实订阅链接提交给第三方接口，相当于把你账户里所有节点的连接凭证与流量额度明文交给了对方服务器，存在被记录甚至盗刷的风险。如果确有转换需求，应该只在自己的本地电脑上使用开源可控的转换工具离线处理，或者干脆选用服务商原生支持的客户端格式，不必为了单一软件去承担凭据泄露隐患。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-04",
+        "question": "sing-box 升级后弹出字段 deprecated 警告还能不能继续运行？",
+        "answer": "弹出 deprecated 提示通常表示该字段当前暂时被兼容保留，但已经列入未来版本的移除清单。虽然当下可能还能正常连通，但如果一直不理会，等到下次大版本升级时配置就会突然无法启动。建议看到提醒后先保存一份现有配置副本，再留意客户端说明文档或重新从服务商后台拉取适配新版内核的模板，提前替换旧字段就能避免关键时刻掉线。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-05",
+        "question": "同一个 sing-box JSON 文件在电脑和手机间直接复制为什么会提示端口异常？",
+        "answer": "问题通常出在 inbounds 入站定义与平台特性不匹配。电脑端配置文件往往写了特定的本地混合监听端口或桌面专用路径，拿到手机端后这些接口权限与系统网络栈并不一致，客户端启动检查时就会拒绝加载。跨端同步的合理姿势是共用相同的节点与路由逻辑，让各端客户端各自套用适合本系统的默认入站设置，或者直接使用远端面板针对不同平台输出的档案。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-06",
+        "question": "sing-box 的 log 日志等级平时该设成 debug 还是 warn 更合适？",
+        "answer": "日常正常使用期间建议保持 warn 或 error 级别，这样只有真正影响连通的报错和警告才会被记录下来，不会占用大量磁盘空间，也不会拖慢低端手机与软路由的闪存寿命。只有当你修改了某条路由规则、或者需要定位某个特定域名为何错走出口时，才临时把等级调高到 info 或 debug，观察完具体命中的出站标签后记得及时调回默认低开销等级。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-07",
+        "question": "20 家归档服务商里的双协议品牌在 sing-box 中都能正常识别吗？",
+        "answer": "完全可以。sing-box 原生支持 VLESS 与 Trojan 两种主流协议，因此无论是仅提供 VLESS 的十七家服务商，还是同时归档了 VLESS 与 Trojan 的极连云、灵动云和浪网，都在内核原生兼容范围内。导入时只要确认出站参数完整且内核版本与配置格式代际匹配，就可以在同一份选择器里按需切换不同协议节点，不需要额外安装转接插件。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-08",
+        "question": "在 JSON 配置里少打了一个逗号或者多留了尾逗号，会怎样？",
+        "answer": "标准 JSON 语法对标点极其严格，不像部分配置文件格式那样允许行尾多余逗号或随意注释。只要整份文档里出现哪怕一个缺失引号、多余尾逗号或括号未闭合，sing-box 启动校验就会直接中断并提示具体行号和字符位置。如果确实需要手动微调配置，强烈建议在具备语法高亮与括号校验的代码编辑器里操作，保存前跑一遍内置 check 命令就能零风险查错。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-09",
+        "question": "新手想体验 sing-box 内核，是不是一定要从命令行手动写 JSON 起步？",
+        "answer": "完全没必要上来就啃命令行。Windows 用户可以直接在 v2rayN 的核心设置里切换调用内置 sing-box，苹果与安卓用户则可以下载官方图形端或集成该内核的可视化客户端，直接导入标准订阅档案即可正常使用。等日后真正遇到定制 DNS 策略、精细规则集或软路由部署需求时，再循序渐进去阅读顶层 JSON 区块，学习曲线会平缓得多。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      },
+      {
+        "id": "faq-art-016-10",
+        "question": "多端同时使用同一份 sing-box 远端订阅时，怎么减少远端拉取失败？",
+        "answer": "可以把各台设备的自动更新间隔错开设定在二十四小时以上，或者平时关闭静默后台拉取、仅在服务商发布节点调整通知时手动刷新一次。很多服务商接口对同一 IP 短时间内的并发订阅请求设有频控，如果家里电脑、平板和手机都在开机整点同时拉取，就可能触发限流返回空文件。错峰手动维护不仅成功率更高，还能顺便核对每台设备当前的节点列表是否一致。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "sing-box-mobile-and-desktop-basics",
+        "sourceTitle": "sing-box 全平台配置入门：JSON 订阅结构与多端同步注意事项",
+        "sourceUrl": "/articles/sing-box-mobile-and-desktop-basics/"
+      }
+    ]
+  },
+  {
+    "id": "art-017",
+    "slug": "shadowrocket-module-override-basics",
+    "title": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+    "h1": "Shadowrocket 模块与自定义规则防覆盖指南",
+    "description": "面向 iPhone 与 iPad 读者说明 Shadowrocket（小火箭）中节点订阅与配置规则的解耦关系，演示如何利用本地模块与自定义规则文件保存个人例外，避免刷新订阅时丢失调整。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "小火箭模块自定义规则",
+    "secondaryKeywords": [
+      "Shadowrocket防覆盖",
+      "小火箭模块入门",
+      "iOS自定义分流规则",
+      "小火箭配置文件管理"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "在 Shadowrocket 里最让新手懊恼的经历，莫过于辛苦加了几十条直连和代理域名，下次一点更新就全没了。本文理清节点订阅、本地 conf 配置与 module 模块三层分工，让个人调整长期稳固。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "bianyuanjiedian",
+      "kuaili"
+    ],
+    "relatedLinks": [
+      {
+        "label": "常见问题汇总",
+        "href": "/faq/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "边缘节点品牌档案",
+        "href": "/brands/bianyuanjiedian/"
+      },
+      {
+        "label": "快狸品牌档案",
+        "href": "/brands/kuaili/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "sr-three-layer-architecture",
+        "heading": "一、先把节点订阅、配置文件与模块拆成三层",
+        "answerFirst": "Shadowrocket 更新订阅只刷新首页节点清单，真正保存分流规则的是“配置”页签里的本地 conf 与独立“模块”。",
+        "paragraphs": [
+          "不少读者以为每次在首页下拉刷新，会把自己辛苦整理的规则一并洗掉。其实 Shadowrocket 从架构上就把三件事拆得很开：第一层是首页的“订阅节点”，负责从环球梯、大佬云或边缘节点等服务商拉取最新 VLESS/Trojan 连接信息；第二层是“配置”页里的 .conf 文件，决定域名走直连、代理还是拒绝；第三层是“模块”页里的 .module 文件，专门作为叠加在主配置之上的轻量补丁层。",
+          "会丢失本地改动，通常是因为直接去修改了一个挂载着远端链接的 .conf 配置文件，随后在“配置”页点选了更新远程配置。只要学会把自己的个性化条目移出远程配置、放进独立本地配置或小型 .module 模块里，无论首页节点刷新多少次、远程基础规则怎么升级，你的个人规则都能稳稳留在最顶层生效。"
+        ],
+        "table": {
+          "caption": "Shadowrocket 三层资产职责与防覆盖策略",
+          "headers": [
+            "资产层级",
+            "存放内容",
+            "更新动作影响",
+            "防丢失建议"
+          ],
+          "rows": [
+            [
+              "首页订阅节点",
+              "VLESS / Trojan 节点地址与分组",
+              "刷新仅替换该订阅下节点",
+              "多品牌分别建订阅条目"
+            ],
+            [
+              "主配置文件 (.conf)",
+              "完整基础分流、策略组、DNS",
+              "点更新会覆盖同源远程文件",
+              "复制为本地文件或保持只读"
+            ],
+            [
+              "模块 (.module)",
+              "个人新增直连/代理/修正补丁",
+              "独立于主配置与订阅单独管理",
+              "把个人例外全部集中进这里"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sr-local-module-workflow",
+        "heading": "二、自建一个十行以内的个人例外模块",
+        "answerFirst": "写一个只包含 [Rule] 段落的本地纯规则模块，就能以极小维护成本覆盖主配置的兜底判定。",
+        "paragraphs": [
+          "模块听起来很进阶，但最小可用的个人模块其实简单到只需几行纯文本。在 Shadowrocket 的“配置 → 模块”页面新建本地模块后，填上简短的 #!name 与 #!desc 标题注释，下面写上 [Rule] 段落，再逐行填入诸如 DOMAIN-SUFFIX,example.com,DIRECT 或 DOMAIN-KEYWORD,docs,PROXY 这样的简明规则即可。",
+          "启用模块时注意它的执行优先级：大多数场景下模块里声明的规则会被插在主配置规则之前优先匹配，因此哪怕远端基础配置更新了某个宽泛域名段，你在模块里显式指定的公司办公系统直连或某篇海外学术站代理依然稳居高位。定期把这份纯文本模块复制一份存进备忘录或个人私密笔记，换新 iPhone 只要几秒钟就能原样贴回。"
+        ],
+        "bullets": [
+          "规则写法尽量优先使用 DOMAIN 或 DOMAIN-SUFFIX，减少宽泛关键词误伤其他网站。",
+          "涉及银行、政务、内网私有地址段（如 IP-CIDR,192.168.0.0/16,DIRECT,no-resolve）建议加 no-resolve 减少无谓域名解析。",
+          "每次只修改一条并回到首页“数据”连接日志核对命中结果，养成小步验证的习惯。"
+        ]
+      },
+      {
+        "id": "sr-module-safety-boundary",
+        "heading": "三、识别模块里的安全边界，远离不明解密脚本",
+        "answerFirst": "只启用看得懂文本内容的纯规则模块，对包含 [MITM]、[Script] 或来历不明的远端模块保持警惕。",
+        "paragraphs": [
+          "网上流传着大量现成的“一键模块合集”，不少标榜去广告、改响应甚至解锁各种页面功能。打开源码后会发现，这类模块常常夹带了 [MITM] 解密名单和外链远程 JavaScript 脚本——一旦你信任了本地根证书并放行解密，模块就具备了读取相应加密流量明文以及实时拉取外部变化代码的能力，远远超出了单纯分流规则的必要权限。",
+          "对于绝大多数普通使用者来说，把模块限定在 [Rule] 分流规则范围已经足够应付九成九的日常痛点。如果确实想了解某份公开模块做了什么，点进“编辑文本”逐行扫一眼：凡是只包含域名、网段和 DIRECT/PROXY/REJECT 关键字的，逻辑清晰且风险极低；凡是连向陌生个人图床或要求解密敏感金融域名的，直接拒绝安装。"
+        ]
+      },
+      {
+        "id": "sr-low-quota-and-routing-discipline",
+        "heading": "四、结合小流量年付套餐管好规则与代理模式",
+        "answerFirst": "在小额度套餐上，首页保持“配置”路由模式并把大流量更新域名写入模块直连，能明显拉长配额使用天数。",
+        "paragraphs": [
+          "许多使用 2026-12 归档入门年付小包的用户——例如快狸年付 30–50GB/月（原价 ¥120，按 30GB 下限折算）、边缘节点年付 45GB/月（原价 ¥98）或环球梯环球学生套餐（8折参考 ¥76.8/年，原 ¥96，60GB/月，不叠加 HQ66）——最怕手机某天在后台静默跑掉十几 GB。除了关掉系统商店自动更新，在个人模块里把常用国内云盘、系统固件更新域名及视频站点显式设为 DIRECT，再确保首页全局路由选在“配置”而非“代理”，就能让账单曲线保持平稳。",
+          "同时记得给备用订阅留出清晰的命名习惯。当你同时持有两家服务商节点时，可以通过首页订阅项备注区分“主线-月付”和“备线-不限时”，并把主配置规则保持精简，这样就算主线临时维护，切到备用节点也能立刻沿用同一套个人模块，不必重新适应。"
+        ]
+      }
+    ],
+    "conclusion": "驾驭 Shadowrocket 的核心技巧不是收集几百条神秘模块，而是理解节点、主配置与个人模块三层分离的机制。用一个不到二十行的纯规则本地模块托管自己的例外条目，既防更新覆盖，又守住安全边界，还替月度流量账本省下不少余量。",
+    "faqs": [
+      {
+        "id": "faq-art-017-01",
+        "question": "在 Shadowrocket 首页下拉更新节点订阅，会把我刚加的自定义规则清空吗？",
+        "answer": "不会。首页的节点订阅只负责同步服务商提供的连接地址、端口、加密参数与备注名称，和“配置”页签里的分流规则文件属于彼此独立的两套数据。真正会导致自定义规则被清空的常见操作，是直接去修改了一个仍然挂载着远程更新地址的 conf 配置文件，随后又手动点了更新该远程配置。只要把个人条目单独存进本地模块或本地复制配置，就可以放心刷新节点。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-02",
+        "question": "Shadowrocket 里的本地规则怎么确认是不是真的比主配置文件优先级更高？",
+        "answer": "最直观的办法是利用软件内置的“连接日志”验证。先在模块里为某个测试域名写下明确策略，保存并确认该模块右侧开关已处于开启状态，然后打开 Safari 访问一次该域名。紧接着切回 Shadowrocket 底部“数据”菜单进入代理日志，找到对应请求条目就能直接看到它最终命中的具体规则文本与实际出口标签，不用靠感觉猜顺序。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-03",
+        "question": "小火箭规则末尾加上 no-resolve 参数具体起到什么作用？",
+        "answer": "no-resolve 通常搭配 IP-CIDR 或 GEOIP 这类基于 IP 地址匹配的规则使用。当访问的是一个域名时，若规则没有加 no-resolve，客户端会为了判断这条规则是否命中而先发起一次域名解析查询，这不仅会拖慢首屏响应，还可能引发不必要的境外解析请求。加上 no-resolve 后，只有原本就是纯 IP 请求或前面已解析出地址的连接才会比对这条规则，分流更干净利落。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-04",
+        "question": "把别人分享的 Shadowrocket 远程模块 URL 直接导入启用安全吗？",
+        "answer": "必须先看源码内容再决定，不要盲目直接启用。纯规则模块（只含 Rule 段落的域名直连或代理名单）风险很低；但若该远程模块包含 MITM 解密名单或 Script 远程脚本地址，而且内容托管在对方随时可改的服务器上，就相当于允许第三方读取并改写部分请求响应。最稳妥的习惯是把需要的纯规则内容复制保存为本地静态模块，避免远程代码被悄然替换。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-05",
+        "question": "首页“全局路由”应该停留在“配置”还是“代理”才能让模块生效？",
+        "answer": "一定要停留在“配置”模式，你精心维护的主配置文件规则以及本地模块才会按顺序逐条参与判断。如果误点成了“代理”，那么除极少数系统回环地址外，整台手机的流量几乎都会无条件走代理节点，模块里的直连规则会被绕过，不仅国内应用访问变慢、银行风控易弹窗，还会瞬间消耗大量套餐流量。养成每次重启后扫一眼首页路由文字的习惯很管用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-06",
+        "question": "在 Shadowrocket 里怎么同时保留一个主用配置和一份纯本地备份？",
+        "answer": "可以在“配置”页签点击现有可用的远程配置文件，选择“使用本地副本”或将其文本复制粘贴新建一个带日期命名的新 conf 文件。这样一份保留在平时日常启用并叠加个人模块，另一份静态副本作为随时可回退的快照。哪怕日后某次手滑改错语法或者远程规则仓库临时无法拉取，只需在列表中点一下本地备份切换启用，几秒钟就能恢复正常分流。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-07",
+        "question": "为什么给 Shadowrocket 导入模块后，某个旧网页依然走的是旧策略？",
+        "answer": "最常见的原因是系统或 App 内部缓存了既有的长连接会话，或者你虽然新建并保存了模块，却忘了在模块列表页把对应开关拨到打开状态。可以先核对模块开关和首页全局路由是否处在“配置”模式，随后彻底划掉那个测试 App 重新打开，或者在 Shadowrocket 首页断开再重新开启一次连接。新的请求重新发起后就会严格遵循最新模块策略。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-08",
+        "question": "Shadowrocket 版本太旧会不会导致无法导入 VLESS 新参数节点？",
+        "answer": "会。2026-12 归档的全部二十家服务商都提供 VLESS 协议，而 VLESS 近年新增的安全校验与传输字段需要较新版本的小火箭才能完整解析。如果你使用的是很久以前下载且从未更新过的旧版应用，很可能会在拉取订阅时出现节点数量不全或握手超时。建议通过你当初购买该应用的个人官方商店账号及时更新到当前稳定版本，切勿借用共享账号。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-09",
+        "question": "小火箭模块里的 DOMAIN、DOMAIN-SUFFIX 和 DOMAIN-KEYWORD 怎么选？",
+        "answer": "三者精确程度由高到低。DOMAIN 只匹配完全一致的完整主机名，最精准但覆盖面窄；DOMAIN-SUFFIX 匹配主域名以及它名下的全部子域名，比如写主域名即可同时覆盖官网、文档和登录子站，日常使用率最高；DOMAIN-KEYWORD 只要网址任意位置含有该词就会命中，极易误伤不相干的网站。写个人模块时应优先用 DOMAIN 和 DOMAIN-SUFFIX，尽量克制使用关键词匹配。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      },
+      {
+        "id": "faq-art-017-10",
+        "question": "Shadowrocket 更换新 iPhone 时，怎样把本地模块和订阅迁移得最干净？",
+        "answer": "最省事的做法是在旧手机确认开启了软件的 iCloud 同步选项，让本地规则与模块随个人账户自动漫游到新设备；如果更偏好离线掌控，也可以直接把模块纯文本和主 conf 副本导出备份到“文件”应用或局域网传输，再在新手机导入并重新拉取各家服务商订阅。迁移完成后先打开连接日志核对两三条常用国内外网站，确认无误再清理旧机里的敏感订阅记录。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-module-override-basics",
+        "sourceTitle": "Shadowrocket 模块与自定义规则入门：避免更新订阅覆盖本地调整",
+        "sourceUrl": "/articles/shadowrocket-module-override-basics/"
+      }
+    ]
+  },
+  {
+    "id": "art-018",
+    "slug": "openclash-mihomo-core-update-guide",
+    "title": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+    "h1": "OpenClash 切换与更新 Mihomo 内核手册",
+    "description": "面向 OpenWrt 软路由用户拆解 OpenClash 停用旧版原核后如何平稳切换并升级 Mihomo（Meta）内核，核对 CPU 架构、路径权限、内存占用与 VLESS 兼容排查。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "OpenClash更新Meta内核",
+    "secondaryKeywords": [
+      "OpenClash切换Mihomo",
+      "软路由VLESS兼容",
+      "OpenWrt核心架构选择",
+      "OpenClash内核升级"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 9,
+    "summary": "在 OpenWrt 软路由上运行 OpenClash 却导入不了 VLESS 节点，十有八九是底层还在调用早已停更的老内核。本文帮你理清架构识别、Mihomo 内核放置路径、升级回退与小内存路由取舍。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "shanyue",
+      "langwang"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "大佬云品牌档案",
+        "href": "/brands/dalaoyun/"
+      },
+      {
+        "label": "浪网品牌档案",
+        "href": "/brands/langwang/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "openclash-why-mihomo",
+        "heading": "一、为什么旧内核跑不动 2026-12 归档的 VLESS 订阅",
+        "answerFirst": "早已停止维护的原版内核不包含 VLESS 协议实现，软路由必须切换到 Mihomo（Meta）内核才能正常识别。",
+        "paragraphs": [
+          "OpenClash 本身只是 OpenWrt 上的 LuCI 管理界面与配置调度脚本，实际承担连接建立、策略路由和 DNS 转发的是后端独立核心文件。早期很多懒人固件默认打包的还是旧版闭源或停更的 Clash 原核，面对 2026-12 归档的 20 家服务商全部支持 VLESS 的现状，老内核在语法解析阶段就会直接把节点判定为不支持并跳过，严重时整套服务拒绝启动。",
+          "切换到 Mihomo（即 Clash Meta 分支）内核后，不仅是 VLESS，极连云、灵动云与浪网三家保留的 Trojan 协议以及新版域名嗅探、轻量规则集（MRS/SRS 等生态特性）都能获得原生支持。与其在后台反复怀疑是不是订阅链接过期，不如先花两分钟看一眼“全局设置 → 版本更新”页里的内核状态标识。"
+        ],
+        "table": {
+          "caption": "OpenWrt 常见软路由芯片与 Mihomo 内核架构对应表",
+          "headers": [
+            "常见硬件平台",
+            "opkg / 系统架构",
+            "应匹配的内核后缀",
+            "部署前提醒"
+          ],
+          "rows": [
+            [
+              "x86_64 软路由工控机",
+              "x86_64",
+              "linux-amd64（注意老 CPU 选 v1）",
+              "先查是否支持 AVX 指令集"
+            ],
+            [
+              "R2S / R4S / R5S / 树莓派 4/5",
+              "aarch64",
+              "linux-arm64",
+              "确认存储分区剩余空间充足"
+            ],
+            [
+              "部分旧款 MT7621 硬路由",
+              "mipsel_24kc",
+              "linux-mipsle-softfloat",
+              "内存偏紧，谨慎开启复杂功能"
+            ],
+            [
+              "部分老款 ARMv7 路由器",
+              "arm_cortex-a7 / a9",
+              "linux-armv7",
+              "若闪存仅 16MB 不宜硬装"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "openclash-safe-core-upgrade",
+        "heading": "二、稳妥升级 Mihomo 内核的四步核对顺序",
+        "answerFirst": "先查硬件架构与剩余闪存，再保留旧内核备份，替换 clash_meta 后务必赋予可执行权限并核对启动日志。",
+        "paragraphs": [
+          "OpenClash 内置了在线更新内核按钮，但路由器所在直连网络偶尔拉取托管仓库较慢或中断，导致下载了半截损坏文件。如果采用离线上传替换的方式，先把旧二进制文件改名备份（例如追加 .bak），再将下载解压好的 Mihomo 核心文件命名为 clash_meta，放进 /etc/openclash/core/ 目录中。",
+          "文件放好后有两件事不能省：一是确保该文件具备 0755 可执行权限，否则后台脚本会反复报 Permission Denied 或找不到有效内核；二是在 OpenClash 的“版本更新”或“插件设置”页确认当前已选中 Meta 内核，而非依然指向旧内核文件名。升级完先别急着把家里所有设备都切进来，在运行日志页看到服务监听启动无报错，再逐步验证。"
+        ],
+        "bullets": [
+          "在 x86 软路由上若遇新核心一启动就触发 illegal instruction 退出，说明 CPU 较老不支持新版指令集，改用 amd64-compatible 或 v1 构建版。",
+          "保留足够的 /overlay 剩余空间（至少留出数十 MB 缓冲），防止压缩解压过程中撑爆闪存导致配置文件写入截断。",
+          "不要同时从不明第三方网盘拉取预打包核心，坚持从官方开源发行渠道核对架构名称与校验值。"
+        ]
+      },
+      {
+        "id": "openclash-mode-and-lan-impact",
+        "heading": "三、软路由模式下流量更大，订阅档位与分流怎么配",
+        "answerFirst": "全家设备挂在软路由下共享同一份配额，除了切好 Fake-IP 或 Redir-Host 模式，更要盯紧大流量设备与后台更新。",
+        "paragraphs": [
+          "软路由的最大便利是手机、平板、电视和电脑不必逐个装客户端，但副作用同样明显：以前只跑在笔记本上的代理流量，如今可能混进电视盒子的固件下载、游戏机大更新和智能家居心跳。因此选用软路由接管时，最好结合 OpenClash 的“访问控制”功能，只把真正有跨区需求的设备或常用工作主机纳管，或者为高消耗设备做针对性直连排除。",
+          "在 2026-12 归档套餐中，家庭软路由若长期承接多设备流量，通常比单机更需要关注配额余量：比如大佬云凌云基础版 300GB（原价 ¥43/月）、闪跃飞跃 300GB（原价 ¥44/月）、环球梯环球尊享（8折参考 ¥55.2/月，原 ¥69，600GB，不叠加 HQ66），或者配一份浪网年付标准 80GB/月（原价 ¥119，含 Trojan 与 VLESS 双协议）供轻量家庭设备分流使用。"
+        ]
+      },
+      {
+        "id": "openclash-rollback-and-health-check",
+        "heading": "四、留好回退开关与离线备份，别让升级拖垮全家断网",
+        "answerFirst": "改动内核或大版本配置前先导出配置包并确认关闭“开机自启异常死循环”，必要时可一分钟退回纯路由模式。",
+        "paragraphs": [
+          "给家里共用的主路由折腾内核更新时，最忌讳在家人正在开会或看直播的高峰时段动刀。动手前用 OpenWrt 自带的备份入口存一份关键设置，并记下旧内核版本备份路径。若升级后发现异常断流，直接先在 OpenClash 主界面点击“停用”把网络交还给原生运营商线路，保证家里基础联网不受波及，再从容对照实时日志排查到底是 YAML 字段还是内核架构问题。",
+          "长期维护时也没必要追逐每星期的试验构建版核心。只要当前 Mihomo 稳定版已经能顺畅驱动你的 VLESS 节点、规则分流准确且内存曲线平稳，每半年跟着稳定发行节奏核对一次更新就完全足够，把折腾次数压到最低才是软路由真正省心的用法。"
+        ]
+      }
+    ],
+    "conclusion": "OpenClash 兼容 VLESS 的关键一步是告别停更老核、换上架构匹配的 Mihomo 内核。提前核对 CPU 指令集与剩余闪存、养成备份旧核和先停用再排查的习惯，再结合设备级访问控制守住全家流量预算，软路由才能长期稳如家电。",
+    "faqs": [
+      {
+        "id": "faq-art-018-01",
+        "question": "OpenClash 界面明明已经安装好了，为什么导入 VLESS 订阅后节点列表还是空的？",
+        "answer": "最常见的原因是底层仍然挂着早年停止更新的原版内核，它根本不认识 VLESS 协议，会在配置文件解析阶段直接报错或过滤掉全部节点。请进入 OpenClash 的全局设置与版本更新页面，确认当前选用的运行核心为 Meta（即 Mihomo）分支且已成功安装对应芯片架构的二进制文件。如果面板提供多版订阅链接，也别忘核对复制的是否为兼容 Meta 内核的 YAML 格式。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-02",
+        "question": "x86 软路由手动上传新版 Mihomo 内核后，启动提示 illegal instruction 是什么意思？",
+        "answer": "这是典型的新版二进制指令集与旧处理器不兼容报错。许多较老的软路由工控机处理器（如部分老款赛扬或奔腾系列）缺少新版默认编译版所依赖的 AVX2 或 AVX 指令集，强行运行就会立刻被系统终止。解决方法很简单：回到发行页改下载带兼容标识的版本（通常标注为 compatible 或 v1），替换 /etc/openclash/core/clash_meta 并重赋执行权限即可正常启动。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-03",
+        "question": "手工替换 /etc/openclash/core/clash_meta 后需要给它什么文件权限？",
+        "answer": "替换完成后必须把文件权限设为 0755（即具备可执行权限），并且文件名要与插件预期的 clash_meta 完全一致，不要保留压缩包里的版本号后缀。如果忘记赋权，OpenClash 后台守护脚本在启动时无法调用该二进制文件，日志里会出现找不到核心或权限被拒绝的提示。通过文件管理界面勾选执行权限，或者用终端执行 chmod 755 后再重新启动服务即可。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-04",
+        "question": "小内存硬路由（比如 128MB 内存）强行跑 OpenClash 加 Mihomo 容易出什么问题？",
+        "answer": "主要是内存溢出触发系统强制杀进程，表现为每隔几个小时全家网络突然卡顿并断流一次，甚至后台管理页面都难以打开。OpenClash 本身加上 Mihomo 内核以及庞大的地理分流规则，对内存和闪存都有一定胃口。如果是老款低配硬路由，建议关闭非必要的日志记录、精简规则集并避开庞大面板主题；条件允许时改用更轻量的单核插件或放到独立旁路由上运行更稳。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-05",
+        "question": "OpenClash 升级 Meta 内核时，如何避免闪存空间不足把路由器搞卡住？",
+        "answer": "升级前先在 OpenWrt 系统总览或终端检查 /overlay 分区的剩余空间。由于内核文件解压后通常有数十 MB，而在线更新流程还可能同时存放临时压缩包，如果剩余空间紧巴巴的就容易写入失败。建议提前清理掉长期不用的旧备份文件、过大的历史日志或其他闲置软件包，再把临时解压好的单个新核心文件上传覆盖，或开启适当的持久化存储空间缓冲后再操作。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-06",
+        "question": "家里只有两台设备需要跨区访问，适合把 OpenClash 设成全家透明接管吗？",
+        "answer": "通常没必要，甚至不如按设备精准放行稳妥。全家透明接管会让电视机顶盒、游戏机、智能音箱和访客手机的流量都经过软路由内核过滤，不仅平白增加 CPU 与内存开销，还可能误让某台设备的大体积系统更新吃掉宝贵的月度套餐额度。在 OpenClash 访问控制里只勾选那两台真正有需求的设备，或者直接在这两台设备上装客户端，维护起来更干净安全。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-07",
+        "question": "OpenClash 在线更新内核一直转圈超时，除了重试还有什么稳妥办法？",
+        "answer": "在线更新依赖路由器自身网络能够畅通访问远端发行地址，如果当前代理尚未启动或直连链路较慢就会超时卡死。更可控的替代方案是先在正常联网的电脑上核对路由器 CPU 架构，从官方开源发布页下载对应的最新稳定版核心压缩包，在本地解压重命名为 clash_meta，再通过 OpenWrt 文件上传工具放进指定核心目录并赋予执行权限，全程透明且方便保留旧版备份。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-08",
+        "question": "把 OpenClash 的订阅和规则同时迁到软路由，为什么还要保留一份手机客户端？",
+        "answer": "软路由虽然方便统一管理室内设备，但一旦路由器因为固件升级、配置失误或停电重启出现短时异常，你很可能连查找故障文档的外部网络都会一并中断。在个人手机上保留一份独立的 FlClash、Stash 或 v2rayNG 并存入应急备用订阅，平时关闭不耗流量，关键时刻切回移动数据就能独立联网排查软路由问题，避免陷入断网失联的尴尬处境。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-09",
+        "question": "OpenClash 里把旧原核文件删掉只留 clash_meta 会影响插件界面启动吗？",
+        "answer": "只要你已经在插件设置里明确指定使用 Meta 内核分支，并且确认 clash_meta 版本完整且有执行权限，删掉废弃的旧原核文件一般不会影响运行，反而能替闪存紧张的路由器腾出宝贵空间。不过在刚完成切换的头一两天，建议先留着旧文件观察稳定状况；等所有 VLESS 节点和分流策略都验证顺畅后再做清理，会更加稳妥。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      },
+      {
+        "id": "faq-art-018-10",
+        "question": "软路由同时维护主线和备线两家服务商时，OpenClash 里怎么切换最方便？",
+        "answer": "推荐在 OpenClash 的“配置管理”中为两家服务商各建一份独立配置文件，分别命名清晰的角色标签，比如主力月付与备线不限时，平时只启用主力配置。一旦主力线路遇到维护或当月配额耗尽，直接进入配置列表点一下备用文件的“切换”按钮即可接管全家网络，不需要修改节点参数。分开存放还能防止日常浏览误扣单价更高的应急流量包。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "openclash-mihomo-core-update-guide",
+        "sourceTitle": "OpenClash 软路由核心切换教程：更新 Mihomo 内核兼容 VLESS",
+        "sourceUrl": "/articles/openclash-mihomo-core-update-guide/"
+      }
+    ]
+  },
+  {
+    "id": "art-019",
+    "slug": "passwall-router-protocol-checklist",
+    "title": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+    "h1": "PassWall 协议兼容核对：Xray 与 sing-box 搭配",
+    "description": "面向使用 PassWall 插件的 OpenWrt 路由器用户，整理 VLESS 与 Trojan 节点的底层核心分工、订阅解析兼容性、分流模式精简配置及低配路由资源占用优化核对清单。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "PassWall核心配置",
+    "secondaryKeywords": [
+      "PassWall Xray sing-box",
+      "路由器VLESS协议兼容",
+      "PassWall分流设置",
+      "OpenWrt轻量代理插件"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "和偏向 YAML 策略组的 OpenClash 不同，PassWall 在路由器上走的是直观单节点与多核心按需调度路线。本文整理一份面向 2026-12 归档协议的核对表，帮你理清 Xray 与 sing-box 如何各司其职。",
+    "relatedBrands": [
+      "jilianyun",
+      "lingdongyun",
+      "guangsuyun",
+      "tiziyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "极连云品牌档案",
+        "href": "/brands/jilianyun/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "梯子云品牌档案",
+        "href": "/brands/tiziyun/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "passwall-core-matrix",
+        "heading": "一、先理清 PassWall 里各路独立核心的分工",
+        "answerFirst": "PassWall 采用按协议派发核心的模块化设计：VLESS 首选 Xray，多协议混合与现代分流可选 sing-box。",
+        "paragraphs": [
+          "与需要整套 YAML 配置文件驱动的 OpenClash 相比，PassWall 把节点管理和分流规则拆解成了直观的表单选项。你在后台添加订阅后，软件会列出每条节点所属的协议类型，并在组件管理里分别挂载 xray-core、sing-box 等独立二进制包。好处是按需安装——路由器只跑自己用得上的核心，能替闪存紧张的机器省下不少空间。",
+          "结合 2026-12 归档的 20 家服务商协议分布来看，全部 20 家均提供 VLESS，仅有极连云、灵动云与浪网三家兼顾 Trojan。如果你的路由器只打算挂载这批归档订阅，其实装齐新版 Xray 核心就已经足够覆盖所有主力与备用节点；若同时还希望在路由层试验统一 DNS 规则或混合接入其他现代协议，再按需补装 sing-box 组件即可。"
+        ],
+        "table": {
+          "caption": "PassWall 针对归档协议的核心搭配建议表",
+          "headers": [
+            "节点协议类型",
+            "对应归档品牌范围",
+            "建议分配的核心",
+            "兼容性核对重点"
+          ],
+          "rows": [
+            [
+              "VLESS",
+              "全部 20 家归档服务商",
+              "Xray（首选）或 sing-box",
+              "确认核心版本含最新传输参数"
+            ],
+            [
+              "Trojan",
+              "极连云、灵动云、浪网（3 家）",
+              "Xray 或 sing-box",
+              "核对 SNI 与 TLS 证书校验设置"
+            ],
+            [
+              "分流与本地 DNS",
+              "通用路由器端",
+              "插件自带分流或 sing-box",
+              "避免多层解析循环嵌套"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "passwall-subscription-and-ua",
+        "heading": "二、订阅拉取与节点筛选：避开格式错位陷阱",
+        "answerFirst": "PassWall 原生读取通用节点 URI 订阅，不要填进 Clash YAML 地址，同时善用节点关键字过滤精简列表。",
+        "paragraphs": [
+          "不少用户在 PassWall 的“节点订阅”页反复点手动更新却一条节点都拉不下来，问题通常和桌面端 v2rayN 如出一辙——复制错成了专供 Clash 使用的 YAML 订阅地址。回服务商用户后台切换复制通用格式（V2Ray / 通用节点串），或者核对插件自身的订阅解析组件是否已经支持当前面板输出格式，往往立刻就能把完整节点列表刷回来。",
+          "列表刷回来之后，顺手做一次瘦身同样重要。很多服务商订阅里会夹带一两条“剩余流量提示”或“官网地址说明”伪节点，如果开启了自动故障转移或负载均衡，路由器可能误把这些说明条目当成真实出口去反复探测。在订阅高级设置里配置简短的“丢弃关键字”，就能保持路由器节点池干净纯粹。"
+        ],
+        "bullets": [
+          "按服务商分别建立独立订阅记录并填写备注前缀，方便同时维护如极连云与光速云时快速区分。",
+          "将不需要的地区或仅作公告展示的说明条目加入过滤列表，减少后台健康检查的无谓开销。",
+          "日常订阅更新周期保持每周或手动触发，避免频繁拉取干扰家里长连接稳定性。"
+        ]
+      },
+      {
+        "id": "passwall-dns-and-routing-checklist",
+        "heading": "三、路由器端分流与解析精简清单",
+        "answerFirst": "选定“中国列表以外”代理模式，理顺境内与境外解析分工，再按需启用分流避免国内大流绕路。",
+        "paragraphs": [
+          "PassWall 默认提供的“中国列表以外”模式（类似桌面端的绕过大陆）是绝大多数家庭环境的最优起点：已收录的国内域名与网段直连运营商宽带，海外域名经由选定节点转发。别在路由器上长期挂着全局代理模式，否则电视点播、国内网盘和云相册同步会一股脑塞进服务商配额，把光速云进阶月付 200GB（原价 ¥28）或梯子云中阶 350GB（原价 ¥60）迅速消耗一空。",
+          "在 DNS 选项页里保持结构越简单越好。明确境内域名走运营商或国内可靠公共解析、海外域名经代理通道解析即可，切忌同时在 PassWall、AdGuard Home、SmartDNS 之间套出三层以上的环形转发——一旦某一层超时或缓存脏数据，整套家庭网络排查起来会极其痛苦。每次改完解析设置后，在路由器状态页跑一次规则更新再做测试。"
+        ]
+      },
+      {
+        "id": "passwall-resource-hygiene",
+        "heading": "四、低配硬路由的内存控制与故障快速定位",
+        "answerFirst": "关闭无谓的多节点并发测速与冗长调试日志，只留一条主力与一条备用节点，低配路由也能平稳跑通。",
+        "paragraphs": [
+          "相比桌面工控机，许多仍在服役的硬路由内存只有 256MB 甚至更少。PassWall 相比完整 YAML 分支本就轻量一些，但如果再把“分流节点”里挂上十几条同时启用的独立 Xray 子进程，内存占用同样会成倍飙升。对于轻量化家用场景，让单条主力节点配合精简直连/代理名单就足够应付日常，遇到需要双线兜底时再搭配一个简单切换项或灵动云一次性 150GB（原价 ¥199）作冷备。",
+          "排查故障时的黄金顺序也十分清晰：先切回“运行日志”看核心进程有没有因为内存不足或字段不兼容而退出；再在“节点列表”对当前主力节点做一次单点连接检测，最后核对插件页面顶部的规则库日期。按这三步走，绝大多数路由器端断流都能在三分钟内锁定根源。"
+        ]
+      }
+    ],
+    "conclusion": "PassWall 在路由器上的长处是轻盈与透明：先按协议给 Xray 或 sing-box 做好分工，用正确的通用订阅格式避开导入空白，再把解析链路和规则清单尽量压平，即使在资源不算宽裕的家用路由上也能把 20 家归档服务商的节点管得井井有条。",
+    "faqs": [
+      {
+        "id": "faq-art-019-01",
+        "question": "在 PassWall 里运行 VLESS 节点，选 Xray 核心还是 sing-box 核心更好？",
+        "answer": "如果服务商下发的是常规 VLESS 节点且你平时只在 PassWall 界面里做简单单节点切换，优先选用 Xray 核心，它的参数映射最直接、内存开销也相对克制。只有在你的订阅包含特殊现代传输选项、需要统一接管混合新协议，或者打算利用 sing-box 专属的轻量规则集能力时，再切换到 sing-box 核心。遇到单条节点异常时也可在节点编辑页单独指定核心。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-02",
+        "question": "OpenWrt 路由器上已经装了 PassWall，为什么还要单独检查 xray-core 是否更新？",
+        "answer": "PassWall 插件本身主要负责 LuCI 网页配置界面、防火墙规则联动以及订阅拉取脚本，并不总是捆绑最新版本的协议二进制核心。很多固件打包时内置的 Xray 版本可能停留在一年多以前，面对 VLESS 新参数时就会出现解析失败或握手超时。定期在组件管理页确认核心版本，或从可靠开源源同步对应架构的二进制包，才能保持协议兼容性不过时。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-03",
+        "question": "把服务商的 Clash 订阅填进 PassWall 的节点订阅里为什么拉不到节点？",
+        "answer": "因为两者使用的格式完全不同。PassWall 订阅解析器默认读取的是经过编码的通用节点 URI 清单，而 Clash 订阅返回的是缩进结构 YAML 文件。如果错填了 Clash 地址，点击手动更新后会提示未解析出有效节点或列表为空。只要回到服务商后台复制标明适用于 V2Ray 或通用的订阅地址重新填入并保存更新，就能正常加载所有归档节点。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-04",
+        "question": "PassWall 节点列表里出现“剩余流量”“到期时间”这类假节点会影响使用吗？",
+        "answer": "它们是部分服务商为了方便用户在客户端里直观查看账单而塞进订阅列表的提示条目，本身并不是真正可用的出口。如果你手动固定选中正常节点，通常没有影响；但如果开启了自动测速切换或负载均衡，系统就会白白向这些无效条目发起探测并产生报错日志。在订阅设置里填上“流量”“到期”“官网”等丢弃关键词，更新时就能把它们自动过滤干净。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-05",
+        "question": "在同一台 OpenWrt 路由器上可以同时启用 PassWall 和 OpenClash 吗？",
+        "answer": "可以同时安装备选，但绝对不要同时启用运行。这两款插件都会修改系统的防火墙转发规则并接管 DNS 解析端口，如果同时开启会立刻发生严重的端口争抢与流量死循环，导致全家设备断网甚至路由器管理界面卡死。正确做法是平时只启动其中一款主力，另一款保持停用状态；只有确定要切换方案时，先彻底关闭并确认进程清空后再启用另一款。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-06",
+        "question": "PassWall 的“分流节点”里配置太多独立出口会让路由器内存暴涨吗？",
+        "answer": "会的，因为当你把多个分流规则指向不同的远端节点且各自启用独立核心实例时，后台可能会同时拉起多个 Xray 或 sing-box 进程，每个进程都会各自占用一份基础内存。对于内存只有 128MB 至 256MB 的老款硬路由，这很容易触发系统内存回收机制导致服务反复重启断流。普通家庭环境优先采用单一主力节点加规则分流，既省内存又稳定。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-07",
+        "question": "PassWall 中使用极连云或灵动云的 Trojan 节点，突然连不通先查哪一项？",
+        "answer": "先进入该节点的编辑页面核对 SNI（服务器名称指示）以及 TLS 开关是否与订阅原文一致，再查看插件运行日志是否报出证书校验失败或握手超时。如果同时还备有该服务商的 VLESS 节点，不妨先手动切换到同家的 VLESS 节点测试一下是否同样异常，这样一分钟内就能分辨出问题是出在本地运营商对单一协议的干扰、核心参数错位，还是服务商入口维护。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-08",
+        "question": "在 PassWall 里打开了“中国列表以外”，还需要另外装 AdGuard Home 吗？",
+        "answer": "并不是必需的。路由器端插件叠放越多，解析链条就越长，出现网站打不开或响应变慢时排查难度会呈几何级上升。对于绝大多数家庭来说，直接用 PassWall 自带的境内外 DNS 分工与最新规则列表已经足够清爽稳定。只有当你明确具备本地去广告面板维护经验且路由器硬件性能充裕时，才建议引入额外解析层，并且一定要先画清上游下游关系避免死循环。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-09",
+        "question": "PassWall 和 OpenClash 相比，哪一个更适合不想折腾 YAML 的路由器用户？",
+        "answer": "如果你不想接触缩进敏感的 YAML 文件、也不需要复杂的策略组嵌套与外部规则集脚本，PassWall 的纯表单界面和单节点直选逻辑往往更好上手，对低内存硬路由的资源压力也相对温和一些。相反，如果你在电脑和手机上本来就长期使用 Clash 生态、手头攒有不少成熟的 YAML 覆写与分组习惯，那么继续沿用 OpenClash 搭配 Mihomo 内核会更顺手。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      },
+      {
+        "id": "faq-art-019-10",
+        "question": "PassWall 里的规则列表（CHNRoute / GFWList）多久更新一次比较合理？",
+        "answer": "一般建议每半个月到每月更新一次即可，没必要设成每天甚至每小时自动拉取。境内外 IP 段分配和常见海外域名清单不会在一两天内发生剧烈变动，过于频繁的更新任务不仅白白消耗闪存写入次数，万一远端仓库临时抽风下载到空文件，还会导致分流异常。平时关闭激进定时任务，想起来时点一下手动更新并确认条目数正常最稳妥。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "passwall-router-protocol-checklist",
+        "sourceTitle": "PassWall 路由器端协议兼容核对：Xray 与 sing-box 核心搭配要点",
+        "sourceUrl": "/articles/passwall-router-protocol-checklist/"
+      }
+    ]
+  },
+  {
+    "id": "art-020",
+    "slug": "surge-ios-mac-rule-migration-notes",
+    "title": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+    "h1": "Surge 协议兼容边界与现代订阅迁移评估",
+    "description": "客观剖析 Surge 在苹果生态下的协议支持边界，对照 2026-12 归档的 20 家服务商协议清单（仅 3 家含 Trojan、全部支持 VLESS），为老 Surge 用户提供双协议直连、本地桥接与切换客户端三种理性评估路径。",
+    "category": "客户端教程",
+    "articleType": "comparison",
+    "primaryKeyword": "Surge协议兼容评估",
+    "secondaryKeywords": [
+      "Surge不支持VLESS怎么办",
+      "Surge Trojan双协议",
+      "Surge迁移Stash对比",
+      "苹果生态代理选型"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 9,
+    "summary": "Surge 凭借极致的苹果生态质感、网络抓包调试能力与成熟规则语法积累了大批忠实老用户，但它在协议选型上长期不原生支持 VLESS。面对以 VLESS 为主流的现代订阅市场，本文给出三套清晰的现实路径对比。",
+    "relatedBrands": [
+      "jilianyun",
+      "lingdongyun",
+      "langwang",
+      "huanqiuti"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "极连云品牌档案",
+        "href": "/brands/jilianyun/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "浪网品牌档案",
+        "href": "/brands/langwang/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "surge-protocol-boundary-facts",
+        "heading": "一、先把事实摆在桌面：20 家归档名录里 Surge 能原生接几家",
+        "answerFirst": "Surge 不原生支持 VLESS，因此在 2026-12 归档的 20 家服务商中，只有保留 Trojan 的 3 家双协议品牌可原生直连。",
+        "paragraphs": [
+          "很多长期付费使用 Surge 的 Mac 或 iPhone 读者，在挑选新订阅时很容易直接下单某家口碑或单价不错的套餐，付款后才猛然发现导不进 Surge 节点清单。症结不在链接失效，而在协议边界：Surge 官方长期聚焦 Trojan、Shadowsocks、Hysteria2、TUIC、Snell 等协议，并未内置 VLESS 解析实现，而当下大量专线服务商恰恰把 VLESS 设为了默认甚至唯一协议。",
+          "对照 2026-12 归档的 20 家品牌协议档案，结果一目了然：其中 17 家为纯 VLESS 协议，无法直接被 Surge 原生识别；仅有 极连云（Trojan + VLESS）、灵动云（VLESS + Trojan） 与 浪网（VLESS + Trojan） 这 3 家保留了 Trojan 协议，可以直接在 Surge 中通过原生策略配置完成接入。下单前先看协议标签，能省掉大量事后折腾。"
+        ],
+        "table": {
+          "caption": "2026-12 归档中 Surge 可原生接入的 3 家双协议服务商参考",
+          "headers": [
+            "服务商",
+            "归档协议",
+            "代表档位（原价）",
+            "Surge 原生接入说明"
+          ],
+          "rows": [
+            [
+              "极连云",
+              "Trojan + VLESS",
+              "60GB ¥9.9/月 · 100GB ¥18/月",
+              "取 Trojan 节点直连；无归档年付"
+            ],
+            [
+              "灵动云",
+              "VLESS + Trojan",
+              "100GB ¥20/月 · 年付 70GB/年总量 ¥99",
+              "取 Trojan 节点直连；含买断 150GB ¥199"
+            ],
+            [
+              "浪网",
+              "VLESS + Trojan",
+              "150GB ¥30/月 · 年付 80GB/月 ¥119",
+              "取 Trojan 节点直连；含买断 180GB ¥239"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "surge-three-realistic-paths",
+        "heading": "二、老 Surge 用户的三条现实路径对比",
+        "answerFirst": "按设备场景权衡：留守 Surge 优先选双协议品牌；Mac 桌面向往全量品牌可用外部桥接；多端追求省心则迁移到 Stash 或 sing-box。",
+        "paragraphs": [
+          "面对 VLESS 成为主流的现实，Surge 老用户并不必在“硬扛兼容性”和“立刻扔掉软件”之间二选一。实际上有三条成熟路径，各有明确成本与收益。第一条是保持纯粹原生：继续留在 Surge，选型时只挑包含 Trojan 的双协议服务商（如上述三家归档品牌），优点是苹果生态体验零折扣、原本积累的模块和调试功能全部保留，代价是可选品牌池明显变窄。",
+          "第二条是桌面端本地桥接：仅在 Mac 上利用 Surge 支持对接本地外部代理进程的能力，在后台静默跑一个轻量 Mihomo 或 sing-box 进程消化 VLESS 节点（从而兼容环球梯等全部 17 家纯 VLESS 品牌），再让 Surge 通过本机端口把规则命中的请求交出去。第三条则是渐进迁移客户端：把多年攒下的规则清单按逻辑改写进 Stash（Clash YAML）、Shadowrocket 或 sing-box，彻底解绑协议限制。"
+        ],
+        "table": {
+          "caption": "Surge 应对 VLESS 主流化三条路径的综合取舍",
+          "headers": [
+            "评估维度",
+            "路径 A：只选双协议品牌",
+            "路径 B：Mac 外部核心桥接",
+            "路径 C：迁移 Stash / 小火箭"
+          ],
+          "rows": [
+            [
+              "可选归档品牌数",
+              "3 家（Trojan 原生）",
+              "全部 20 家",
+              "全部 20 家"
+            ],
+            [
+              "iPhone 户外可用性",
+              "极佳（纯原生低耗电）",
+              "不支持（iOS 无法挂后台桥接进程）",
+              "极佳（原生接入全量协议）"
+            ],
+            [
+              "规则资产保留度",
+              "100% 原样保留",
+              "100% 保留 Surge 规则与调试",
+              "需花时间转换策略语法"
+            ],
+            [
+              "维护复杂度",
+              "最低",
+              "中等（多管一个本地小核心）",
+              "低（一次迁移长期省心）"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "surge-rule-migration-principles",
+        "heading": "三、若决定迁移规则资产，先保住哪三类核心内容",
+        "answerFirst": "迁移规则不必逐行翻译几百条历史遗留条目；优先搬走个人业务例外、内网直连段与常用分流策略组就够了。",
+        "paragraphs": [
+          "很多 Surge 老用户舍不得换软件，其实不是离不开某个冷门参数，而是担心自己五六年攒下来的 .conf 文件白费了。真的打开文件逐行盘点时会发现，里面八成以上都是早就过期的公开规则或不再访问的旧域名。把真正属于你个人生活与工作的几十条高频例外（例如公司邮箱、自建服务网段、固定地区需求）单独抄出来，写进 Stash 的 .stoverride 或 Shadowrocket 的本地模块里，通常二十分钟就能重获九成体验。",
+          "在评估成本时也可以算一笔账：例如若你原本看中环球梯环球轻享（8折参考 ¥15.2/月，原 ¥19，110GB，不叠加 HQ66）或环球学生套餐（8折参考 ¥76.8/年，原 ¥96，60GB/月）的价格结构，或者想灵活搭配多家纯 VLESS 备线，一次性花精力把规则精简迁到兼容全量协议的客户端上，往往比长期局限于极少数协议选项更自由。"
+        ],
+        "bullets": [
+          "第一步：导出旧 conf 中自己手写过的 [Rule] 前置例外，丢掉早已失效的远端脚本链接。",
+          "第二步：检查是否有依赖 Surge 独有抓包或重写调试的功能，这类功能可在 Mac 上继续留着 Surge 专用于开发调试。",
+          "第三步：先在单台设备上平行试用两周新客户端，确认日常银行、办公与海外访问无异常后再彻底停用旧订阅。"
+        ]
+      },
+      {
+        "id": "surge-hybrid-desktop-and-mobile",
+        "heading": "四、实用折中：Mac 留着做调试，手机切到全协议客户端",
+        "answerFirst": "日常跨平台不一定非要强求两端同名软件；让 Surge 专职 Mac 抓包与原生协议，手机用 Stash 或小火箭接全量订阅也很顺滑。",
+        "paragraphs": [
+          "如果你手头既有 Surge 多年攒下的专业调试习惯，又不想在出门用 iPhone 时受限于只能挑 3 家双协议品牌，不妨把两类工具拆开分工。在 iPhone 上用 Shadowrocket 或 Stash 轻松跑满全部 20 家归档服务商的 VLESS 主力与备用包；而在 Mac 办公桌上，Surge 依然可以作为你的 HTTP 抓包、本机请求监测和规则实验工作台，或者搭配灵动云、浪网的 Trojan 节点独立运行。",
+          "这样做最大的好处是没有沉没焦虑：你不需要强行把不支持的协议塞进 Surge，也不必为了迎合一款软件而放弃更符合预算结构的套餐。以 2026-12 归档数据为准绳，先确定自己想要的计费模式和协议范围，再让最趁手的工具各司其职，才是成熟用户的配置思路。"
+        ]
+      }
+    ],
+    "conclusion": "Surge 本身依然是苹果生态里打磨最精致的网络工具之一，但协议边界决定了它在 VLESS 主流市场里需要更清醒的选型策略。看清“20 家归档仅 3 家原生支持 Trojan”的事实，再在双协议直连、桌面桥接与轻量化迁移之间选定适合自己的路径，就能把规则资产和套餐预算都安排得明明白白。",
+    "faqs": [
+      {
+        "id": "faq-art-020-01",
+        "question": "Surge 现在支持原生导入 2026-12 归档名录里的 VLESS 节点吗？",
+        "answer": "不支持。Surge 官方客户端长期未内置 VLESS 协议实现，因此直接导入纯 VLESS 的订阅链接时会被跳过或提示无法识别协议。在 2026-12 归档的二十家服务商里，有十七家仅提供 VLESS 协议，只有同时保留了 Trojan 协议的极连云、灵动云和浪网这三家品牌，可以被 Surge 直接以原生协议方式识别并正常连接使用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-02",
+        "question": "20 家归档服务商里哪几家提供 Trojan 协议可以给 Surge 原生直连？",
+        "answer": "按照 2026-12 归档核对记录，共有三家双协议服务商包含 Trojan：极连云（Trojan 与 VLESS 双协议，提供纯月付三档）、灵动云（VLESS 与 Trojan 双协议，含月付、全年总量年付及买断包）以及浪网（VLESS 与 Trojan 双协议，含月付、按月重置年付及买断包）。选购前进入品牌档案确认包含 Trojan 后，还需向面板核对是否输出适用于 Surge 的标准格式。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-03",
+        "question": "网上说的“在 Surge 里跑本地代理桥接”能用在 iPhone 上吗？",
+        "answer": "不能用在 iPhone 上。iOS 操作系统出于后台隔离与续航保护，不允许第三方代理应用在后台长期拉起另一个独立二进制进程来互相转发流量。本地桥接（例如让 Surge 把特定出站请求转交给本机运行的 Mihomo 或 sing-box 进程消化 VLESS 节点）目前仅适用于 macOS 桌面环境。出门使用 iPhone 时，若想连纯 VLESS 节点，应直接改用 Stash、Shadowrocket 或 sing-box。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-04",
+        "question": "从 Surge 迁往 Stash 时，原本写好的策略组和模块能自动一键转换吗？",
+        "answer": "没有百分之百无损的一键全自动转换，因为 Surge 采用专有的 INI 风格配置语法，而 Stash 基于 Clash YAML 结构，两者在脚本接口与策略细节上存在差异。不过日常最有价值的规则主体——域名直连例外、代理域名清单以及基础网段分流——格式其实非常相似，只需整理出自己长期保留的几十条高频规则，花十几分钟重新写成简洁的 YAML 覆写文件即可顺利迁移。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-05",
+        "question": "为什么很多专线服务商逐渐只留 VLESS，不再同时维护 Trojan 协议？",
+        "answer": "对服务商运维而言，维持多套协议并存意味着需要同时管理更多端口配置、客户端转换模板与排障文档。VLESS 在主流桌面、安卓、软路由和 Stash、Shadowrocket 等移动端已经拥有极其成熟的生态支持，精简为单一主流协议能够降低面板维护复杂度与出错概率。因此市场上纯 VLESS 品牌越来越多，只有少部分如极连云、灵动云和浪网仍保留 Trojan 兼顾老客户端。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-06",
+        "question": "如果我在 Mac 上用本地 Mihomo 桥接给 Surge，会影响日常性能或续航吗？",
+        "answer": "在插电办公的 Mac 上，多驻留一个精简的 Mihomo 进程本身消耗的内存与处理器资源微乎其微，几乎感知不到卡顿。但需要注意本地回环转发让每次连接多了一层进程交接，如果笔记本经常脱离电源移动办公，或者你并不依赖 Surge 独有的抓包调试能力，直接换用原生支持 VLESS 的 FlClash 或 Stash 会让配置链条更短、排查问题也更省心。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-07",
+        "question": "我已经长期用 Surge 习惯了它的抓包调试功能，迁移后这部分怎么办？",
+        "answer": "完全可以把“日常代理连接”和“开发调试抓包”拆开使用，不必二选一。在日常跨区浏览和手机通勤上，切换至兼容全部二十家归档品牌的 Stash 或 Shadowrocket；而 Mac 上的 Surge 继续保留在你的工具箱里，专门在需要分析接口请求、模拟网络条件或调试本地代理脚本时打开即可。这种职责切分既保住了专业效率，也不再受制于订阅协议范围。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-08",
+        "question": "Surge 用户选极连云、灵动云或浪网时，在资费结构上有什么显著区别？",
+        "answer": "这三家虽都含 Trojan 与 VLESS 双协议，但计费组合各不相同：极连云主打低门槛纯月付（60GB 九块九起），没有归档年付和不限时包，适合轻度试水；灵动云覆盖月付、全年共用总量 70GB 年付（原价九十九元）及买断 150GB 流量包，弹性突出；浪网则提供月付、按月重置 80GB 年付（原价一百一十九元）及买断 180GB 包，适合追求规律月度节奏的用户。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-09",
+        "question": "为了在 Surge 里跑纯 VLESS 订阅，去使用来路不明的第三方转换站行得通吗？",
+        "answer": "既行不通也不安全。协议转换不同于简单的规则列表排版改写，如果客户端本身压根没有实现 VLESS 加密握手协议，再怎么转换订阅文本格式也无法凭空让 Surge 学会连接该节点。更严重的是，把真实订阅链接投递给陌生在线转换接口会导致你的节点凭证直接外泄。遇到协议不兼容时，正确的解法永远是换用双协议服务商、本地桥接或更换原生支持客户端。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      },
+      {
+        "id": "faq-art-020-10",
+        "question": "评估是否彻底从 Surge 迁到其他苹果端客户端时，最该先做哪一步验证？",
+        "answer": "最理性的第一步不是急着买断新服务商年付，而是先挑一个只占几十分钟的周末，用你现有的个人高频域名清单在 Stash 或 Shadowrocket 上搭一套精简试跑配置，再配合一份月付入门套餐并行体验一两周。观察手机续航、国内外切换流畅度以及日常银行办公是否顺畅，确认完全满足工作习惯后再考虑把长期主力迁移过去，就能把试错成本压到最低。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "surge-ios-mac-rule-migration-notes",
+        "sourceTitle": "Surge 用户接入现代订阅方案时的协议兼容边界与迁移评估",
+        "sourceUrl": "/articles/surge-ios-mac-rule-migration-notes/"
+      }
+    ]
+  }
+]

@@ -32,11 +32,19 @@ const ed1 = readJson('src/data/brands-editorial-1-10.json');
 const ed2 = readJson('src/data/brands-editorial-11-20.json');
 const art1 = readJson('src/data/articles-part1.json');
 const art2 = readJson('src/data/articles-part2.json');
+const b2Files = [
+  'src/data/articles-b2-s1.json',
+  'src/data/articles-b2-s2.json',
+  'src/data/articles-b2-s3.json',
+  'src/data/articles-b2-s4.json',
+  'src/data/articles-b2-s5.json',
+];
+const b2Articles = b2Files.flatMap((f) => readJson(f));
 const homeFaqs = readJson('src/data/home-faqs.json');
 const plan200 = JSON.parse(fs.readFileSync(plan200Path, 'utf-8'));
 
 const allEd = { ...ed1, ...ed2 };
-const articles = [...art1, ...art2];
+const articles = [...art1, ...art2, ...b2Articles];
 
 // 1. Counts
 assert(core.length === 20, `Expected 20 brands, got ${core.length}`);
@@ -44,7 +52,7 @@ assert(lock.rankings.length === 20, `Expected 20 rankings, got ${lock.rankings.l
 assert(hqt.plans.length === 10, `Expected 10 HQT plans, got ${hqt.plans.length}`);
 assert(plans.length === 78, `Expected 78 total plans, got ${plans.length}`);
 assert(Object.keys(allEd).length === 20, `Expected 20 editorial profiles, got ${Object.keys(allEd).length}`);
-assert(articles.length === 10, `Expected 10 formal pilot articles, got ${articles.length}`);
+assert(articles.length === 60, `Expected 60 published articles (10 + 50), got ${articles.length}`);
 assert(homeFaqs.length === 10, `Expected 10 home FAQs, got ${homeFaqs.length}`);
 assert(plan200.length === 200, `Expected 200 topic plan rows, got ${plan200.length}`);
 
@@ -80,7 +88,7 @@ const allFaqs = [
   ...Object.values(allEd).flatMap((e) => e.faqs || []),
   ...articles.flatMap((a) => a.faqs || []),
 ];
-assert(allFaqs.length === 310, `Expected 310 total FAQs (10+200+100), got ${allFaqs.length}`);
+assert(allFaqs.length === 810, `Expected 810 total FAQs (10+200+600), got ${allFaqs.length}`);
 
 const qSeen = new Set();
 const idSeen = new Set();
@@ -126,6 +134,7 @@ const scanFiles = [
   'src/data/brands-editorial-11-20.json',
   'src/data/articles-part1.json',
   'src/data/articles-part2.json',
+  ...b2Files,
 ];
 for (const sf of scanFiles) {
   const txt = fs.readFileSync(path.resolve(sf), 'utf-8');
@@ -133,6 +142,22 @@ for (const sf of scanFiles) {
     assert(!txt.includes(w), `Forbidden string "${w}" found in ${sf}`);
   }
   if (/15\s*元/.test(txt)) errors.push(`Potential banned "15元" hit in ${sf}`);
+}
+
+// 8. Check uniqueness across all 60 published articles (id, slug, title, primaryKeyword) & exact plan alignment
+const aIds = new Set();
+const aSlugs = new Set();
+const aTitles = new Set();
+const aKws = new Set();
+for (const a of articles) {
+  assert(Boolean(a.id) && !aIds.has(a.id), `Duplicate article id: ${a.id}`);
+  assert(Boolean(a.slug) && !aSlugs.has(a.slug), `Duplicate article slug: ${a.slug}`);
+  assert(Boolean(a.title) && !aTitles.has(a.title), `Duplicate article title: ${a.title}`);
+  assert(Boolean(a.primaryKeyword) && !aKws.has(a.primaryKeyword), `Duplicate article keyword: ${a.primaryKeyword}`);
+  aIds.add(a.id); aSlugs.add(a.slug); aTitles.add(a.title); aKws.add(a.primaryKeyword);
+}
+for (const row of plan200.slice(0, 60)) {
+  assert(aSlugs.has(row.slug), `Plan row missing from published 60: ${row.slug}`);
 }
 
 // Check 6 distinct articleTypes check across 10 articles

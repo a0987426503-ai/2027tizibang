@@ -188,7 +188,7 @@ const jsonLd = [
           <a class="tzb-more-link" href="/articles/">全部 {counts.articleCount} 篇文章 →</a>
         </div>
         <div class="tzb-article-list">
-          {articles.map((art) => (
+          {articles.slice(0, 10).map((art) => (
             <div class="tzb-article-row">
               <span class="tzb-article-date">{art.datePublished}</span>
               <div style="min-width:0;">
