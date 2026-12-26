@@ -85,7 +85,7 @@ async function waitForJson(url, tries = 40) {
     try {
       const res = await fetch(url);
       if (res.ok) return await res.json();
-    } catch {}
+    } catch { }
     await new Promise((r) => setTimeout(r, 150));
   }
   throw new Error('Timed out waiting for CDP endpoint ' + url);
@@ -129,7 +129,7 @@ class CDP {
     });
   }
   close() {
-    try { this.ws.close(); } catch {}
+    try { this.ws.close(); } catch { }
   }
 }
 
@@ -203,7 +203,7 @@ async function composeGrid(cdp, items, outPath, title) {
   const h = await evalJs(cdp, 'document.documentElement.scrollHeight');
   await setViewport(cdp, 1800, Math.min(3200, Math.max(900, h)), false);
   await snap(cdp, outPath, false);
-  try { fs.unlinkSync(tmpHtml); } catch {}
+  try { fs.unlinkSync(tmpHtml); } catch { }
 }
 
 const errors = [];
@@ -318,7 +318,7 @@ try {
   // Articles directory filter
   await nav(cdp, `${baseUrl}/articles/`);
   const artCount = await evalJs(cdp, `document.getElementById('art-count')?.textContent`);
-  interactionChecks.push({ name: 'articles_directory_all_60', pass: artCount === '共 60 篇', detail: artCount });
+  interactionChecks.push({ name: 'articles_directory_all_110', pass: artCount === '共 110 篇', detail: artCount });
 
   // FAQ Hub search & expand
   await nav(cdp, `${baseUrl}/faq/`);
@@ -330,7 +330,7 @@ try {
     const filtered = document.getElementById('faq-count')?.textContent;
     return { init, filtered };
   })()`);
-  interactionChecks.push({ name: 'faq_hub_810_and_search', pass: faqCheck.init === '共 810 条' && faqCheck.filtered !== faqCheck.init, detail: JSON.stringify(faqCheck) });
+  interactionChecks.push({ name: 'faq_hub_1310_and_search', pass: faqCheck.init === '共 1310 条' && faqCheck.filtered !== faqCheck.init, detail: JSON.stringify(faqCheck) });
 
   // Tools calculator (annual shared quota must NOT divide GB by 12)
   await nav(cdp, `${baseUrl}/tools/`);

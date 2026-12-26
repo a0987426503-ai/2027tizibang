@@ -1,0 +1,2253 @@
+[
+  {
+    "id": "art-061",
+    "slug": "brand-ledger-lingdongyun-overview",
+    "title": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+    "h1": "灵动云四档资费拆解：双协议、全年池与买断包",
+    "description": "逐行核算灵动云 2026-12 归档的四档纯原价方案，厘清 VLESS 加 Trojan 双协议对老旧终端的价值，并区分全年共用 70GB 弹性池与 150GB 不限时包的单吉字节成本逻辑。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "灵动云套餐解析",
+    "secondaryKeywords": [
+      "灵动云双协议",
+      "全年共用70GB",
+      "灵动云不限时包",
+      "灵动云邀请码RpGCuoDH"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "在扩展名录的第 11 位，灵动云罕见地同时凑齐了双协议接入、月付双阶、全年总量池以及一次性买断包。这份账本不谈虚浮口号，专门理顺各档计费边界与设备适配收益。",
+    "relatedBrands": [
+      "lingdongyun",
+      "muguangjiasu",
+      "jilianyun",
+      "huanqiuti"
+    ],
+    "relatedLinks": [
+      {
+        "label": "灵动云完整档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "lingdongyun-ledger-table",
+        "heading": "四档原价总览：三种计费规则各归其位",
+        "answerFirst": "灵动云四档全按公开原价入账，无公开优惠码；其中年付 99 元对应全年共用 70GB 总额，不限时包 199 元对应 150GB，两者均不按十二个月拆算。",
+        "paragraphs": [
+          "把灵动云放进统一账本时，第一步要警惕的是将年付 70GB 与常规按月重置的年付 60GB 混排。常规按月重置套餐一年理论可达 720GB，而灵动云这档 99 元方案属于全年共享一个 70GB 总池，单吉字节原价为 1.4143 元，定位接近自带 365 天周期的弹性轻用包。",
+          "两档月付则走清晰的比例路径：100GB 收费 20 元，折合每吉字节 0.2000 元；300GB 进阶档收费 50 元，每吉字节降至 0.1667 元，降幅约为百分之十六点七。至于 150GB 不限时流量包定价 199 元，单价 1.3267 元每吉字节，反而在账面上比 99 元年付总池便宜约百分之六点二。"
+        ],
+        "table": {
+          "caption": "灵动云 2026-12 归档四档纯原价资费表（无公开优惠码）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 100GB",
+              "月付 · 按月重计",
+              "20",
+              "100GB/月",
+              "0.2000 元/GB"
+            ],
+            [
+              "进阶 300GB",
+              "月付 · 按月重计",
+              "50",
+              "300GB/月",
+              "0.1667 元/GB"
+            ],
+            [
+              "年付 70GB/年（全年总量）",
+              "年付 · 全年共用总量",
+              "99",
+              "全年共用 70GB（不除以12）",
+              "1.4143 元/GB"
+            ],
+            [
+              "一次性不限时流量包 150GB",
+              "一次性买断 · 不清零",
+              "199",
+              "总计 150GB（不除以12）",
+              "1.3267 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "lingdongyun-dual-protocol",
+        "heading": "VLESS 与 Trojan 双协议组合的实际筛选价值",
+        "answerFirst": "二十家归档品牌里仅三家同时列出 VLESS 与 Trojan，灵动云是其中唯一兼备全年共享池与买断包的双协议样本。",
+        "paragraphs": [
+          "多终端家庭或持有旧版苹果客户端的读者，往往在协议支持上遇到断层。单 VLESS 架构虽然在新内核中普及率高，但部分存量工具只原生识别 Trojan 链路。灵动云保留双协议输出，让新电脑与旧手机能在同一个账户下各取所需，省去额外寻找桥接工具的维护成本。",
+          "在名录内部的线路标注方面，灵动云写明采用 IEPL / IPLC 专线，并绑定专属推广入口与邀请码 RpGCuoDH。选购前应清醒认识字段边界：双协议说明客户端兼容范围更宽，专线标签反映的是架构描述，二者都不等同于任何具体地区的速度承诺或流媒体解锁保证。"
+        ],
+        "bullets": [
+          "新设备优先使用支持 Xray 或 Mihomo 内核的桌面客户端调用 VLESS 节点，减少配置歧义。",
+          "仅支持 Trojan 的存量移动客户端可直接导入同账户对应分组，无需另购中转订阅。",
+          "切换协议排查连通性波动时，仍应留意账户后台显示的实际消耗倍率与剩余总量。"
+        ]
+      },
+      {
+        "id": "lingdongyun-shared-vs-onetime",
+        "heading": "99 元全年共用 70GB 对决 199 元不限时 150GB",
+        "answerFirst": "若一年总耗量锁定在 70GB 以内且确定只在当期用完，99 元年付能省下一百元首付；一旦跨年留存需求更强，199 元买断包免去到期作废压力。",
+        "paragraphs": [
+          "不少读者看到全年共用 70GB 会下意识按月平均出 5.83GB 来估算日常消耗，这种拆解很容易造成误判。该档位真正的优势恰恰是打破月度天花板：平时几个月几乎不动用流量，临时出国开会或集中拉取论文库一周消耗 40GB，都不会撞上月度限额。",
+          "不过它的硬约束是十二个月到期节点。假若你的全年总消耗仅 35GB，到了年末仍有半数额度失效，实际落袋单价就会翻倍到约 2.83 元每吉字节。相比之下，199 元的 150GB 不限时包虽然前置支出高出整整一百元，但没有固定年度清零日，折算每吉字节还比年付低了 0.0876 元。"
+        ]
+      },
+      {
+        "id": "lingdongyun-peer-matrix",
+        "heading": "横向坐标：与暮光加速、极连云及环球梯的错位比较",
+        "answerFirst": "同为全年 70GB 共用模式，灵动云比暮光加速便宜十元且多出 Trojan 协议；若追求极低入门月付试错，则极连云的 9.9 元门槛更低。",
+        "paragraphs": [
+          "把灵动云与第 12 名暮光加速放在同一把尺子上量，两者结构几乎镜像，却在价位上拉开明显梯度。灵动云年付 99 元对暮光 109 元、买断 150GB 定价 199 元对暮光 219 元，在低频池与备用包两端均低出十至二十元。唯一反过来的是 300GB 月付：暮光只需 40 元，而灵动云要 50 元，差价达到十元每月。",
+          "若将视野扩大到榜首环球梯，环球梯属于全站唯一展示八折参考价的品牌，其折后价已包含优惠口径且不能再与优惠码 HQ66 叠加。即便如此，环球梯仅提供 VLESS 单协议；灵动云在纯原价账本里主打的差异化筹码，正是双协议兼容叠加全形态四档选择。"
+        ]
+      }
+    ],
+    "conclusion": "灵动云的定价逻辑并不迎合重度月付追求最低单价的买家，它的强项在于用双协议加上四档全形态菜单解决异构设备与波峰波谷流量难题。建议首月先花 20 元验证 100GB 月付的日常稳定性与协议切换顺畅度，确认符合预期后，再根据跨年留存需求在 99 元全年池与 199 元买断包之间落子。",
+    "faqs": [
+      {
+        "id": "faq-art-061-01",
+        "question": "灵动云进阶 300GB 收费 50 元，相比买三份 100GB 月付能省下多少钱？",
+        "answer": "三份 100GB 月付合计需要支出 60 元，而直接购买进阶 300GB 只需 50 元，单月即可少付 10 元。按全年十二个月持续保持 300GB 用量推算，直接选进阶档累计可省下 120 元，同时还省去多份订阅链接分别管理与切换的繁琐步骤。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-02",
+        "question": "家里有老款 iPad 和新电脑，灵动云的双协议特性具体省去了什么麻烦？",
+        "answer": "新电脑上主流桌面软件普遍支持 VLESS 内核，但部分早期停留在旧系统的平板客户端只认得 Trojan 格式。灵动云同时归档了 VLESS 与 Trojan 两种协议，意味着两台设备可以共用同一个账户下的适配节点，无需再为旧平板单独购置第二家服务商。",
+        "topic": "协议兼容",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-03",
+        "question": "灵动云年付 70GB 如果在第一季度就用掉 50GB，剩余九个月会怎样？",
+        "answer": "由于该档位属于全年共用 70GB 总量模式，并不按月补发新额度，所以前三个月用完 50GB 后，剩下九个月内就只余下 20GB 可用。如果后续月份仍有刚性需求，用户必须额外购入月付档或一次性流量包，无法等待次月自动恢复到完整额度。",
+        "topic": "流量规则",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-04",
+        "question": "以 199 元买入灵动云 150GB 买断包，分两年慢慢用掉划算吗？",
+        "answer": "假设你每年只消耗 75GB 且两年恰好耗尽 150GB，按总支出 199 元分摊下来年均约 99.5 元，几乎与买两次 99 元全年共用 70GB 相当，还多出了 10GB 总量并免除了到期清零风险。因此只要预计跨年使用，买断包的性价比反而更有优势。",
+        "topic": "跨期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-05",
+        "question": "为什么灵动云 300GB 月付比暮光加速同容量贵出十元？",
+        "answer": "两家在归档表里均按纯原价呈现，暮光加速标准 300GB 定价 40 元且仅列 VLESS 单协议，灵动云进阶 300GB 定价 50 元同时具备 VLESS 与 Trojan 双协议。服务商定价策略各自独立，并不存在统一折算标准，预算敏感型用户可直接横向比对。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-06",
+        "question": "核对灵动云推广入口时，归档邀请码 RpGCuoDH 起到什么作用？",
+        "answer": "RpGCuoDH 是本站 2026-12 归档快照记录下的灵动云专属邀请标识，嵌入在原始注册链接参数中，用于准确对应品牌条目并保持来源一致。需要提醒的是，该邀请码并不会自动减免月付或买断包标价，结账金额仍以服务商后台实时页面显示为准。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-07",
+        "question": "每个月流量波动在 120GB 到 200GB 之间，在灵动云里应该怎么选？",
+        "answer": "这个区间刚好卡在 100GB 与 300GB 两档之间。最稳妥的办法是直接选 50 元进阶 300GB，单吉字节原价只有 0.1667 元，即便月耗 180GB 真实单价约 0.2778 元，也远比先花 20 元买 100GB 不够用再叠加其他高价备用流量包省心。",
+        "topic": "选档策略",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-08",
+        "question": "如果已经有别家主力月付，灵动云 99 元全年包适合当应急副线吗？",
+        "answer": "应急副线往往一年只动用十来个吉字节，若选购 99 元年付，一旦当年主力全程稳定没用上副线，这笔钱到期后便会归零。相比之下，直接把目标放在没有年度到期日的 199 元 150GB 买断包，或者挑选别家更小容量的不限时包，通常更契合低频灾备。",
+        "topic": "备用架构",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-09",
+        "question": "灵动云的 100GB 月付连续订满十二个月，和 199 元买断包比账面差多少？",
+        "answer": "连续支付十二次 20 元月付总支出为 240 元，可累计获得 1200GB 按月重置额度，平均单吉字节原价为 0.2000 元。而 199 元买断包总流量只有 150GB，虽然总价少 41 元，但流量总量仅为前者的八分之一，适合完全不同的使用节奏。",
+        "topic": "长期算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      },
+      {
+        "id": "faq-art-061-10",
+        "question": "与环球梯的八折参考价比较时，能不能假设灵动云未来也有同类折扣？",
+        "answer": "不能这样估算。本站名录里仅环球梯单独标注了八折参考价，且该参考价不可再与优惠码 HQ66 重复叠乘。灵动云当前归档状态为无公开优惠码，制作年度预算时必须严格以 20、50、99 与 199 元四个纯原价数值为准，避免乐观假设打乱开支。",
+        "topic": "预算纪律",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-lingdongyun-overview",
+        "sourceTitle": "灵动云 4 档套餐解析：双协议兼容、70GB 全年共用与 150GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-lingdongyun-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-062",
+    "slug": "brand-ledger-muguangjiasu-overview",
+    "title": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+    "h1": "暮光加速资费结构：陡峭月付阶梯与弹性年付",
+    "description": "深度核算暮光加速 2026-12 归档四档纯原价资费，拆解 20 元至 40 元档位 2.5 倍流量跳升的账面优势，并说明全年共用 70GB 年付和 150GB 买断包在预算表中的真实位置。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "暮光加速套餐解析",
+    "secondaryKeywords": [
+      "暮光加速300GB",
+      "暮光加速70GB年付",
+      "IPLC和BGP标注",
+      "暮光加速邀请码JSEqkYiV"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "暮光加速在 40 元月付区间给出了相当紧凑的 300GB 额度，同时把低频年付和不限时包定在相对较高的原价位。看懂这组反差，就能快速判断它该放进主力清单还是直接跳过。",
+    "relatedBrands": [
+      "muguangjiasu",
+      "lingdongyun",
+      "feiv",
+      "yinxingren"
+    ],
+    "relatedLinks": [
+      {
+        "label": "暮光加速完整档案",
+        "href": "/brands/muguangjiasu/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "muguang-ledger-full",
+        "heading": "四档原价明细：月付偏低而长周期偏高",
+        "answerFirst": "暮光加速标准 300GB 月付单价压至 0.1333 元每吉字节，但其全年共用 70GB 年付与 150GB 买断包单价分别高达 1.5571 元与 1.4600 元。",
+        "paragraphs": [
+          "翻看暮光加速的纯原价菜单，会发现一种鲜明的双速定价特征：日常月付端颇具攻击性，入门 120GB 收 20 元，折合 0.1667 元每吉字节；加价二十元升到标准 300GB，额度却暴涨为 2.5 倍，单吉字节成本瞬间滑落到 0.1333 元，在 300GB 档位里稳居前列。",
+          "反观低频长周期一侧，价格曲线明显走陡。年付轻量 70GB 标价 109 元，属于全年共用弹性总额，核算时绝不能除以十二得出月均流量，也不能乘以十二虚增总量；一次性 150GB 不限时包标价 219 元，每吉字节原价 1.4600 元，同样属于扩展名录中偏高的一款。"
+        ],
+        "table": {
+          "caption": "暮光加速 2026-12 归档四档纯原价资费表（无公开优惠码）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 120GB",
+              "月付 · 按月重计",
+              "20",
+              "120GB/月",
+              "0.1667 元/GB"
+            ],
+            [
+              "标准 300GB",
+              "月付 · 按月重计",
+              "40",
+              "300GB/月",
+              "0.1333 元/GB"
+            ],
+            [
+              "年付轻量 70GB/年（全年总量）",
+              "年付 · 全年共用总量",
+              "109",
+              "全年共用 70GB（不除以12）",
+              "1.5571 元/GB"
+            ],
+            [
+              "一次性不限时流量包 150GB",
+              "一次性买断 · 不清零",
+              "219",
+              "总计 150GB（不除以12）",
+              "1.4600 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "muguang-iplc-bgp",
+        "heading": "IPLC / BGP 专线标签与单一 VLESS 协议解读",
+        "answerFirst": "IPLC / BGP 强调入口多线调度与专线传输架构的组合标注，而单一 VLESS 协议意味着选型前需先确认客户端内核达标。",
+        "paragraphs": [
+          "在二十家归档品牌的线路栏里，暮光加速标注为 IPLC / BGP 专线。从网络工程常识看，BGP 多线接入通常用来缓解不同宽带运营商互联时的跨网绕行，IPLC 则指向点对点传输架构的概念说明。阅读时应把它视作技术分类标签，而非对某条宽带晚高峰表现的实测保证。",
+          "协议侧仅开放 VLESS，没有附带 Trojan 节点。对于早已迁移到 Clash Verge Rev、FlClash、v2rayN 新核心、Shadowrocket 或 sing-box 生态的读者来说，纯 VLESS 几乎没有额外负担；但若仍在使用停止维护的老版本桌面端或只支持旧协议的路由器脚本，导入前必须先行升级客户端。"
+        ]
+      },
+      {
+        "id": "muguang-marginal-math",
+        "heading": "边际流量算账：多掏二十元换 180GB 增量",
+        "answerFirst": "从月付 120GB 升到标准 300GB，新增 180GB 的边际成本只有 20 元，折合每新增 1GB 仅需 0.1111 元。",
+        "paragraphs": [
+          "用边际思维审视暮光加速的两个月付档，会立刻看清性价比重心在哪里。120GB 的基础成本是每吉字节 0.1667 元；一旦迈向 300GB，多出来的 180GB 仅收二十元，边际单价跌至 0.1111 元每吉字节。这意味着只要你的实际月耗跨过 200GB，直接买 300GB 相比买两份 120GB（合计 40 元却只有 240GB）就能白多出 60GB 余量。",
+          "换到年付 70GB 和买断 150GB 之间算边际账，逻辑同样直白：多掏 110 元可把 70GB 年度共用池换成 150GB 无到期限制的买断池，新增 80GB 的边际价格约 1.3750 元每吉字节，同时彻底消除了年底清零的风险敞口。"
+        ],
+        "bullets": [
+          "月耗低于 120GB：选 20 元月付即可，无需提前为未用到的 180GB 买单。",
+          "月耗介于 150GB 至 300GB：40 元标准档的单位成本远优于拆分购买两份入门月付。",
+          "月耗高于 300GB：品牌缺乏更高月付档位，可转向飞V 380GB 或隐形人 360GB 等同级候选。"
+        ]
+      },
+      {
+        "id": "muguang-peer-compare",
+        "heading": "扩展名录横比：40 元主力档与 109 元年付的反差",
+        "answerFirst": "暮光加速的 300GB 月付比灵动云便宜十元，但同样花 109 元买年付，隐形人给出的却是每月重置 80GB（全年 960GB）。",
+        "paragraphs": [
+          "单看月付 40 元档，暮光加速拥有极强竞争力：它与神行加速、闪电鼠、榴莲云同处于 40 元月付价位带，后三者给出的分别是 260GB、250GB 与 260GB，而暮光加速直接给到 300GB，原价每吉字节仅 0.1333 元，几乎贴近飞V 50 元 380GB（0.1316 元）与隐形人 48 元 360GB（0.1333 元）。",
+          "然而一旦切回 109 元年付档，横向落差就会瞬间放大。同样是原价 109 元，隐形人归档的是每月重置 80GB、全年合计 960GB；暮光加速则是全年共用 70GB。二者虽然计费弹性完全不同——前者按月清零不能跨月挪用，后者全年灵活支取——但超过十三倍的总量差仍提醒买家务必看清计费规则再下单。"
+        ]
+      }
+    ],
+    "conclusion": "暮光加速最值得关注的窗口集中在 20 元与 40 元两档月付，尤其是 40 元 300GB 在纯原价月付中段表现非常扎实。若你的核心诉求是低频备用或全年保活，建议优先对比灵动云 99 元全年池、梯子云 89 元年付保活或隐形人 109 元月重 80GB，再决定是否把这笔预算留给暮光加速。",
+    "faqs": [
+      {
+        "id": "faq-art-062-01",
+        "question": "暮光加速的 300GB 月付和买两份 120GB 月付相比，究竟差在哪里？",
+        "answer": "两份 120GB 月付总价同样是 40 元，但加起来只能拿到 240GB 流量；直接选择标准 300GB 同样支付 40 元，却能拿到 300GB，凭空多出 60GB 余量。此外单份订阅在客户端管理时更清爽，也不会出现其中一份先耗尽而另一份还剩零头的浪费。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-02",
+        "question": "假设每月只消耗 100GB，买暮光加速 20 元月付实耗单价是多少？",
+        "answer": "20 元除以实际消耗的 100GB，真实落袋单价为 0.2000 元每吉字节，虽然高于满额使用的 0.1667 元，但依然比很多入门 100GB 月付更合理。每月剩余的 20GB 会随当期结束清零，不会滚入下月，不过正好充当应对突发下载的安全缓冲垫。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-03",
+        "question": "暮光加速连续买十二个月的 20 元月付，对比 109 元全年 70GB 怎么权衡？",
+        "answer": "连续十二次月付总花费 240 元，对应每月 120GB 重置、全年累计 1440GB；而年付轻量总花费 109 元，全年共用总池只有 70GB。两者面向完全相反的画像：前者适合每个月都在稳定上网的主力用户，后者只服务于一年总需求不过几十吉字节的极低频人群。",
+        "topic": "周期选择",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-04",
+        "question": "只看 150GB 买断包，暮光加速 219 元相比大佬云 160GB 199 元划算吗？",
+        "answer": "从纯原价账本计算，暮光加速比大佬云多出 20 元支出，却少了 10GB 流量：暮光每吉字节 1.4600 元，大佬云 160GB 档仅 1.2438 元。因此若你单纯追求买断流量包的单价优势且不介意协议同样为 VLESS，大佬云的账面效率会明显高出一截。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-05",
+        "question": "暮光加速在 40 元档给到 300GB，为什么不直接上飞V 50 元 380GB？",
+        "answer": "两者的单吉字节原价几乎贴平：暮光 40 元 300GB 是 0.1333 元，飞V 50 元 380GB 是 0.1316 元。差别在于预算门槛与余量匹配：如果你每月实际稳落在 260GB 上下，花 40 元就够用，没必要为了仅低 0.0017 元的账面单价每月多掏 10 元。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-06",
+        "question": "暮光加速 109 元年付轻量包，平均每天只能用多少流量才不会提前耗尽？",
+        "answer": "按全年 365 天平摊，70GB 总量大约相当于每天 0.19GB，折合约 196MB。这点额度足以应付文字网页检索、代码文档同步或少量邮件收发，但若不慎在后台拉取系统更新包或观看高码率长视频，可能一两天就会把整年的弹性总额消耗掉相当比例。",
+        "topic": "用量估算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-07",
+        "question": "注册暮光加速时要怎样确认进入的是正确的归档条目？",
+        "answer": "核对时应查看注册链接尾部携带的专属邀请码 JSEqkYiV，确认与本站 2026-12 归档一致。该品牌当前没有公开可用优惠码，如果打开结算页面后发现价格与 20、40、109、219 元存在较大偏差，建议先暂停付款并核对是否选错了账期或流量包。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-08",
+        "question": "没有 Trojan 节点，对平时只用 Windows 和安卓新机的人有影响吗？",
+        "answer": "影响几乎可以忽略。只要电脑端装的是持续维护的 v2rayN、Clash Verge Rev 或 FlClash，安卓端装的是 v2rayNG 或 Clash Meta 系列，这些现代核心均已原生兼容 VLESS 协议，日常导入与订阅刷新都和双协议品牌同样直接顺畅。",
+        "topic": "协议兼容",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-09",
+        "question": "如果年底前确定要集中出差两周，暮光加速买 20 元月付还是 109 元年付？",
+        "answer": "只为两周集中出差准备时，哪怕期间消耗 80GB 流量，花 20 元购买 120GB 月付也绰绰有余，用完即停不续费即可。如果为了这短短两周去买 109 元全年 70GB，不但多支出了 89 元，还可能因为超过 70GB 总额而在返程前遭遇断流。",
+        "topic": "场景选型",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      },
+      {
+        "id": "faq-art-062-10",
+        "question": "初次想检验暮光加速的线路表现，有没有低成本的试错顺序？",
+        "answer": "最理性的路径是从 20 元的 120GB 月付起步，完整跑满一个月，观察自己所在宽带运营商在白天与晚高峰的稳定性、分流规则是否顺手以及实际流量消耗速度。确认确实符合个人预期之后，次月再决定升到 40 元标准 300GB 或维持原档位。",
+        "topic": "新手路径",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-muguangjiasu-overview",
+        "sourceTitle": "暮光加速 4 档套餐核算：IPLC/BGP 标注与全年 70GB 弹性年付定位",
+        "sourceUrl": "/articles/brand-ledger-muguangjiasu-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-063",
+    "slug": "brand-ledger-bianyuanjiedian-overview",
+    "title": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+    "h1": "边缘节点两档账本：月付年付单价近乎持平",
+    "description": "逐项拆解边缘节点 2026-12 归档的双档纯原价方案，揭示 22 元 120GB 月付与 98 元年付 45GB/月单吉字节成本仅差百分之一的定价特点，并给出优惠码 xk808 的核验原则。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "边缘节点套餐解析",
+    "secondaryKeywords": [
+      "边缘节点45GB年付",
+      "边缘节点单GB成本",
+      "边缘节点优惠码xk808",
+      "双档月年对比"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "绝大多数服务商会用大幅降价吸引用户锁死年付，边缘节点却反其道而行之：两档原价每吉字节仅相差 0.0018 元。理解这条几乎水平的价格线，比盲目跟风买年付更有实际意义。",
+    "relatedBrands": [
+      "bianyuanjiedian",
+      "sujie",
+      "guangnianti",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "边缘节点完整档案",
+        "href": "/brands/bianyuanjiedian/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "bianyuan-flat-curve",
+        "heading": "双档明细：一分之差背后的风险收益比",
+        "answerFirst": "边缘节点月付 120GB 与年付 45GB/月的纯原价每吉字节分别是 ¥0.1833 和 ¥0.1815，年付单价仅下探约百分之一。",
+        "paragraphs": [
+          "在常规订阅经济学里，用户一次性预付十二个月资金，服务商通常会以三成到五成的单价折扣作为流动性补偿。但把边缘节点归档的两档方案放到计算器里，得出的曲线却异常平缓：标准 120GB 月付标价 22 元，折合 ¥0.1833 每吉字节；年付 45GB/月标价 98 元，月均约 ¥8.17，全年理论合计 540GB（45GB 乘 12），折合 ¥0.1815 每吉字节。",
+          "换算下来，提前锁定整整一年的 98 元本金，每买 1GB 流量仅省下 0.0018 元。若按全年 540GB 全部用满测算，账面累计价差还不到一元钱（约 0.97 元）。在没有额外实付优惠的前提下，这种定价形态天然把决策重心推向了灵活性优先的月付侧。"
+        ],
+        "table": {
+          "caption": "边缘节点 2026-12 归档双档纯原价资费表（优惠码 xk808 不自动折算）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "标准 120GB",
+              "月付 · 按月重计",
+              "22",
+              "120GB/月",
+              "0.1833 元/GB"
+            ],
+            [
+              "年付 45GB/月",
+              "年付 · 按月重计",
+              "98",
+              "月均 ¥8.17 · 45GB/月（年计 45×12=540GB）",
+              "¥0.1815/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "bianyuan-xk808-and-line",
+        "heading": "优惠码 xk808 核验原则与 IPLC/VLESS 标识解读",
+        "answerFirst": "站内账本严格按 22 元与 98 元纯原价入表，优惠码 xk808 仅作结账时手动验证之用，不得提前预设固定折扣比例。",
+        "paragraphs": [
+          "看到优惠码后缀带着数字 808，许多读者容易脑补成八折或满减立减，这在预算阶段是典型的误区。本站所有非环球梯品牌一律保持纯原价对比基线，因为第三方优惠码常有适用档位、新老账户或限时开关限制。注册入口附带邀请码 mLLL6h6F，结算前可自行填入 xk808 观察实付是否变动，变动后再按实际金额重算单价。",
+          "技术字段方面，边缘节点归档为 IPLC / VLESS 专线，协议列表仅列 VLESS 一项。这种极简配置意味着它不兼容只认旧协议的远古工具，但在主流 Mihomo、Xray 与 sing-box 客户端生态中部署步骤非常标准，导入后通常只需留意系统时间同步与路由模式设置。"
+        ]
+      },
+      {
+        "id": "bianyuan-break-even",
+        "heading": "盈亏平衡点测算：什么时候年付 98 元比月付省钱？",
+        "answerFirst": "只要一年内需要联网的月份超过四个月且单月需求不超过 45GB，买 98 元年付在总现金支出上就低于连买五个月 22 元。",
+        "paragraphs": [
+          "虽然单吉字节价格几乎打平，但从绝对现金支出维度看，年付 98 元依然扮演着低总价长驻门槛的角色。计算很简单：买四个月标准月付花费 88 元，买五个月则跳升到 110 元，已经超过一整年 98 元的总价。所以如果你每个月只需要 20GB 到 40GB 的稳定轻量连接，且确定全年十二个月都在使用，98 元确实比连续十二个月付 264 元省出 166 元。",
+          "不过这笔节约的前提是流量不越界。只要你的月度消费经常飘过 45GB，多出来的部分在边缘节点内部没有小额不限时流量包可以承接，就不得不另外购置一份 22 元的 120GB 月付，那一年多出的两三次临时加购就会瞬间吃掉原本的省钱优势。"
+        ],
+        "bullets": [
+          "全年仅有 1 至 4 个月集中使用：直接按需买月付 22 元，总价最高 88 元且容量翻近三倍。",
+          "全年 12 个月持续轻耗（不超过 45GB/月）：98 元年付可把年预算锁死在百元以内。",
+          "月耗经常在 50GB 至 120GB 徘徊：需对照别家 60GB 至 80GB 年付档，避免频繁撞顶。"
+        ]
+      },
+      {
+        "id": "bianyuan-peer-rank",
+        "heading": "同价带横评：放进 89–98 元年付梯队怎么看？",
+        "answerFirst": "同在纯原价百元内按月重置年付池，边缘节点 98 元全年 540GB 偏紧，低于速界 840GB、梯子云 720GB 与光年梯 600GB。",
+        "paragraphs": [
+          "把边缘节点年付放到扩展名录里的同类型对手旁边，定位落差一目了然。速界 90 元给到 70GB/月（全年 840GB，0.1071 元每吉字节）；梯子云 89 元给到 60GB/月（全年 720GB，0.1236 元每吉字节）；光年梯 89 元给到 50GB/月（全年 600GB，0.1483 元每吉字节）。边缘节点多收八到九元，月度额度反而少出 5GB 到 25GB。",
+          "回到月付 22 元档位对比云界线，边缘节点给出 120GB，与闪电鼠轻快版相同，但比云界线 22 元 150GB 少了 30GB。因此单从纯原价账面效率出发，边缘节点在两个档位上都不是低价冠军，它的合理用法在于结合实际结算时 xk808 是否给出真实优惠，以及用 22 元单月实测判断当地宽带互联体验是否值得长期续留。"
+        ]
+      }
+    ],
+    "conclusion": "边缘节点极简的两档设计让阅读成本很低，同时也暴露出一个清晰的算账结论：原价年付并没有拉开单价差距，全年 540GB 的额度在百元内年付队列里相对保守。最稳妥的办法是先用 22 元标准月付验证一个月真实连通与带宽表现，如果结账页面验证 xk808 能带来实质扣减，再根据全年是否超过 45GB/月决定转入年付。",
+    "faqs": [
+      {
+        "id": "faq-art-063-01",
+        "question": "边缘节点连买五次 22 元月付和一次买 98 元年付，总价与总流量差多少？",
+        "answer": "五次 22 元月付总价 110 元，合计可获 600GB 流量；一次 98 元年付总价少 12 元，但全年按 45GB 乘 12 计算只有 540GB。也就是说五个月月付用多花 12 元换到了多 60GB 的灵活配额，而且还能按实际需要的月份随时启停。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-02",
+        "question": "把边缘节点年付 98 元月均折算成 8.17 元，结算时能按月自动扣款吗？",
+        "answer": "不能。这里的 8.17 元只是将年付总价 98 元除以十二个月得出的参考均价，方便读者与其他月付档直观对照。实际购买时服务商会一次性收取整年 98 元费用，账期覆盖十二个月，中间也不会因为单月只用少量流量而退回差额。",
+        "topic": "计费规则",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-03",
+        "question": "边缘节点只有 120GB 封顶，如果某个月突然需要 240GB 怎么处理？",
+        "answer": "由于该品牌归档清单中没有 200GB 以上的大流量月付，也没有不限时叠加包，单月出现翻倍需求时要么在同账户额外再购一份 22 元 120GB 月付，要么干脆搭配另一家按需月付或买断流量包来吸收波峰，避免长期被单一小档卡住。",
+        "topic": "选档策略",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-04",
+        "question": "假设边缘节点年付 45GB/月实际每月只耗 30GB，真实单价变成了多少？",
+        "answer": "全年实际使用量变为 30GB 乘 12 共 360GB，用年付原价 98 元除以 360GB，真实落袋单价会上涨到约 ¥0.2722 每吉字节，比满额使用时的 ¥0.1815 高出整整一半。剩余每月 15GB 会在周期末重置清空，无法滚存到后续月份。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-05",
+        "question": "边缘节点年付 98 元与光年梯年付 89 元放在一起，谁的预算空间更宽？",
+        "answer": "光年梯年付原价低了 9 元，同时每月提供 50GB 重置（全年 600GB），比边缘节点每月多 5GB、全年多 60GB，单吉字节原价也从 ¥0.1815 降到 ¥0.1483。除非结算页上边缘节点的优惠码给出明显低于 89 元的实付价，否则纯原价维度光年梯更占优。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-06",
+        "question": "边缘节点的 22 元 120GB 月付和闪电鼠轻快版在公开数据上有什么不同？",
+        "answer": "两档入门月付在价格和流量上完全一致，都是 22 元对应 120GB，单吉字节均约 0.1833 元，且协议均只列出 VLESS。主要差异在于品牌梯队与扩展档位：闪电鼠除了月付 120GB 之外还提供 250GB、500GB 大档和 96 元 60GB/月年付，后续升级选择面更宽。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-07",
+        "question": "如果实测发现 xk808 只对年付生效而不适用于月付，预算该怎么重算？",
+        "answer": "遇到这种情况时，应以结算页实际显示的年付折后金额除以 540GB 得出真实每吉字节单价，再拿这个数字去和月付原价 0.1833 元以及别家 89 至 96 元原价年付对比。切忌把没有被月付页面扣减的折扣率一并套用到月付核算里。",
+        "topic": "优惠核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-08",
+        "question": "边缘节点排名第 13 位，是否说明它的线路不如第 1 到第 10 位的品牌？",
+        "answer": "不能直接画等号。本站第 10 到第 20 位属于扩展名录区间，采用持久锁定的归档排序规则，并非依据测速跑分或在线率榜单排出高低。读者真正需要比较的是公开归档的套餐价格、流量模式、协议兼容性以及自己实测一个月的真实体验。",
+        "topic": "榜单规则",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-09",
+        "question": "核对边缘节点归档链接时，邀请码 mLLL6h6F 里的字母大小写有区别吗？",
+        "answer": "推广链接中的邀请码通常区分大小写，mLLL6h6F 包含一个小写 m、三个大写 L、小写 h 和大写 F。手动输入或复制时务必保留完整字符与大小写顺序，直接点击本站档案提供的原始归档入口通常能避免手工誊抄造成的字母混淆。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      },
+      {
+        "id": "faq-art-063-10",
+        "question": "月付先试 22 元再续一年 98 元，首年总支出 120 元还值得考虑吗？",
+        "answer": "首年总共花费 120 元可覆盖十三个月使用期，前一个月享有 120GB 充足测试额度，后十二个月每月有 45GB 轻用配额，累计理论总量 660GB。多花的那 22 元本质上是买下了一次退出权，避免在未验证线路的情况下直接损失一整年本金。",
+        "topic": "风险控制",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-bianyuanjiedian-overview",
+        "sourceTitle": "边缘节点双档套餐对照：120GB 月付与 45GB/月年付的单 GB 成本",
+        "sourceUrl": "/articles/brand-ledger-bianyuanjiedian-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-064",
+    "slug": "brand-ledger-guangnianti-overview",
+    "title": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+    "h1": "光年梯三档原价核算：紧凑梯队与 89 元年付",
+    "description": "拆解光年梯 2026-12 归档的三档纯原价方案，对比 18 元 110GB 入门、34 元 220GB 晋级及 89 元 50GB/月年付的递减斜率，并结合 GNT80 与同类 89 元年付做清醒横比。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "光年梯套餐解析",
+    "secondaryKeywords": [
+      "光年梯18元入门",
+      "光年梯89元年付",
+      "光年梯GNT80",
+      "IEPL专线VLESS"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "光年梯把产品线收敛在 18 元、34 元和 89 元三个整洁节点上，既踩中了二十元以内的入门甜点区，又把年付门槛压进九十元以内。本文用精确算式还原三档间的取舍边界。",
+    "relatedBrands": [
+      "guangnianti",
+      "tiziyun",
+      "guangsuyun",
+      "bianyuanjiedian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "光年梯完整档案",
+        "href": "/brands/guangnianti/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "guangnianti-ledger-table",
+        "heading": "三档结构一览：平滑递减的纯原价阶梯",
+        "answerFirst": "光年梯三档原价单吉字节分别为 0.1636 元、0.1545 元与 0.1483 元，阶梯差价克制，全线不设不限时流量包。",
+        "paragraphs": [
+          "相较于动辄拉出六七档套餐的品牌，光年梯的菜单十分克制：入门月付 110GB 收费 18 元，折合每吉字节 0.1636 元；容量翻倍的晋级 220GB 收费 34 元，比两份入门档少收两元，每吉字节降到 0.1545 元；年付 50GB/月收费 89 元，月均约 7.42 元，全年理论总量 600GB（50GB 乘 12），每吉字节进一步落在 0.1483 元。",
+          "三档最高与最低单价之间的落差仅有约百分之九点四，没有出现极陡的价格断层。这种平缓曲线的好处是，用户不必为了压低单位成本而硬上远超日常需求的巨额流量，哪怕停留在 18 元入门档也能获得在二十元以内档位中颇有竞争力的每吉字节报价。"
+        ],
+        "table": {
+          "caption": "光年梯 2026-12 归档三档纯原价资费表（优惠码 GNT80 不自动折算）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "入门月付 110GB",
+              "月付 · 按月重计",
+              "18",
+              "110GB/月",
+              "0.1636 元/GB"
+            ],
+            [
+              "晋级 220GB",
+              "月付 · 按月重计",
+              "34",
+              "220GB/月",
+              "0.1545 元/GB"
+            ],
+            [
+              "年付 50GB/月",
+              "年付 · 按月重计",
+              "89",
+              "月均 ¥7.42 · 50GB/月（年计 50×12=600GB）",
+              "0.1483 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "guangnianti-entry-battle",
+        "heading": "18 元档正面对比：光年梯与光速云、极连云的流量差",
+        "answerFirst": "同在原价 18 元月付门槛，光年梯比光速云与极连云的标准月付多出 10GB 额度，单价压低约百分之九点一。",
+        "paragraphs": [
+          "把全站二十家品牌里定价 18 元的月付方案拉出来排成一列，光速云入门月付与极连云标准月付都是 18 元 100GB，单价为 0.1800 元每吉字节；而光年梯在同样 18 元的标价下给了 110GB，一年十二个月累计多出 120GB，单价为 0.1636 元。",
+          "当然，这 10GB 的优势只在纯原价账面上成立。极连云额外拥有 9.9 元 60GB 的更低门槛和 Trojan 双协议，光速云则额外披露了独立官网字段。光年梯标注为 IEPL 专线与单 VLESS 协议，在 18 元纯流量维度占优，却也缺少大流量进阶档和备用买断包。"
+        ]
+      },
+      {
+        "id": "guangnianti-89-showdown",
+        "heading": "同价 89 元年付博弈：50GB 对比梯子云 60GB",
+        "answerFirst": "同样掏出 89 元原价买年付，梯子云每月比光年梯多 10GB，全年多出 120GB；光年梯则在 18 元入门试水时便宜七元。",
+        "paragraphs": [
+          "在百元内年付队列里，光年梯与第 17 名梯子云恰好撞上同一个定价：都是 89 元一年、折合月均约 7.42 元。可一旦打开流量口径，区别立刻显现：光年梯是每月重置 50GB（年计 600GB），梯子云的年付保活是每月重置 60GB（年计 720GB）。光年梯每吉字节原价 0.1483 元，比梯子云的 0.1236 元高出约百分之二十。",
+          "如果把预算范围放宽一元到 90 元，速界更是给出每月 70GB、全年 840GB。由此可见，光年梯的真正强项落在月付试水端（18 元 110GB 与 34 元 220GB），而纯看 89 元年付原价账单时，它并不是同价位给量最慷慨的那一个。"
+        ],
+        "bullets": [
+          "想用最低月付成本验线：光年梯 18 元 110GB 比梯子云 25 元 125GB 入门省七元。",
+          "确定只要百元内轻用年付：若按纯原价选，梯子云 60GB 与速界 70GB 额度更宽裕。",
+          "有偶发大额下载或跨年留存需求：光年梯缺乏买断包，更适合做轻中度固定月付主力。"
+        ]
+      },
+      {
+        "id": "guangnianti-coupon-and-boundary",
+        "heading": "GNT80 核验规则与纯原价预算纪律",
+        "answerFirst": "虽然归档记录了优惠码 GNT80 与邀请码 bB9oEFva，但任何预先按八折估算 18 元、34 元或 89 元的做法都不符合本站统一核算口径。",
+        "paragraphs": [
+          "不少人看到 GNT80 就会习惯性心算出 14.4 元、27.2 元和 71.2 元，然而一旦结算页注明仅限指定周期、首单或已过活动窗口，真实账单就会打乱预算。因此本站全部非环球梯品牌统一保留纯原价，只把 GNT80 视作付款前可尝试填入的核验码。",
+          "技术使用边界上，光年梯归档的协议为单一 VLESS，客户端层面建议直接使用仍保持活跃维护的新分支软件。与此同时，由于品牌未归档超过 220GB 的月付档，在决定将它作为全年主力前，务必先自查连续三个月的历史流量峰值是否常年低于 220GB。"
+        ]
+      }
+    ],
+    "conclusion": "光年梯是一份结构干净的轻量账本：18 元 110GB 适合用来做低成本月度体验，34 元 220GB 也保持了合理单价斜率；只是到了 89 元年付节点，纯原价每月 50GB 的空间面对同价 60GB 乃至 90 元 70GB 时略显保守。下单前先按纯原价核算流量余量，再结合结账框内 GNT80 的真实回显做最终决断。",
+    "faqs": [
+      {
+        "id": "faq-art-064-01",
+        "question": "把光年梯晋级 220GB 换成两份入门 110GB 月付，会多花多少钱？",
+        "answer": "两份入门 110GB 合计需要支付 36 元，而直接选择晋级 220GB 只需 34 元，单月省下 2 元。如果按全年持续使用 220GB 测算，一年累计少付 24 元，同时只需管理一条订阅链接，避免了在两份月付配额快耗尽时来回切换的麻烦。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-02",
+        "question": "连续买十二个月的光年梯 18 元月付，比直接买 89 元年付贵出多少？",
+        "answer": "十二次 18 元月付总价为 216 元，合计拿到 1320GB 按月重置额度；而 89 元年付全年只有 600GB 按月重置额度。前者总支出高出 127 元，但换回了多达 720GB 的总流量，如果你每月实耗稳在 90GB 上下，买 18 元月付反而更契合需求。",
+        "topic": "周期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-03",
+        "question": "假设每月实际流量只有 40GB，选光年梯 89 元年付的真实单价是多少？",
+        "answer": "全年实际使用 40GB 乘 12 共计 480GB，以原价 89 元除以 480GB 计算，真实落袋单价为 0.1854 元每吉字节，折合每月花费约 7.42 元。这个价格仍低于大多数 20 元档入门月付的实际支出，同时每月留出 10GB 空间应对突发查资料。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-04",
+        "question": "如果全年只有五个月需要代理且每月用 90GB，买光年梯哪一档划算？",
+        "answer": "五个月各买一次 18 元入门月付，总花费正好 90 元，只比一整年 89 元年付多出 1 元，但每月可用额度高达 110GB，完全覆盖你 90GB 的刚需。反观 89 元年付每月只有 50GB 封顶，根本撑不住单月 90GB 的正常使用强度。",
+        "topic": "场景选型",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-05",
+        "question": "光年梯晋级 220GB 卖 34 元，和光速云进阶 200GB 卖 28 元怎么取舍？",
+        "answer": "光速云 28 元给 200GB，单吉字节仅 0.1400 元；光年梯 34 元给 220GB，多花 6 元仅多出 20GB，增量边际成本高达 0.3000 元每吉字节。除非你的月用量刚好稳卡在 205GB 至 220GB 之间且极度忌惮超额断流，否则纯原价维度光速云 200GB 更划算。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-06",
+        "question": "在光年梯里遇到某月流量意外超支，能不能直接补差价买 300GB？",
+        "answer": "本站归档里光年梯的最高月付规格仅到 220GB，也没有收录一次性不限时叠加包。如果某月突然面临超过 220GB 的重度下载或影音需求，提前在后台留意剩余额度，必要时关闭大文件自动同步，或另配一份其他品牌的按月大档来临时分担。",
+        "topic": "应急处理",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-07",
+        "question": "核验光年梯 18 元入门档时，为什么不直接把价格对比到 14.4 元？",
+        "answer": "14.4 元是基于优惠码 GNT80 名称主观推算出的八折数字，并不是公开账本里的恒定原价。由于不同服务商的优惠码可能设有周期限制或新客门槛，本站坚持用 18 元原价进行横向对齐，避免读者在实际付款时发现金额高出预期而影响预算。",
+        "topic": "预算纪律",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-08",
+        "question": "光年梯标注的 IEPL 专线与边缘节点的 IPLC 标注，买之前要怎么看待？",
+        "answer": "两者都属于公开参数中的传输架构标签，并不代表在所有省份和宽带运营商下必定呈现固定的延迟或带宽差距。选型时与其纠结标签缩写谁更好，不如直接花 18 元买一个月光年梯入门档，在自己常用的家里宽带和手机网络上分别跑一遍实际日常业务。",
+        "topic": "线路常识",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-09",
+        "question": "核对光年梯注册链接时，邀请码 bB9oEFva 应该出现在哪个位置？",
+        "answer": "在归档记录的注册地址中，邀请码 bB9oEFva 位于链接末尾的 code 参数之后。打开页面时可以顺手扫一眼浏览器地址栏，确认字符大小写完全匹配，再继续浏览套餐清单。记得区分邀请码与优惠码 GNT80，前者用于关联归档入口，后者才填进结账栏。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      },
+      {
+        "id": "faq-art-064-10",
+        "question": "假如把光年梯 89 元年付和环球梯折后学生套餐对比，哪边更省心？",
+        "answer": "环球梯学生套餐原价 96 元、每月重置 60GB，站内展示的八折参考价为 76.8 元每年（该参考价不可再叠用 HQ66）。相比之下，光年梯纯原价 89 元每月仅 50GB。如果不依赖 GNT80 实测打折，环球梯参考价在总价和月流量上均占有优势。",
+        "topic": "跨牌比较",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-guangnianti-overview",
+        "sourceTitle": "光年梯 3 档套餐核算：18 元 110GB 入门与 89 元 50GB/月年付",
+        "sourceUrl": "/articles/brand-ledger-guangnianti-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-065",
+    "slug": "brand-ledger-kuaili-overview",
+    "title": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+    "h1": "快狸单档年付账本：为何按 30GB 下限保守算账",
+    "description": "针对快狸 2026-12 归档里唯一的 120 元年付弹性区间套餐，完整演示为何主账本必须锁定 30GB/月下限（全年 360GB，0.3333 元/GB），并将 50GB 上限单列为敏感度参照。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "快狸套餐解析",
+    "secondaryKeywords": [
+      "快狸30到50GB",
+      "保守下限核算",
+      "快狸优惠码kl888",
+      "单档年付风险"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "快狸是二十家归档品牌里最特殊的一位：全站仅录得一个年付套餐，且流量写的是区间而非固定数字。面对这种非典型菜单，用最保守的地板值记账才是守住预算底线的方法。",
+    "relatedBrands": [
+      "kuaili",
+      "bianyuanjiedian",
+      "guangnianti",
+      "tiziyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "快狸完整档案",
+        "href": "/brands/kuaili/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "kuaili-single-plan-table",
+        "heading": "唯一归档方案：用上下限双口径还原真实区间",
+        "answerFirst": "快狸全年原价 120 元、月均 10.00 元，统一账本严格采用 30GB/月下限（全年 360GB，0.3333 元/GB）作为基线核算。",
+        "paragraphs": [
+          "在全部七十八档归档资费里，只有快狸在名称里写出 30~50GB/月 的浮动区间。面对区间报价，如果图省事直接取中位数 40GB 甚至乐观按 50GB 排进对比表，一旦实际发放额度落在低端，买家就会被迫承受计划外的流量缺口。",
+          "因此下表将同一档原价 120 元的套餐拆成两行口径呈现：第一行是全站横向比对采用的保守下限（30GB 乘 12 共 360GB，每吉字节 0.3333 元），第二行是仅供敏感度观察的理论上限（50GB 乘 12 共 600GB，每吉字节 0.2000 元）。必须强调，品牌实际归档的依然只有这一款年付方案。"
+        ],
+        "table": {
+          "caption": "快狸 2026-12 归档单一套餐双口径核算表（优惠码 kl888 不自动折算）",
+          "headers": [
+            "核算口径",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "年付 30~50GB/月（主账本保守下限）",
+              "年付 · 按月重计",
+              "120",
+              "月均 ¥10.00 · 30GB/月（年计 30×12=360GB）",
+              "0.3333 元/GB"
+            ],
+            [
+              "年付 30~50GB/月（敏感度上限参照）",
+              "年付 · 按月重计",
+              "120",
+              "月均 ¥10.00 · 50GB/月（年计 50×12=600GB）",
+              "0.2000 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "kuaili-why-floor",
+        "heading": "为何区间报价必须按地板值做预算决策？",
+        "answerFirst": "即便按最乐观的 50GB 上限测算，快狸 0.2000 元/GB 依然高于同级固定额度年付，因此保守口径并不会冤枉它的账面位置。",
+        "paragraphs": [
+          "我们可以做一个简单验证：把快狸的区间上限 50GB/月（全年 600GB、原价 120 元）拿出来，和光年梯 89 元 50GB/月（同样全年 600GB）直接对撞。哪怕完全按快狸最高能拿到的额度算，用户依然要多付整整 31 元；对比梯子云 89 元 60GB/月或速界 90 元 70GB/月，差距更会进一步拉大。",
+          "这恰恰说明保守下限建模的双重价值：一方面防止买家因误信上限数字而低估每月流量见底的概率，另一方面能迅速看清该方案在纯原价队列里的真实坐标——它卖的并不是低单价大容量，而是一种极简、低月均现金占用的单档年付形式。"
+        ]
+      },
+      {
+        "id": "kuaili-no-monthly-risk",
+        "heading": "缺少月付档带来的试错门槛与预案",
+        "answerFirst": "没有十元或二十元月付体验档意味着首单资金敞口直接就是 120 元，下单前的外部核对与心态准备尤为关键。",
+        "paragraphs": [
+          "在其余十九家归档品牌里，读者几乎都可以先花 8 元到 30 元买一个月付档跑一圈，亲眼验证本地宽带兼容性、客户端导入流程与晚高峰体验，满意后再决定是否投入百元年付。快狸跳过了月付这一级台阶，直接让初次接触的新用户面临 120 元的年度预付决策。",
+          "从个人资金管理角度出发，这类单档年付更适合把预算拆开看：120 元相当于全年每天约 0.33 元，前提是你已经做好了心理准备，把它当成低额度保底线路，并提前确认自己的主力设备全部支持 VLESS 协议与对应的 IPLC / 专线标签。"
+        ],
+        "bullets": [
+          "核对结算页当期发放的具体月度额度，确认是落在 30GB、40GB 还是 50GB。",
+          "确认订阅重置日规则及超额后的处理方式，避免出差期间突然断流无备选。",
+          "因缺少小额试用期，建议在个人总体网络预算中为快狸保留独立的第二备选。"
+        ]
+      },
+      {
+        "id": "kuaili-peer-gap",
+        "heading": "百元级年付横向坐标：与边缘节点、光年梯及梯子云的距离",
+        "answerFirst": "在 89 至 120 元按月重置年付组里，快狸 120 元原价居于高位且保底流量最小，只有 kl888 实测大幅折减时才可能改写排序。",
+        "paragraphs": [
+          "将四家价格相近的按月重置年付并排对比：梯子云 ¥89 对应 720GB/年（¥0.1236/GB），光年梯 ¥89 对应 600GB/年（¥0.1483/GB），边缘节点 ¥98 对应 540GB/年（¥0.1815/GB），快狸 ¥120 按下限算仅 360GB/年（¥0.3333/GB）。即便是同样标注了 IPLC / VLESS 架构，账面差额也相当直观。",
+          "公开档案还记录了邀请码 e0cAmK7F 与优惠码 kl888。与站内全部非环球梯品牌一样，本站绝不提前把 kl888 乘进 120 元原价里。读者如果对快狸仍有兴趣，务必先在付款框内亲眼核验 kl888 的实际抵扣结果，再拿真实到手价重新走一遍上述下限公式。"
+        ]
+      }
+    ],
+    "conclusion": "快狸用最精简的单档结构提出了一个清晰的核算命题：遇到浮动流量区间，必须以 30GB/月下限作为预算地基，绝不能提前消费乐观上限。在纯原价 120 元基线下，它缺少月付试水阶梯且单吉字节成本明显高于同级固定额度年付；建议先明确自身是否接受百元级直上年付的试错成本，再结合结账页实际额度与 kl888 回显审慎决定。",
+    "faqs": [
+      {
+        "id": "faq-art-065-01",
+        "question": "计算快狸年付单价时，如果取中间值 40GB/月算下来是多少钱每吉字节？",
+        "answer": "取 40GB 作为中值估算时，全年累计理论流量为 480GB，用原价 120 元除以 480GB 得出 0.2500 元每吉字节。这个数字介于 30GB 下限的 0.3333 元和 50GB 上限的 0.2000 元之间，但因为实际下限风险真实存在，主账本仍坚持只按 30GB 计算。",
+        "topic": "区间测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-02",
+        "question": "假设快狸实际只发 30GB/月，在桌面端和手机上大概怎么分配比较稳？",
+        "answer": "30GB 平摊到每天大约只有 1GB 左右。建议把这 1GB 优先留给文字查阅、即时通信、代码拉取与邮箱收发，同时在手机和电脑上严格开启规则分流或分应用代理，避免国内软件更新包、云盘照片同步和后台视频缓冲在无意间吃光整月限额。",
+        "topic": "用量规划",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-03",
+        "question": "同样花 120 元年度预算，快狸和别家组合方案相比差在哪里？",
+        "answer": "拿同样的 120 元总预算，读者可以选择光年梯 89 元年付（每月 50GB）并余下 31 元机动资金，或者选择梯子云 89 元年付（每月 60GB）再留出 31 元应急，甚至在边缘节点用 98 元买全年 540GB。对比下来，120 元买快狸保底 360GB 显得余量偏小。",
+        "topic": "预算分配",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-04",
+        "question": "快狸折合每月 10.00 元，和极连云每月 9.9 元轻量月付怎么比？",
+        "answer": "两者月均现金几乎分毫不差，但底层规则截然不同。极连云 9.9 元按月续费、每月 60GB，不想用了次月就能立刻停付，且同时提供 Trojan 与 VLESS 双协议；快狸则要一次性预付整年 120 元，保守流量只有极连云的一半且仅有 VLESS 协议。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-05",
+        "question": "如果在结账页面验证到优惠码 kl888 真的减价了，怎么快速重算性价比？",
+        "answer": "拿到实际应付金额后，第一步依然是用实付总价除以 360GB（保守下限），而不是除以 600GB；第二步把算出的真实单价和光年梯 0.1483 元、梯子云 0.1236 元或速界 0.1071 元横向对比。只有实付总价显著压低且保底单价具备优势，才值得改写预算。",
+        "topic": "优惠核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-06",
+        "question": "快狸单档没有提供月付升级路径，下半年流量突然翻倍怎么办？",
+        "answer": "面对这种缺乏进阶档位的单品牌结构，最直接的办法不是强行再买一份快狸年付，而是保留原有快狸作为轻量保底，同时另选一家支持灵活月付的服务商（如 18 元 110GB 或 20 元 120GB），高峰月份按需续订一个月付，淡季停用即可控制总成本。",
+        "topic": "灵活扩充",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-07",
+        "question": "快狸的 30~50GB/月弹性说明里，能不能理解为这个月省下的 20GB 留到下月？",
+        "answer": "不能这样理解。归档的流量模式明确标记为按月重置，意思是每个月度账期刷新后可用额度都会重新归位，当期没用完的流量并不会结转累加。区间表达通常与服务商不同时期或子规格描述有关，并非允许用户自由跨月挪用的弹性总池。",
+        "topic": "计费规则",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-08",
+        "question": "为什么说灵动云 99 元年付和快狸 120 元年付虽然都是轻量档却不能混为一谈？",
+        "answer": "灵动云 99 元是全年共用 70GB 的单一总池，全年总量只有 70GB 但可在单月内集中支取；快狸 120 元是每月重置 30GB 到 50GB，全年累计至少 360GB，总量是灵动云的五倍多，但单月上限被锁紧。二者一个是集中用、一个是细水长流。",
+        "topic": "模式差异",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-09",
+        "question": "在二十家归档品牌里，还有其他像快狸这样只卖一个套餐的品牌吗？",
+        "answer": "没有。其余十九家品牌最少也归档了两档套餐（如云界线、可信云、边缘节点和速界均为一月付配一年付的双档结构），像快狸这样仅有一个年付且无月付无买断包的情况属于全站孤例，因此在做风险评估时更应注意资金锁定带来的约束。",
+        "topic": "名录对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      },
+      {
+        "id": "faq-art-065-10",
+        "question": "购买快狸前怎样确认自己访问的是 2026-12 归档对应的正确注册入口？",
+        "answer": "打开注册页后检查地址栏末尾参数是否准确携带邀请码 e0cAmK7F，并留意套餐页标明的结算金额与流量说明是否与 120 元年付档吻合。因为缺少月付试水缓冲，付款前多花一分钟核对计费周期和协议兼容性，能有效避免选错规格造成损失。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-kuaili-overview",
+        "sourceTitle": "快狸单一档年付解析：30~50GB/月弹性区间的保守下限核算方法",
+        "sourceUrl": "/articles/brand-ledger-kuaili-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-066",
+    "slug": "brand-ledger-sujie-overview",
+    "title": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+    "h1": "速界两档账本解析：90 元年付的成本落差逻辑",
+    "description": "逐行核算速界 2026-12 归档的双档纯原价资费，拆解极速版 150GB 月付与 90 元年付 70GB/月之间高达百分之三十五的单价剪刀差，并给出 sujie888 与同级年付横评。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "速界套餐解析",
+    "secondaryKeywords": [
+      "速界90元年付",
+      "速界极速版150GB",
+      "速界优惠码sujie888",
+      "低单价年付横评"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "在扩展名录中，速界只摆出两档最直白的按月重置选项，却靠 90 元给到全年 840GB 把原价单吉字节成本压到 0.1071 元。本文算清这组巨大差价的背后条件与取舍边界。",
+    "relatedBrands": [
+      "sujie",
+      "yinxingren",
+      "tiziyun",
+      "dalaoyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "速界完整档案",
+        "href": "/brands/sujie/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "sujie-price-cliff",
+        "heading": "两档原价账本：月付与年付拉开显著剪刀差",
+        "answerFirst": "速界极速版 150GB 月付每吉字节 0.1667 元，而年付 70GB/月仅 0.1071 元，单位成本直接下调百分之三十五点七。",
+        "paragraphs": [
+          "不同于边缘节点那种月付年付几乎一条平线的温和设计，速界在两档纯原价之间拉出了一道陡峭的阶梯：极速版 150GB 月付定价 25 元，折合每吉字节 0.1667 元，放在全站入门月付组里处于居中位置；年付 70GB/月定价 90 元，月均仅 7.50 元，全年理论合计 840GB（70GB 乘 12），折算每吉字节低至 0.1071 元。",
+          "这一数字意味着什么？即使不调用任何折扣码，速界年付的单吉字节纯原价在二十家品牌的所有常规年付档位里也名列前茅，比梯子云 89 元 60GB/月（0.1236 元）低出约百分之十三点三，甚至比不少 96 元 60GB/月主力品牌还要更省。"
+        ],
+        "table": {
+          "caption": "速界 2026-12 归档双档纯原价资费表（优惠码 sujie888 不自动折算）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "极速版 150GB",
+              "月付 · 按月重计",
+              "25",
+              "150GB/月",
+              "0.1667 元/GB"
+            ],
+            [
+              "年付 70GB/月",
+              "年付 · 按月重计",
+              "90",
+              "月均 ¥7.50 · 70GB/月（年计 70×12=840GB）",
+              "0.1071 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sujie-name-and-protocol",
+        "heading": "读懂“极速版”命名边界与 IEPL/IPLC 架构标签",
+        "answerFirst": "套餐名中的“极速”仅是商家自定义的规格名称，不构成速度或延迟高于年付档的客观证明，选型仍以归档参数为准。",
+        "paragraphs": [
+          "新手在浏览双重命名清单时，常被“极速版”三个字吸引，误以为花 25 元月付能享受到比 90 元年付更高等级的物理线路。实际上，品牌档案统一将速界归为 IEPL / IPLC 专线与单一 VLESS 协议，公开资料并未将两档套餐的底层出口速率拆开分级。",
+          "因此更理性的理解方式是把极速版 150GB 当作常规月付试用入口，把年付 70GB/月当作高效率日常主力。使用端方面，纯 VLESS 协议与 Clash Verge Rev、FlClash、v2rayN 新核心、v2rayNG 及小火箭都能顺利衔接，无需额外配置旧版协议插件。"
+        ]
+      },
+      {
+        "id": "sujie-threshold-calc",
+        "heading": "用算式校验：90 元年付到底适合哪种流量曲线？",
+        "answerFirst": "连续买四个月极速版月付支出已达 100 元，超出整年年付 90 元；但单月需求超过 70GB 的读者仍受限于月度封顶。",
+        "paragraphs": [
+          "从总支出节点切入，速界两档的交叉点来得很早：只需买满四个月的极速版（合计 100 元，累计 600GB），花出去的现金就超过了直接买一年年付（90 元，全年累计 840GB）。如果你属于全年在线、每月消费稳定落在 40GB 到 70GB 的上班族或学生，年付 90 元能把月预算稳稳锁在 7.50 元。",
+          "反之，如果你平时两个月不用，一到暑期集中爆发就要消耗 140GB，那年付每月 70GB 的重置上限反倒成了枷锁——省下的单价买不到你急需的跨月搬挪权。此时按需采购单月 25 元的 150GB 反而更干净。"
+        ],
+        "bullets": [
+          "月均稳定 35GB 至 70GB：全年支出 90 元即可，单吉字节实耗成本控制在 0.11 至 0.21 元区间。",
+          "全年仅使用 1 至 3 个月且单月耗量大：选 25 元极速版按需启停，最高支出 75 元。",
+          "月耗长期高于 150GB：品牌缺乏更高阶月付，需结合其他大流量品牌另作安排。"
+        ]
+      },
+      {
+        "id": "sujie-peer-compare",
+        "heading": "横向对比：速界 90 元对比隐形人、梯子云与大佬云",
+        "answerFirst": "纯原价下速界年付单价压过隐形人 109 元（0.1135 元/GB）和梯子云 89 元（0.1236 元/GB），但比 25 元 150GB 同价位品牌少了进阶档。",
+        "paragraphs": [
+          "将三款高性价比扩展名录年付排成对照：速界 90 元全年 840GB（0.1071 元/GB），隐形人 109 元全年 960GB（0.1135 元/GB），梯子云 89 元全年 720GB（0.1236 元/GB）。速界只比梯子云贵一元钱，一年却多出 120GB；若觉得 70GB/月够用，也没必要多付十九元去买隐形人的 80GB/月。",
+          "回到 25 元 150GB 月付赛道，大佬云进阶 150GB、可信云基础版 150GB 与飞V 月付 150GB 标价完全一致。大佬云往上还延伸出 300GB、600GB 与两档买断包，而速界止步于 150GB。关于优惠码 sujie888 与邀请码 kcoensXG，站内严格坚持纯原价基线，结账前可自填验证但不可提前按折扣估算。"
+        ]
+      }
+    ],
+    "conclusion": "速界凭两档极简菜单打出了一张清晰的低单价年付牌：只要月流量天花板不超过 70GB 且确定全年持续使用，90 元纯原价 840GB 的账面效率很难让人忽视。不过再划算的年付也值得先花 25 元买一个月极速版验证本地宽带兼容性，确认稳定顺手后再锁定整年预算，并顺手核验 sujie888 在结算页的真实回显。",
+    "faqs": [
+      {
+        "id": "faq-art-066-01",
+        "question": "速界年付 90 元按每月 70GB 算，假如实际上每月只消耗 50GB，真单价是多少？",
+        "answer": "全年实际使用 50GB 乘 12 共 600GB，用年付原价 90 元除以 600GB，真实落袋单价为 0.1500 元每吉字节。这个数字依然低于速界自己极速版月付满额使用时的 0.1667 元，也说明即便留下 20GB 月度缓冲余量，90 元年付在账面上仍具相当优势。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-02",
+        "question": "连续十二个月购买速界 25 元极速版月付，比直接年付贵了多少现金？",
+        "answer": "十二次 25 元月付总账单高达 300 元，而年付总价只有 90 元，全年现金差额达到整整 210 元。不过前者的理论全年总流量为 1800GB 且每月允许最高使用 150GB，而年付全年为 840GB 且每月限额 70GB，二者之间其实是拿容量换现金节约。",
+        "topic": "周期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-03",
+        "question": "只多花 1 元钱，速界 90 元年付相比梯子云 89 元年付多出了什么？",
+        "answer": "梯子云 89 元年付保活是每月重置 60GB、全年合计 720GB；速界 90 元年付则是每月重置 70GB、全年合计 840GB。仅凭这 1 元原价差额，速界每月多给 10GB、一年累计多出 120GB，增量部分的折算单价低到几乎可以忽略，性价比十分直观。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-04",
+        "question": "在速界先试一个月 25 元月付再转 90 元年付，首年综合成本还能打赢别家吗？",
+        "answer": "合计花费 ¥115 可覆盖十三个月使用期，总计理论流量为 150GB 加上 840GB 共 990GB，折合每吉字节约 ¥0.1162。即使把 ¥25 试水成本全部摊进第一年，综合单价仍然低于大多数原价 ¥96 60GB/月年付（¥0.1333 每吉字节），试错代价非常可控。",
+        "topic": "风险控制",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-05",
+        "question": "如果每月实际流量需要 85GB，能买速界年付 90 元再配别家小包吗？",
+        "answer": "假设你用速界年付扛下前 70GB，剩下每月 15GB 缺口如果靠一次性不限时小包填补（按常见约 1.3 元每吉字节估算），每月就要额外消耗近 20 元，一年下来多花超过 230 元，总支出远超直接买 18 元 110GB 或 20 元 120GB 月付主力档。",
+        "topic": "组合算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-06",
+        "question": "速界年付每月给 70GB，平摊到每天大概能撑住哪些办公和学习任务？",
+        "answer": "按每月三十天计算，70GB 相当于每天约 2.33GB。这足够应付一整天的技术文档查阅、源码拉取、即时办公消息同步以及偶尔观看一两段中等清晰度英文教学视频，只要避开长期在后台挂着云盘同步或连续拉取大型游戏更新包，额度一般很宽裕。",
+        "topic": "用量规划",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-07",
+        "question": "对比环球梯八折参考价 76.8 元学生套餐，速界 90 元年付还有亮点吗？",
+        "answer": "环球梯学生套餐原价 96 元、折后参考价 76.8 元（不可再叠用 HQ66），每月重置 60GB、全年 720GB，每吉字节折后 0.1067 元；速界纯原价 90 元全年 840GB，每吉字节 0.1071 元。两者的单位成本几乎贴平，速界多出 13.2 元总价换回了全年多 120GB 额度。",
+        "topic": "跨牌比较",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-08",
+        "question": "因为速界没有不限时流量包，低频出差人群还能考虑它吗？",
+        "answer": "低频人群如果是每次集中出差一周且一年只有两三次，建议直接按需单购 ¥25 极速版 150GB 月付，三次总价 ¥75 还比年付省下 ¥15 预算空间。如果全年断断续续随时都需要紧急备用但每次只用几吉字节，则还是更推荐寻找其他品牌的买断小包。",
+        "topic": "场景选型",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-09",
+        "question": "看名称后缀带着 888 的优惠码 sujie888，能否按八八折预算去算速界年付？",
+        "answer": "不建议提前打折记账。公开数字后缀往往只代表活动代号，并不保证在每个时段和每个档位都能乘以 0.88。为了确保预算不穿仓，前期横向比较务必严格锁定 25 元与 90 元纯原价，真正下单时再手动输入 sujie888 核实页面回显的实时金额。",
+        "topic": "预算纪律",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      },
+      {
+        "id": "faq-art-066-10",
+        "question": "核验速界归档注册地址时，邀请码 kcoensXG 应当怎样核对？",
+        "answer": "点击档案提供的原始入口后，可顺手查看浏览器地址栏末尾的 code 字段是否为前六位小写、末尾大写 XG 的 kcoensXG。注意把邀请码与结账优惠码 sujie888 区分开：前者负责匹配 2026-12 归档来源且不会自动减价，后者仅在购物车结算框里手动填入测试。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-sujie-overview",
+        "sourceTitle": "速界双档套餐核算：90 元年付 70GB/月为何处于低单价区间",
+        "sourceUrl": "/articles/brand-ledger-sujie-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-067",
+    "slug": "brand-ledger-tiziyun-overview",
+    "title": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+    "h1": "梯子云四档全周期账本：保活年付与低门槛买断",
+    "description": "拆解梯子云 2026-12 归档的四档纯原价全形态菜单，分析两档月付偏高单价与 89 元年付保活（60GB/月）之间的反差，以及 169 元 120GB 不限时包在应急储备中的位置。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "梯子云套餐解析",
+    "secondaryKeywords": [
+      "梯子云89元年付保活",
+      "梯子云120GB不限时",
+      "全周期四档对比",
+      "梯子云邀请码Sp0UiVhB"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "梯子云在扩展名录里少见地配齐了月付双阶、低价保活年付和中等买断包，四档价签呈现出明显的两极倾向。弄清每档适合的停留时间，才不会在月付高单价里白交学费。",
+    "relatedBrands": [
+      "tiziyun",
+      "langwang",
+      "guangnianti",
+      "feiv"
+    ],
+    "relatedLinks": [
+      {
+        "label": "梯子云完整档案",
+        "href": "/brands/tiziyun/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tiziyun-full-table",
+        "heading": "四档原价台账：月付走高而年付压破九十元",
+        "answerFirst": "梯子云月付 125GB 与 350GB 单价分别为 0.2000 元和 0.1714 元，而年付保活 89 元 60GB/月则压至 0.1236 元。",
+        "paragraphs": [
+          "把梯子云的四档归档全部铺开，最先跳出来的特征是产品线非常完整：覆盖了轻度月付、中阶月付、按月重置年付和一次性不限时四种常见用法。具体看数字，月付 125GB 定价 25 元（每吉字节 0.2000 元），中阶 350GB 定价 60 元（每吉字节 0.1714 元），放在扩展名录月付阵营中都属于偏保守的报价。",
+          "但视线一旦落到年付保活档，价格风格骤然切换：89 元包整年、月均约 7.42 元，每月重置 60GB（全年理论合计 720GB），折合每吉字节 0.1236 元，比众多 96 元主流年付低出 7 元。此外 120GB 一次性不限时流量包标价 169 元（每吉字节 1.4083 元，绝不除以十二），总价门槛在四家提供 120–180GB 买断包的扩展品牌里最低。"
+        ],
+        "table": {
+          "caption": "梯子云 2026-12 归档四档纯原价资费表（无公开优惠码）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 125GB",
+              "月付 · 按月重计",
+              "25",
+              "125GB/月",
+              "0.2000 元/GB"
+            ],
+            [
+              "中阶 350GB",
+              "月付 · 按月重计",
+              "60",
+              "350GB/月",
+              "0.1714 元/GB"
+            ],
+            [
+              "年付保活 60GB/月",
+              "年付 · 按月重计",
+              "89",
+              "月均 ¥7.42 · 60GB/月（年计 60×12=720GB）",
+              "0.1236 元/GB"
+            ],
+            [
+              "一次性不限时流量包 120GB",
+              "一次性买断 · 不清零",
+              "169",
+              "总计 120GB（不除以12）",
+              "1.4083 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "tiziyun-triangle-role",
+        "heading": "把四档拆成三种角色：试水、保活与冷备",
+        "answerFirst": "在梯子云内部，25 元月付更适合充当一次性验线工具，长期主力预算则应优先集中在 89 元年付保活档。",
+        "paragraphs": [
+          "假设一名读者看中了梯子云 89 元年付保活，却担心直接掏年费有风险，这时候 25 元的 125GB 月付就承担了“短期验货”的功能——跑满三十天没问题就立即切回年付，避免长期按 0.2000 元每吉字节的较高月付单价续费。中阶 60 元 350GB 则面向偶尔有大文件传输需求的过渡月份。",
+          "至于 169 元 120GB 买断包，它的设计逻辑完全不是为了拼每吉字节单价，而是让需要“长期留一份不清零节点备胎”的人，在 200 元以内就能一次性买齐 120GB 安全垫。相比之下，灵动云 150GB 要 199 元，暮光加速 150GB 要 219 元，隐形人 160GB 要 229 元，浪网 180GB 要 239 元。"
+        ]
+      },
+      {
+        "id": "tiziyun-89-vs-169",
+        "heading": "同牌内耗算账：89 元保活年付和 169 元买断包谁更值？",
+        "answerFirst": "169 元买断包的总支出接近两份 89 元年付之和（178 元），只有在单年耗量低于 60GB 且计划跨两三年使用时才占优。",
+        "paragraphs": [
+          "很多人挑备用方案时容易陷入“不清零肯定更划算”的直觉陷阱。拿出计算器敲一遍就能清醒：花 169 元买梯子云 120GB 买断包，只比买整整两年的 89 元保活年付（合计 178 元）便宜 9 元；可如果选择连续两年年付保活，两年累计能获得的按月重置总流量高达 1440GB，是买断包的整整十二倍！",
+          "那买断包究竟有没有存在价值？当然有。如果你一年只动用十来个吉字节甚至整整半年忘掉它的存在，两三年后买断包里的 100GB 依然安静待在账户里随时可用；而年付保活即便第一年一兆未用，到期也必须再掏 89 元续期。"
+        ],
+        "bullets": [
+          "单年总需求稳定在 20GB 以上且按月均匀分布：89 元年付保活性价比全面领先。",
+          "单年总需求不足 15GB、纯粹防主线突发故障：169 元买断包省心免年审。",
+          "注意梯子云标注无公开优惠码与邀请码 Sp0UiVhB，所有演算均按纯原价落账。"
+        ]
+      },
+      {
+        "id": "tiziyun-peer-matrix",
+        "heading": "横向比对：中阶月付与买断包在扩展阵营的位置",
+        "answerFirst": "中阶 60 元 350GB 面对飞V 50 元 380GB 或隐形人 48 元 360GB 时单价偏贵；优势主要集中在 89 元年付保活与 169 元低总价买断。",
+        "paragraphs": [
+          "在中阶大月付这一格，梯子云 60 元给 350GB（0.1714 元/GB）明显缺乏攻击性：榴莲云 60 元给到 420GB（0.1429 元/GB），隐形人 48 元就有 360GB（0.1333 元/GB），飞V 50 元甚至能给到 380GB（0.1316 元/GB）。因此若你的刚性需求是每月三百多吉字节，梯子云并不是最省钱的选择。",
+          "可把目光移到年付和买断两端，梯子云又重新回到牌桌：89 元 60GB/月在同价位直接压过光年梯 89 元 50GB/月；169 元 120GB 买断包的总价门槛也比同组对手低二十到七十元。架构上它列出 IEPL / IPLC 专线与单一 VLESS 协议，主流现代客户端均可直接导入。"
+        ]
+      }
+    ],
+    "conclusion": "梯子云最值得纳入备选清单的并不是两档偏贵的月付，而是 89 元年付保活（60GB/月）与 169 元 120GB 不限时买断包这两张牌。如果你倾向于长期稳健保活且不想记优惠码，梯子云清晰的纯原价结构加上 114 元“首月 25 元验线转 89 元年付”路径，足以帮你把试错与长驻成本同时锁在低位。",
+    "faqs": [
+      {
+        "id": "faq-art-067-01",
+        "question": "把梯子云月付 125GB 升级到中阶 350GB，多出的 225GB 边际单价是多少？",
+        "answer": "从 25 元跃升到 60 元需要多掏 35 元，对应流量增加 225GB，算下来边际成本约为 0.1556 元每吉字节。这个数字比基础月付的 0.2000 元低了不少，意味着只要每月实际需求稳定突破 200GB，单开中阶 350GB 仍比连买两份 125GB 月付省钱。",
+        "topic": "边际算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-02",
+        "question": "梯子云 89 元年付保活对比主流 96 元 60GB/月年付，一年具体省了什么？",
+        "answer": "两者的流量规格完全一样，都是每月重置 60GB、全年累计 720GB；差别在于纯原价门槛：梯子云 89 元比主流 96 元直降 7 元，折合每月少花约 0.58 元，单吉字节原价也从 0.1333 元降到了 0.1236 元，省去了到处找优惠码的精力。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-03",
+        "question": "同样用 169 元买梯子云 120GB 买断包，假如每月用 10GB 能撑多久？",
+        "answer": "假设你的平均消耗严格稳定在每月 10GB 且不出现高倍率节点损耗，120GB 总额恰好可以支撑十二个月，折合月均花费约 14.08 元。但按这个节奏算下来，显然直接买 89 元 60GB/月年付保活要划算得多，一年就能省下整整 80 元。",
+        "topic": "周期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-04",
+        "question": "用 25 元买梯子云月付测一个月，接着转 89 元年付保活，总花销怎么算？",
+        "answer": "首年十三个月总支出为 25 元加 89 元共 114 元，前一个月有 125GB 充足测试额度，后十二个月合计 720GB 重置流量，累计理论可用 845GB，折合每吉字节约 0.1349 元。用这笔小额前菜换来一整年安心续费，比盲目直上年付稳健得多。",
+        "topic": "风险控制",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-05",
+        "question": "梯子云 120GB 买断包（169 元）与环球随行包 80GB（原价 99 元）怎么取舍？",
+        "answer": "如果预算卡在百元以内且应急需求不大，环球随行包 80GB 原价只需 99 元（站内八折参考价为 79.2 元，不可再叠用 HQ66），资金占用更轻；而梯子云 169 元给到 120GB 总量，总价多出 70 元但多备了 40GB 容量，适合对备用余量有较高要求的人。",
+        "topic": "跨牌比较",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-06",
+        "question": "每个月流量稳定落在 140GB 上下，买梯子云哪一档最不容易多花冤枉钱？",
+        "answer": "140GB 刚好越过了基础月付 125GB 的边界，如果硬留在梯子云里就得升到 60 元的中阶 350GB，实耗单价会涨到约 0.4286 元每吉字节。遇到这种卡档情况，建议把视线移向 150GB 月付 22 元至 25 元的同行品牌，每月能立省三十五元以上。",
+        "topic": "选档策略",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-07",
+        "question": "买下梯子云 169 元买断包平时几乎不用，怎样避免软件在后台偷偷扣完流量？",
+        "answer": "建议把该备用订阅在客户端里单独建立配置档案，平时保持断开并只留作手动切换入口，不要放进会自动测速的聚合组里。此外在启用应急切换时，顺手关闭网盘自动备份与系统应用自动更新，就能守住这 120GB 应急储备的真实可用寿命。",
+        "topic": "备用维护",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-08",
+        "question": "为什么梯子云中阶 350GB 卖 60 元，比大佬云 300GB（43 元）高出一截？",
+        "answer": "两者同为原价按月重置方案，大佬云 300GB 每吉字节 0.1433 元，梯子云 350GB 则是 0.1714 元，多花 17 元只多买到 50GB，折合每新增 1GB 要 0.3400 元。各家服务商定价独立，若不追求在同一家账户内打包保活年付，大月付可优先横向比价。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-09",
+        "question": "梯子云没有公开优惠码，会不会导致后期续费突然比有码品牌贵很多？",
+        "answer": "恰恰相反，不少有优惠码的品牌仅在首单或限时活动中生效，到了第二年续费往往仍需按原价付款。梯子云 89 元年付保活本身就是纯原价入账，不需要猜折扣规则，续费预算的透明度更高，当然每次续期前仍要以官方实时账单页为准。",
+        "topic": "预算纪律",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      },
+      {
+        "id": "faq-art-067-10",
+        "question": "核对梯子云归档注册链接时，邀请码 Sp0UiVhB 里容易看错哪个字符？",
+        "answer": "邀请码 Sp0UiVhB 中的第三位是阿拉伯数字零而不是大写字母 O，并且同时混杂大写 S、U、V、B 与小写 p、i、h。直接通过本站档案的原始归档入口访问可免去手打出错的风险，进入套餐页后再逐项比对四档金额是否分别为 25、60、89 与 169 元。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-tiziyun-overview",
+        "sourceTitle": "梯子云 4 档全周期套餐分析：月付、89 元年付保活与 120GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-tiziyun-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-068",
+    "slug": "brand-ledger-langwang-overview",
+    "title": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+    "h1": "浪网四档定价解析：双协议多线定位与买断包亮点",
+    "description": "逐行核算浪网 2026-12 归档四档纯原价资费，拆解 BGP 多线加 VLESS 与 Trojan 双协议配置，对比月付年付偏高定价与反常划算的 239 元 180GB 不限时流量包。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "浪网套餐解析",
+    "secondaryKeywords": [
+      "浪网80GB年付",
+      "浪网180GB不限时",
+      "BGP多线双协议",
+      "浪网邀请码eX0eW9FH"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "浪网是扩展名录里少见的 BGP 多线出口叠加双协议服务商。有趣的是，它的常规月付和年付都比邻居贵出几元，反倒是 239 元 180GB 不限时包悄悄打出了同组最低单价。",
+    "relatedBrands": [
+      "langwang",
+      "yinxingren",
+      "tiziyun",
+      "lingdongyun"
+    ],
+    "relatedLinks": [
+      {
+        "label": "浪网完整档案",
+        "href": "/brands/langwang/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "langwang-ledger-table",
+        "heading": "四档原价明细：周期档微溢价与买断包反差",
+        "answerFirst": "浪网三档周期方案原价分别为 0.2000、0.1750 和 0.1240 元每吉字节，而 239 元 180GB 买断包单价低至 1.3278 元。",
+        "paragraphs": [
+          "把浪网的资费表横向摆在排名 11 到 20 的邻居之间，你会发现它的常规周期定价整体向上抬高了一小格：月付 150GB 定价 30 元（每吉字节 0.2000 元），进阶 400GB 定价 70 元（每吉字节 0.1750 元），年付标准 80GB/月定价 119 元，月均约 9.92 元，全年理论合计 960GB（80GB 乘 12），折合每吉字节 0.1240 元。",
+          "但真正让人意外的反差落在第四档——一次性不限时流量包 180GB 标价 239 元（绝不按十二个月拆算），折算每吉字节仅 1.3278 元。在扩展名录所有带买断包的品牌里，浪网这档几乎追平灵动云的 1.3267 元，明显优于隐形人（1.4313 元）、飞V（1.4538 元）与暮光加速（1.4600 元）。"
+        ],
+        "table": {
+          "caption": "浪网 2026-12 归档四档纯原价资费表（无公开优惠码）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 150GB",
+              "月付 · 按月重计",
+              "30",
+              "150GB/月",
+              "0.2000 元/GB"
+            ],
+            [
+              "进阶 400GB",
+              "月付 · 按月重计",
+              "70",
+              "400GB/月",
+              "0.1750 元/GB"
+            ],
+            [
+              "年付标准 80GB/月",
+              "年付 · 按月重计",
+              "119",
+              "月均 ¥9.92 · 80GB/月（年计 80×12=960GB）",
+              "0.1240 元/GB"
+            ],
+            [
+              "一次性不限时流量包 180GB",
+              "一次性买断 · 不清零",
+              "239",
+              "总计 180GB（不除以12）",
+              "1.3278 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "langwang-bgp-dual",
+        "heading": "BGP 多线 / 专线出口叠加双协议的真实受众",
+        "answerFirst": "二十家品牌里仅浪网同时标注 BGP 多线 / 专线出口与 VLESS 加 Trojan 双协议，面向复杂网络与多代客户端共存环境。",
+        "paragraphs": [
+          "先厘清线路字段边界：BGP 多线 / 专线出口是一种接入架构标签，说明入口侧强调跨运营商路由适配思路，但并不等于任何单一省份电信、联通或移动宽带在晚高峰的实测保证。读者依然需要通过单月实测验证本地体验。",
+          "再看双协议价值：除了极连云与灵动云之外，浪网是第三家保留 Trojan 节点的归档服务商。如果你的手头同时存在只支持老式 Trojan 的路由器脚本或苹果端存量软件，以及采用最新 Mihomo、Xray 内核的电脑，同一个浪网订阅能减少不少迁移和折腾步骤。"
+        ]
+      },
+      {
+        "id": "langwang-premium-math",
+        "heading": "差价值不值：十元溢价换来的容量与协议空间",
+        "answerFirst": "同样是每月重置 80GB 的 960GB 年付，浪网比隐形人贵十元一年；但月付 30 元档对比同价位品牌并未给出额外流量。",
+        "paragraphs": [
+          "用精确算式审视这份溢价：在 80GB/月年付档，隐形人标价 109 元（每吉字节 0.1135 元），浪网标价 119 元（每吉字节 0.1240 元），差额正好 10 元全年，平摊到每个月仅约 0.83 元。如果双协议兼容性恰好能帮你的旧设备免买第二份订阅，这每年十元的溢价是完全容易回本的。",
+          "反观 30 元月付 150GB 就显得有些吃亏：同样花 25 元就能在大佬云、速界、飞V 和可信云拿到 150GB，浪网相当于每月多收 5 元、一年多收 60 元。至于进阶 70 元 400GB，面对飞V 50 元 380GB 时单价差更是扩大到了 0.0434 元每吉字节。"
+        ],
+        "bullets": [
+          "旧设备依赖 Trojan 且需要大容量应急包：239 元 180GB 不限时包是浪网最能打的牌。",
+          "全年稳定轻中度多端使用：119 元年付标准 80GB/月折合不到十元每月，预算清晰。",
+          "纯追求月付性价比且设备全是新版：建议直接对比飞V、隐形人或速界同容量档位。"
+        ]
+      },
+      {
+        "id": "langwang-peer-roundup",
+        "heading": "三家双协议品牌横评：极连云、灵动云与浪网",
+        "answerFirst": "极连云门槛最低（9.9 元月付），灵动云最均衡且买断单价最低一档，浪网则胜在拥有最大的 80GB/月年付与 180GB 买断容量。",
+        "paragraphs": [
+          "把全站仅有的三家 VLESS 加 Trojan 双协议服务商放在一张心里地图上，各自站位非常明晰：排第 8 位的极连云纯走月付路线（9.9 元 60GB 至 30.5 元 200GB），没有任何年付和买断包；排第 11 位的灵动云给出 99 元全年共用 70GB 和 199 元 150GB 买断包。",
+          "浪网则把双协议的容量上限推得更宽：月付最高 400GB、年付月重最高 80GB/月（全年 960GB）、买断包最高 180GB。虽然没有公开优惠码，但如果你刚好需要双协议且嫌前两家的上限不够用，浪网补上了这个空缺。"
+        ]
+      }
+    ],
+    "conclusion": "浪网不是一家在月付价格战里抢风头的品牌，它用 BGP 多线出口标注加上 VLESS 与 Trojan 双协议守住了特定兼容人群，并在 119 元 80GB/月年付和 239 元 180GB 不限时买断包两档保持了扎实竞争力。若你的设备生态需要双协议且用量偏高，建议先花 30 元试水一个月确认节点匹配度，再转向年付或大容量买断包。",
+    "faqs": [
+      {
+        "id": "faq-art-068-01",
+        "question": "把浪网进阶 400GB 换成两份 150GB 月付，算下来到底谁更合适？",
+        "answer": "两份 150GB 月付花费 60 元共得 300GB，每吉字节 0.2000 元；而一份进阶 400GB 花费 70 元共得 400GB，相当于多掏 10 元买到了整整 100GB 额外流量，边际成本只要 0.1000 元每吉字节。所以只要月用量突破 300GB，单开进阶档划算得多。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-02",
+        "question": "连续买四个月的浪网 30 元月付，和直接买 119 元年付标准档差多少钱？",
+        "answer": "四次 30 元月付总价正好 120 元，仅比一整年 119 元年付多出 1 元，总流量合计 600GB；而年付标准全年理论可达 960GB 且覆盖整整十二个月。对于单月耗量不超过 80GB 的长驻读者，用满四个月之后年付就已经稳稳胜出。",
+        "topic": "盈亏平衡",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-03",
+        "question": "同样是买断包，浪网 239 元 180GB 和梯子云 169 元 120GB 的增量值不值？",
+        "answer": "多花 70 元可以把买断总量从 120GB 推高到 180GB，新增 60GB 的边际价格约 1.1667 元每吉字节，低于两档各自的平均单价。再加上浪网还多出 Trojan 协议兼容，只要你确实用得到这多出来的 60GB 或双协议支持，这笔差价算得过去。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-04",
+        "question": "如果每月实际只耗 65GB，买浪网 119 元年付的真实单价是多少？",
+        "answer": "全年实际使用量变为 65GB 乘 12 共 780GB，用原价 119 元除以 780GB 得出真实单价约 0.1526 元每吉字节。这个单价虽然高于满额使用的 0.1240 元，却依然远低于浪网自己 30 元月付 150GB 档位的 0.2000 元，仍具备合理缓冲余地。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-05",
+        "question": "在三家双协议品牌里，想把 200GB 月度需求配齐该怎么比较浪网和极连云？",
+        "answer": "极连云进阶 200GB 月付标价 30.5 元（每吉字节 0.1525 元），浪网 150GB 月付已经要 30 元，若想在浪网里满足 200GB 就只能跳升到 70 元 400GB。因此单从双协议 200GB 月度需求看，极连云每月能立省 39.5 元，账面优势极其明显。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-06",
+        "question": "浪网 119 元年付每月给 80GB，和全年共用 70GB 的灵动云比差多少？",
+        "answer": "灵动云 99 元是全年一共 70GB，胜在能在单月集中花光；浪网 119 元只贵了 20 元，但按月重置全年理论总量为 960GB，是灵动云的十三倍多。如果你不是那种一年只爆发一次的极端低频用户，多掏 20 元换每月 80GB 宽裕得多。",
+        "topic": "模式差异",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-07",
+        "question": "浪网同时提供 VLESS 和 Trojan，是不是可以把两者加在一起获得双倍流量？",
+        "answer": "不可以。双协议指的是同一个账户订阅下提供两种协议接入方式，方便不同设备与软件选择兼容节点，无论走哪一种协议，消耗的流量都会统一从你购买的套餐额度池里扣减。选购时仍应按单份套餐的标称流量来规划日常用量。",
+        "topic": "协议常识",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-08",
+        "question": "想用浪网 239 元买断包抗两年低频出差，算下来年均预算合理吗？",
+        "answer": "如果两年刚好用尽 180GB，年均成本为 119.5 元，恰好与买一次浪网 119 元年付标准档（119 元）几乎相等。不同的是买断包不设单年清零限制且随时能撑过突发大流量周；若确定每年至少需要稳定在线 60GB 以上，年付标准仍更划算。",
+        "topic": "跨期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-09",
+        "question": "为什么本站不把浪网的 239 元买断包折算成每月 19.92 元去和月付比？",
+        "answer": "因为一次性不限时流量包没有十二个月的固定有效期，强行除以十二既会误导读者以为每个月都有 180GB 可用，也会掩盖它单吉字节高达 1.3278 元的真实价格属性。正确的做法是只按总价除以总吉字节，与同类买断包横向对齐。",
+        "topic": "核算规范",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      },
+      {
+        "id": "faq-art-068-10",
+        "question": "打开浪网归档入口后，核对哪些信息能避免看混或买错？",
+        "answer": "首先确认地址栏中的专属邀请码为 eX0eW9FH（注意大小写字母及数字 0），其次确认结算页面四档原价分别为 30、70、119 和 239 元。由于浪网当前没有公开优惠码，无需额外到处搜索折扣口令，直接按纯原价核算即可。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-langwang-overview",
+        "sourceTitle": "浪网 4 档套餐拆解：BGP 多线与双协议组合下的 80GB/月年付档",
+        "sourceUrl": "/articles/brand-ledger-langwang-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-069",
+    "slug": "brand-ledger-feiv-overview",
+    "title": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+    "h1": "飞V四档账本解析：无年付设计与中段价格倒挂",
+    "description": "逐行核算飞V 2026-12 归档的四档纯原价方案，揭示 380GB 进阶档单价低于 800GB 高端档的倒挂现象，并剖析缺少按年重置套餐与 189 元 130GB 买断包的实际用法。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "飞V套餐解析",
+    "secondaryKeywords": [
+      "飞V进阶380GB",
+      "飞V高端800GB倒挂",
+      "飞V130GB不限时",
+      "飞V邀请码gpjPGyNB"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "飞V是排名 11 到 20 区间里唯一没有归档年付套餐的品牌，转而把重心押在三档大跨度月付和一份 130GB 买断包上。更有意思的是，它的中段进阶档每吉字节单价竟然比顶配还便宜。",
+    "relatedBrands": [
+      "feiv",
+      "yinxingren",
+      "muguangjiasu",
+      "sujie"
+    ],
+    "relatedLinks": [
+      {
+        "label": "飞V完整档案",
+        "href": "/brands/feiv/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "feiv-ledger-table",
+        "heading": "四档原价总览：全靠月付与买断包撑起菜单",
+        "answerFirst": "飞V进阶 380GB 每吉字节 0.1316 元为全品牌最低，反而低于高端 800GB 的 0.1375 元，呈现罕见的中段单价倒挂。",
+        "paragraphs": [
+          "大多数读者习惯了“买得越多、单价越低”的线性预期，飞V却打破了这个惯性。四档纯原价排开：月付 150GB 定价 25 元（0.1667 元每吉字节）；进阶 380GB 定价 50 元（0.1316 元每吉字节）；高端 800GB 定价 110 元（0.1375 元每吉字节）；一次性不限时流量包 130GB 定价 189 元（1.4538 元每吉字节，绝不除以十二）。",
+          "把 380GB 和 800GB 拿出来做一道小学除法就会明白问题出在哪：价格从 50 元涨到 110 元是 2.2 倍，流量从 380GB 涨到 800GB 却只有 2.11 倍。正是这点细微比例差，让高端档的单价反向比进阶档贵出了 0.0059 元每吉字节。"
+        ],
+        "table": {
+          "caption": "飞V 2026-12 归档四档纯原价资费表（无公开优惠码 · 无年付档）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 150GB",
+              "月付 · 按月重计",
+              "25",
+              "150GB/月",
+              "0.1667 元/GB"
+            ],
+            [
+              "进阶 380GB",
+              "月付 · 按月重计",
+              "50",
+              "380GB/月",
+              "0.1316 元/GB"
+            ],
+            [
+              "高端 800GB",
+              "月付 · 按月重计",
+              "110",
+              "800GB/月",
+              "0.1375 元/GB"
+            ],
+            [
+              "一次性不限时流量包 130GB",
+              "一次性买断 · 不清零",
+              "189",
+              "总计 130GB（不除以12）",
+              "1.4538 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "feiv-inversion-deep",
+        "heading": "拆解价格倒挂：两份 380GB 如何改写高端预算？",
+        "answerFirst": "如果每月实际需求落在 760GB 以内，买两份 380GB 只需 100 元，比单买高端 800GB 省下整整 10 元。",
+        "paragraphs": [
+          "假设你是重度开发或高清素材下载用户，每月消耗大概在 650GB 到 750GB 之间。如果盲目直接点高端 800GB，你要付 110 元；而用两份进阶 380GB 组合（合计 760GB），总花销只有 100 元，每个月白省 10 元、全年就是 120 元。当然前提是你不介意在客户端管理两条独立订阅或在后台分担账号。",
+          "那多付的 10 元换到的那 40GB 增量（从 760GB 到 800GB）到底划不划算？算一算边际价格：10 元除以 40GB 等于每吉字节 0.2500 元，几乎是进阶档单价的两倍。只有当单月用量铁定跨过 760GB 且厌烦双订阅切换时，110 元高端档才具备实际便利价值。"
+        ],
+        "bullets": [
+          "月耗低于 150GB：25 元月付即可，不占额外本金。",
+          "月耗 200GB 至 380GB：50 元进阶档是飞V整条菜单里的黄金甜点。",
+          "月耗 500GB 至 760GB：可权衡双份 380GB（100 元）与单份省心高端档（110 元）。"
+        ]
+      },
+      {
+        "id": "feiv-no-annual-implication",
+        "heading": "无年付结构带来的双面效应与 130GB 买断包定位",
+        "answerFirst": "取消年付杜绝了预付整年的资金锁定风险，但也意味着飞V缺少百元以内能全年在线的轻量保活方案。",
+        "paragraphs": [
+          "在整个二十家品牌档案里，只有极连云和飞V两家完全没有归档年付套餐。对偏向“用一个月算一个月、随时可以抽身”的灵活买家来说，没有年付反倒少了诱导锁定资金的焦虑，心理负担很轻。",
+          "但对月均只用二三十吉字节的轻度读者而言，飞V给出的唯一长驻替代品是 189 元 130GB 一次性不限时流量包。这笔首付比梯子云 89 元年付保活整整高出 100 元，单吉字节 1.4538 元在同类买断包里也属于偏高位置（仅略低于暮光加速 1.4600 元），更适合当低频应急备胎，不适合充当全年高频主线。"
+        ]
+      },
+      {
+        "id": "feiv-peer-matrix",
+        "heading": "横向对比：50 元 380GB 放在大流量梯队里有多能打？",
+        "answerFirst": "单看 300GB 到 400GB 月付区间，飞V 50 元 380GB 原价每吉字节 0.1316 元，领跑全部扩展名录同级对手。",
+        "paragraphs": [
+          "把扩展名录里的中高月付拉在一起对账：隐形人黄金 360GB 卖 48 元（0.1333 元/GB），暮光加速标准 300GB 卖 40 元（0.1333 元/GB），灵动云进阶 300GB 卖 50 元（0.1667 元/GB），梯子云中阶 350GB 卖 60 元（0.1714 元/GB），浪网进阶 400GB 卖 70 元（0.1750 元/GB）。飞V直接靠 50 元 380GB 把单价压到 0.1316 元，性价比十分醒目。",
+          "不过把视野再抬高到 600GB 到 800GB 区间，飞V高端 800GB（110 元，0.1375 元/GB）面对前排对手就没那么锐利了——大佬云御云 600GB 原价 73 元（0.1217 元/GB），环球梯尊享 600GB 原价仅 69 元（八折参考价 55.2 元，不可再叠用 HQ66）。线条架构上飞V标为 IEPL / BGP 专线加单一 VLESS 协议，导入现代客户端即可。"
+        ]
+      }
+    ],
+    "conclusion": "飞V的菜单结构极具辨识度：放弃年付换取纯粹的按月灵活度，同时用 50 元 380GB 的进阶档打出了扩展名录中段最具竞争力的纯原价单价。使用时务必绕开高端 800GB 的轻微单价倒挂陷阱，并认清 189 元 130GB 买断包只适合做跨年备胎；从 25 元月付起步体验后再按实际峰值升到 380GB，是最稳妥的使用路线。",
+    "faqs": [
+      {
+        "id": "faq-art-069-01",
+        "question": "每月实际耗量大约 300GB，飞V 50 元 380GB 和暮光加速 40 元 300GB 怎么选？",
+        "answer": "暮光加速 40 元正好卡在 300GB 上限，一旦月末多下载 10GB 就会断流；飞V 多掏 10 元多出 80GB 缓冲余量，折合每吉字节缓冲成本仅 0.1250 元。如果用量非常准时稳不超过 300GB，选暮光省 10 元；经常在 300GB 上下波动，飞V 更从容。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-02",
+        "question": "在飞V里如果买三份 25 元月付（450GB）和一份 50 元进阶档（380GB）比呢？",
+        "answer": "三份 25 元总价 75 元，相比一份 50 元多花 25 元只多得 70GB，边际单价高达 0.3571 元每吉字节，远远贵于进阶档自身的 0.1316 元。哪怕真需要 450GB，买一份 380GB 加一份 150GB（合计 75 元得 530GB）也比买三份 150GB 划算得多。",
+        "topic": "组合算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-03",
+        "question": "飞V的 130GB 买断包标价 189 元，相比大佬云 160GB（199 元）差在哪？",
+        "answer": "飞V 少花了 10 元总价，却少了整整 30GB 容量，折算每吉字节 1.4538 元；而大佬云悠云长享包 199 元给到 160GB，每吉字节仅 1.2438 元，多出来的 30GB 边际单价低至 0.3333 元每吉字节。除非总预算严卡 190 元以内，否则大佬云容量效率更高。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-04",
+        "question": "如果全年只集中用四个月的飞V进阶 380GB，总花费比买别家全年大包如何？",
+        "answer": "四个月 50 元合计支出 200 元，总计拿到 1520GB 高额度灵活流量，淡季八个月零支出；比起一年期一次性掏出几百元买用不完的大流量包，这种旺季按月开、淡季随时停的策略既减轻现金压力，也把全年实耗单价维持在约 0.13 元左右。",
+        "topic": "周期规划",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-05",
+        "question": "高端 800GB 月付标价 110 元，对比榴莲王 750GB（100 元）该选哪边？",
+        "answer": "榴莲王 750GB 标价 100 元、每吉字节 0.1333 元；飞V 高端 800GB 标价 110 元、每吉字节 0.1375 元，多付 10 元换 50GB 增量，边际成本正好 0.2000 元每吉字节。如果 750GB 足够应付月度峰值，榴莲王省下 10 元且单价略优。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-06",
+        "question": "飞V没有公开年付档，假如我想连续用满一年 150GB 月付总成本是多少？",
+        "answer": "连续十二个月支付 25 元月付，全年总成本高达 300 元，对应累计 1800GB 按月重置额度。对于每月真的要跑满 150GB 的人，这个总价是合理市场水位；但如果你其实每月只用 50GB，一年白花 300 元就不如转去其他品牌选 89 至 109 元年付。",
+        "topic": "长期算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-07",
+        "question": "飞V 50 元进阶 380GB 如果只用掉 250GB，真实落袋单价变成了多少？",
+        "answer": "50 元除以实际消耗 250GB，真实单价会从满额时的 0.1316 元上升至 0.2000 元每吉字节。这个数字刚好与很多 20 元 100GB 月付的满额单价持平，意味着只要月耗能达到 250GB 以上，飞V 进阶档哪怕留出 130GB 富余也算物有所值。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-08",
+        "question": "因为飞V缺少年付，它的 189 元 130GB 买断包能不能替代半年付来用？",
+        "answer": "假如你半年内就把 130GB 全部耗尽，折合月均花费约 31.50 元、每月约 21.7GB，真实单价依然停在 1.4538 元每吉字节。相比之下，直接按月买六次 25 元月付总价只要 150 元，却能拿到累计 900GB，所以买断包并不适合高频短期替代。",
+        "topic": "周期对比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-09",
+        "question": "飞V标注的 IEPL / BGP 专线与单 VLESS 协议，对多设备配置有门槛吗？",
+        "answer": "VLESS 已成为主流桌面与移动代理客户端的基础协议，只要设备上运行的是新版 Clash Verge Rev、FlClash、v2rayN、v2rayNG 或 Shadowrocket，导入过程通常非常顺畅。需要提前留意的是仍只认 Trojan 的老旧终端无法直接适配。",
+        "topic": "协议兼容",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      },
+      {
+        "id": "faq-art-069-10",
+        "question": "进入飞V注册入口前，如何确认金额与归档快照一致且没有漏填优惠码？",
+        "answer": "打开链接时核对尾部参数中的邀请码 gpjPGyNB 是否大小写完全一致，再检查页面四档价格是否对应 25、50、110 与 189 元。飞V在 2026-12 归档里属于无公开优惠码品牌，付款时不必四处找折扣口令，按原价核算即可避免踩坑。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-feiv-overview",
+        "sourceTitle": "飞V 4 档套餐核算：380GB 进阶档与 130GB 不限时包的预算位置",
+        "sourceUrl": "/articles/brand-ledger-feiv-overview/"
+      }
+    ]
+  },
+  {
+    "id": "art-070",
+    "slug": "brand-ledger-yinxingren-overview",
+    "title": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+    "h1": "隐形人四档账本：整除定价与 960GB 大容量年付",
+    "description": "完整核算隐形人 2026-12 归档四档纯原价资费，解析 24 元 144GB 与 48 元 360GB 的清爽比例，对比 109 元全年 960GB 年付和 229 元 160GB 买断包的实际定位。",
+    "category": "品牌档案解读",
+    "articleType": "pricing",
+    "primaryKeyword": "隐形人套餐解析",
+    "secondaryKeywords": [
+      "隐形人144GB月付",
+      "隐形人80GB年付",
+      "隐形人160GB不限时",
+      "隐形人邀请码eoNgb3g7"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "作为二十家归档名录的压轴品牌，隐形人的定价风格意外地规整：月付 1 元对应 6GB、翻倍后升到 1 元对应 7.5GB，同时还摆出全年 960GB 的按月重置大年付与 160GB 不限时包。",
+    "relatedBrands": [
+      "yinxingren",
+      "langwang",
+      "feiv",
+      "muguangjiasu"
+    ],
+    "relatedLinks": [
+      {
+        "label": "隐形人完整档案",
+        "href": "/brands/yinxingren/"
+      },
+      {
+        "label": "全站资费对照表",
+        "href": "/plans/"
+      },
+      {
+        "label": "综合对照排名",
+        "href": "/rankings/"
+      },
+      {
+        "label": "单吉字节测算工具",
+        "href": "/tools/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "yinxingren-ledger-table",
+        "heading": "四档原价明细：极易心算的整数倍月付与大年付",
+        "answerFirst": "隐形人月付 144GB 相当于每元买 6GB，黄金 360GB 提升至每元 7.5GB，年付轻量 109 元更是给到全年 960GB。",
+        "paragraphs": [
+          "把隐形人的两档月付拿在手里，立刻就能发现定价者的整除巧思：月付 144GB 定价 24 元，正好是 1 元换 6GB（单吉字节 0.1667 元）；价格翻倍到 48 元的黄金档，流量却放大到 2.5 倍即 360GB，相当于 1 元换 7.5GB（单吉字节 0.1333 元），省去了零碎小数点的心算负担。",
+          "长周期两档的区分同样干脆：年付轻量 80GB/月定价 109 元，月均约 9.08 元，全年理论合计 960GB（80GB 乘 12），折合每吉字节仅 0.1135 元；一次性不限时流量包 160GB 定价 229 元（绝不按十二个月拆算），单吉字节原价 1.4313 元，主要承担无到期日冷备角色。"
+        ],
+        "table": {
+          "caption": "隐形人 2026-12 归档四档纯原价资费表（无公开优惠码）",
+          "headers": [
+            "方案名称",
+            "周期与重置方式",
+            "原价(元)",
+            "流量口径",
+            "原价单GB成本"
+          ],
+          "rows": [
+            [
+              "月付 144GB",
+              "月付 · 按月重计",
+              "24",
+              "144GB/月",
+              "0.1667 元/GB"
+            ],
+            [
+              "黄金 360GB",
+              "月付 · 按月重计",
+              "48",
+              "360GB/月",
+              "0.1333 元/GB"
+            ],
+            [
+              "年付轻量 80GB/月",
+              "年付 · 按月重计",
+              "109",
+              "月均 ¥9.08 · 80GB/月（年计 80×12=960GB）",
+              "0.1135 元/GB"
+            ],
+            [
+              "一次性不限时流量包 160GB",
+              "一次性买断 · 不清零",
+              "229",
+              "总计 160GB（不除以12）",
+              "1.4313 元/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "yinxingren-960-annual",
+        "heading": "全年 960GB 的含金量：60GB 不够用、100GB 又浪费的中间解",
+        "answerFirst": "在扩展名录里，隐形人 109 元与浪网 119 元并列全年 960GB 榜首，但隐形人直接省下十元年费。",
+        "paragraphs": [
+          "常规百元级年付大多数都停留在每月重置 60GB（全年 720GB），不少通勤与居家混合办公的读者会遇到一种尴尬：每月真实消耗在 65GB 到 78GB 之间，60GB 年付经常在二十五号前后告急，可若被迫升级到 20 元至 25 元的 120GB 月付，全年账单又会飙升到 240 元至 300 元。",
+          "隐形人这档 109 元年付轻量（80GB/月，年计 960GB）正好卡进了这个缝隙：它只比 96 元主流年付贵出 13 元一年（每月多约 1.08 元），却让月度配额整整多出 20GB、全年多出 240GB，增量折合单价低至 0.0542 元每吉字节。"
+        ]
+      },
+      {
+        "id": "yinxingren-24-48-step",
+        "heading": "24 元到 48 元的跳升效率与买断包对比",
+        "answerFirst": "黄金 360GB 相比两份月付 144GB 同样花费 48 元却凭空多出 72GB，而 229 元买断包单价明显高于周期档位。",
+        "paragraphs": [
+          "算清月付双阶的差额非常直观：从 24 元升到 48 元，额外付出的 24 元换来了 216GB 新增流量，边际成本直接跌到每吉字节 0.1111 元，和暮光加速 20 元升 40 元的边际效率完全一致。这意味着一旦你的月度消耗摸过 180GB，直上黄金 360GB 就远比拆分购买两份 144GB 合理。",
+          "再看第四档 229 元 160GB 买断包：总价几乎相当于两份 109 元年付轻量之和（218 元），流量却只有 160GB，不到两年年付理论总量（1920GB）的十分之一。它唯一的护城河在于“不清零”，只适合每年耗量极低却希望账户里永久挂着大容量的特殊场景。"
+        ],
+        "bullets": [
+          "月耗 60GB 至 80GB：109 元年付轻量是隐形人菜单里性价比最均衡的主线。",
+          "月耗 180GB 至 360GB：48 元黄金档把单价压到 0.1333 元每吉字节。",
+          "买断备胎预算若重单价：可优先横向对比大佬云 199 元 160GB（1.2438 元/GB）。"
+        ]
+      },
+      {
+        "id": "yinxingren-peer-compare",
+        "heading": "压轴品牌横评：与浪网、飞V及暮光加速的错位关系",
+        "answerFirst": "隐形人比同样 80GB/月年付的浪网便宜十元，又比暮光加速同价 109 元年付多出十二倍以上的全年理论额度。",
+        "paragraphs": [
+          "在 109 元这个价格点上，扩展名录刚好出现了一组极富教学意义的对照：暮光加速卖 109 元给的是全年共用 70GB 弹性总池，隐形人同样卖 109 元给的却是每月重置 80GB、全年合计 960GB。虽然一个是可集中支取的总池、一个是按月清零不能跨月结转的配额，但买单前如果不看清模式标签，账面落差会达到 13.7 倍。",
+          "和另外两家邻居比较，隐形人在纯单 VLESS 协议生态下的性价比更加聚焦：同为 144GB 月付 24 元的还有榴莲云轻享包 140GB（24 元），隐形人多出 4GB；同在 48 至 50 元大月付带，隐形人 48 元 360GB（0.1333 元）与飞V 50 元 380GB（0.1316 元）几乎贴平，按需选余量即可。"
+        ]
+      }
+    ],
+    "conclusion": "隐形人作为二十家名录的第 20 位收尾成员，账本反而相当干净扎实：144GB 与 360GB 两档月付比例清爽，109 元全年 960GB 更是精准填补了 60GB 年付略紧、120GB 月付略贵的中间空白。建议首次体验先花 24 元跑满一个月 144GB 检验本地表现，确认符合预期后，再依据月度流量是否稳定落在 80GB 以内决定转入 109 元年付或留守 48 元黄金档。",
+    "faqs": [
+      {
+        "id": "faq-art-070-01",
+        "question": "隐形人连续五个月买 24 元月付（120 元），对比 109 元年付差多少？",
+        "answer": "五次 24 元月付累计花费 120 元，已经比全年 109 元年付贵出 11 元，覆盖五个月总计 720GB；而年付虽然每月上限收紧到 80GB，却能覆盖整整十二个月、累计 960GB。只要你的月度消费不超过 80GB 且需要全年不断线，年付在第五个月就已回本。",
+        "topic": "盈亏平衡",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-02",
+        "question": "隐形人 229 元 160GB 买断包和大佬云 199 元 160GB 买断包差在哪里？",
+        "answer": "两者容量完全一致都是 160GB，且协议均只列出 VLESS、线路标签均为 IEPL / IPLC 专线，但隐形人纯原价多收了 30 元：每吉字节分别是 1.4313 元和 1.2438 元。单从纯原价买断包预算出发，大佬云悠云长享包显然更为经济。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-03",
+        "question": "假如每月实际消耗正好 70GB，选隐形人 109 元年付还是速界 90 元年付？",
+        "answer": "速界 90 元年付每月给足 70GB，总价立省 19 元；但 70GB 刚好贴着上限，稍有突发下载就会触顶。隐形人 109 元每月 80GB，多花 19 元全年换回 120GB 额外缓冲空间（每吉字节增量约 0.1583 元）。偏好紧凑省钱选速界，想留安全垫则选隐形人。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-04",
+        "question": "买隐形人黄金 360GB（48 元）比两份 144GB 月付多出来的 72GB 意味着什么？",
+        "answer": "72GB 正好相当于半份月付 144GB 的容量，按月付单价折算大约值 12 元，却不用多花一分钱。同时只维护一条订阅链接也免除了两份月付分别到期、分别刷新的管理负担，对需要三百多吉字节的月付用户相当省心。",
+        "topic": "套餐算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-05",
+        "question": "若每月实际只用 55GB，隐形人 109 元年付的落袋单价还能打过 96 元年付吗？",
+        "answer": "每月实际耗 55GB 意味着全年实耗 660GB，109 元除以 660GB 约 0.1652 元每吉字节；而 96 元 60GB/月年付同样实耗 660GB 时约 0.1455 元每吉字节。可见如果你月均确实压在 55GB 以内，60GB 年付已足够，没必要为多出的 20GB 富余多付 13 元。",
+        "topic": "实耗测算",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-06",
+        "question": "先花 24 元买隐形人月付 144GB 试水，再续 109 元年付，首年成本多少？",
+        "answer": "十三个月总投入为 24 元加 109 元共 133 元，理论总流量为 144GB 加 960GB 共 1104GB，折算每吉字节约 0.1205 元。即便计入首月试用成本，整体单价仍然低于大多数原价 96 元 60GB/月年付满额时的 0.1333 元，试错性价比很高。",
+        "topic": "风险控制",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-07",
+        "question": "把隐形人黄金 360GB 连续续费半年，和买飞V 380GB 半年差多少钱？",
+        "answer": "隐形人半年 48 元乘 6 共 288 元、累计 2160GB；飞V 半年 50 元乘 6 共 300 元、累计 2280GB。半年下来差价只有 12 元，飞V 多给 120GB 增量（相当于每吉字节 0.1000 元），若每月经常靠近 360GB 边界选飞V，稳在 300GB 内选隐形人省 12 元。",
+        "topic": "品牌横比",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-08",
+        "question": "如果单月临时需要 500GB 流量，隐形人有没有合适的档位组合？",
+        "answer": "隐形人最高单档只到 360GB，若硬在同品牌内组合，可以买一份 48 元黄金 360GB 加一份 24 元月付 144GB，合计 72 元正好凑出 504GB。对比闪电鼠雷霆版 70 元 500GB 仅贵 2 元，但管理两条订阅略微繁琐，更适合偶发单月凑数。",
+        "topic": "组合算账",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-09",
+        "question": "隐形人排在综合名录第 20 位，会影响其 2026-12 归档数据的完整度吗？",
+        "answer": "完全不影响。第 10 到第 20 位属于扩展名录区间的固定排序，并不反映测速表现、稳定程度或资料完整度差异。隐形人与其他品牌一样完整归档了四档纯原价、协议标签、线路描述和专属注册邀请码，读者只需依据自身流量与预算客观筛选。",
+        "topic": "榜单规则",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      },
+      {
+        "id": "faq-art-070-10",
+        "question": "核验隐形人推广注册链接时，如何确认邀请码和价格均与归档相符？",
+        "answer": "通过本站档案入口进入后，留意地址栏末尾邀请码参数为 eoNgb3g7（首尾为小写字母 e 和数字 7，中间是大写 N），并确认页面中四档纯原价分别对应 24、48、109 与 229 元。隐形人目前没有公开优惠码，无需额外查找折扣口令，直接核实周期后再付款即可。",
+        "topic": "参数核验",
+        "sourceType": "article",
+        "sourceSlug": "brand-ledger-yinxingren-overview",
+        "sourceTitle": "隐形人 4 档套餐分析：144GB 月付、80GB/月年付与 160GB 不限时",
+        "sourceUrl": "/articles/brand-ledger-yinxingren-overview/"
+      }
+    ]
+  }
+]

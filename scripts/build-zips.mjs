@@ -68,7 +68,7 @@ function writeManifestAndReadme(stageDir, meta) {
 
 const fullCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf-8' }).trim();
 const shortCommit = fullCommit.slice(0, 7);
-const zipLabel = (process.env.ZIP_LABEL || 'batch2-60').trim();
+const zipLabel = (process.env.ZIP_LABEL || 'batch3-110').trim();
 const stageTag = zipLabel.toUpperCase();
 
 // 1. Source ZIP from exact git archive + MANIFEST.txt / SHA256SUMS.txt / README.md (NO qa-output/planning/visual/dist)
@@ -123,7 +123,7 @@ const qaFiles = [
   'articles-originality-report.md', 'pilot10-originality-report.md',
   'visual-diff.json', 'visual-diff.md', 'browser-qa.json',
   'npm-audit.json', 'npm-audit-before.json', 'qa-all.log', 'qa-final-polish.log',
-  'clean-recheck-f368c76.log', 'clean-recheck.log', 'git-audit.txt',
+  'clean-recheck-f368c76.log', 'clean-recheck-batch2-758de04.log', 'clean-recheck.log', 'git-audit.txt',
 ];
 for (const f of qaFiles) {
   const src = path.join(WORKSPACE, 'qa-output', f);

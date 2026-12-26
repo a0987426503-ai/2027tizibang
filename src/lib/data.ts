@@ -10,6 +10,11 @@ import articlesB2S2 from '../data/articles-b2-s2.json';
 import articlesB2S3 from '../data/articles-b2-s3.json';
 import articlesB2S4 from '../data/articles-b2-s4.json';
 import articlesB2S5 from '../data/articles-b2-s5.json';
+import articlesB3S1 from '../data/articles-b3-s1.json';
+import articlesB3S2 from '../data/articles-b3-s2.json';
+import articlesB3S3 from '../data/articles-b3-s3.json';
+import articlesB3S4 from '../data/articles-b3-s4.json';
+import articlesB3S5 from '../data/articles-b3-s5.json';
 import homeFaqsRaw from '../data/home-faqs.json';
 import {
   BrandProfileSchema,
@@ -73,6 +78,11 @@ export function getArticles(): Article[] {
     ...(articlesB2S3 as unknown[]),
     ...(articlesB2S4 as unknown[]),
     ...(articlesB2S5 as unknown[]),
+    ...(articlesB3S1 as unknown[]),
+    ...(articlesB3S2 as unknown[]),
+    ...(articlesB3S3 as unknown[]),
+    ...(articlesB3S4 as unknown[]),
+    ...(articlesB3S5 as unknown[]),
   ]
     .map((a) => ArticleSchema.parse(a))
     .sort((a, b) => {
