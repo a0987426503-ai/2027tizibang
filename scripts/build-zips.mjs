@@ -33,6 +33,8 @@ function createZipFromDir(srcDir, zipPath) {
   execFileSync('powershell.exe', ['-NoProfile', '-Command', cmd], { encoding: 'utf-8' });
 }
 
+const pkg = JSON.parse(fs.readFileSync(path.join(WORKSPACE, 'package.json'), 'utf-8'));
+
 function writeManifestAndReadme(stageDir, meta) {
   const files = walkFiles(stageDir);
   const manifestLines = files.map((rel) => {
@@ -52,9 +54,11 @@ function writeManifestAndReadme(stageDir, meta) {
       '',
       `- 项目名称：2027梯子帮`,
       `- 正式域名：https://2027tizibang.top/`,
-      `- 任务编号：TASK 01`,
+      `- 项目版本：${pkg.version}`,
+      `- 任务编号：TASK 01（终审整改版）`,
       `- 对应完整 Git Commit SHA：\`${meta.commit}\``,
       `- 交付类别：${meta.kind}`,
+      `- 清单文件数（不含 MANIFEST/SHA256SUMS/README 自身）：${files.length}`,
       `- 生成时间：${new Date().toISOString()}`,
       `- 说明：${meta.desc}`,
     ].join('\n') + '\n',
@@ -65,15 +69,44 @@ function writeManifestAndReadme(stageDir, meta) {
 const fullCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf-8' }).trim();
 const shortCommit = fullCommit.slice(0, 7);
 
-// 1. Source ZIP from exact git archive
-const srcZip = path.join(OUT_DIR, `2027tizibang-top-task01-source-${shortCommit}.zip`);
-if (fs.existsSync(srcZip)) fs.unlinkSync(srcZip);
-execFileSync('git', ['archive', '--format=zip', `-o`, srcZip, fullCommit]);
+// 1. Source ZIP from exact git archive + MANIFEST.txt / SHA256SUMS.txt / README.md (NO qa-output/planning/visual/dist)
+const srcStage = path.join(OUT_DIR, '_stage_src');
+const srcRawZip = path.join(OUT_DIR, '_tmp_raw_source.zip');
+fs.rmSync(srcStage, { recursive: true, force: true });
+fs.rmSync(srcRawZip, { force: true });
+fs.mkdirSync(srcStage, { recursive: true });
+execFileSync('git', ['archive', '--format=zip', `-o`, srcRawZip, fullCommit]);
+execFileSync('powershell.exe', [
+  '-NoProfile',
+  '-Command',
+  `Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory('${srcRawZip.replace(/'/g, "''")}', '${srcStage.replace(/'/g, "''")}')`,
+]);
+fs.rmSync(srcRawZip, { force: true });
+
+const stagedSrcFiles = walkFiles(srcStage);
 const gitFilesCount = execFileSync('git', ['ls-tree', '-r', '--name-only', fullCommit], { encoding: 'utf-8' })
   .split(/\r?\n/).filter(Boolean).length;
+if (stagedSrcFiles.length !== gitFilesCount) {
+  throw new Error(`Staged source files ${stagedSrcFiles.length} != git ls-tree count ${gitFilesCount}`);
+}
+const forbiddenInSrc = stagedSrcFiles.filter((f) => /^(qa-output|deliverables|planning|dist|node_modules|\.env)(\/|$)/.test(f));
+if (forbiddenInSrc.length > 0) {
+  throw new Error(`Forbidden files leaked into source ZIP: ${forbiddenInSrc.join(', ')}`);
+}
+
+writeManifestAndReadme(srcStage, {
+  title: '2027梯子帮 TASK 01 正式源码包',
+  commit: fullCommit,
+  kind: 'Source ZIP (Clean Git Snapshot + Integrity Manifest)',
+  desc: '仅包含正式追踪源码、配置与脚本，不含 qa-output、视觉截图、内部 planning 规划目录、构建产物 dist 或 node_modules。内部 200 篇规划文件独立归档于 QA 证据包；在干净目录复验 qa:ssot 时可通过 --plan-path 或环境变量 PLAN_200_PATH 传入。',
+});
+
+const srcZip = path.join(OUT_DIR, `2027tizibang-top-task01-source-${shortCommit}.zip`);
+createZipFromDir(srcStage, srcZip);
 const srcCheck = testZipWithPwsh(srcZip);
-if (srcCheck.count !== gitFilesCount) {
-  throw new Error(`Source ZIP count ${srcCheck.count} != git ls-tree count ${gitFilesCount}`);
+fs.rmSync(srcStage, { recursive: true, force: true });
+if (srcCheck.count !== gitFilesCount + 3) {
+  throw new Error(`Source ZIP file count ${srcCheck.count} != expected ${gitFilesCount + 3}`);
 }
 
 // 2. QA Evidence ZIP
@@ -86,7 +119,7 @@ const qaFiles = [
   'sitemap-audit.md', 'faq-audit.md', 'h1-seo-audit.md', 'url-h1-mapping.csv',
   'sensitive-scan.md', 'originality-baseline.json', 'originality-baseline.md',
   'pilot10-originality-report.md', 'visual-diff.json', 'visual-diff.md',
-  'browser-qa.json', 'npm-audit.json', 'qa-all.log', 'git-audit.txt',
+  'browser-qa.json', 'npm-audit.json', 'npm-audit-before.json', 'qa-all.log', 'qa-final-polish.log', 'git-audit.txt',
 ];
 for (const f of qaFiles) {
   const src = path.join(WORKSPACE, 'qa-output', f);

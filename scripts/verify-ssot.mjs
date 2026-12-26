@@ -5,6 +5,25 @@ const readJson = (p) => JSON.parse(fs.readFileSync(path.resolve(p), 'utf-8'));
 const errors = [];
 const assert = (cond, msg) => { if (!cond) errors.push(msg); };
 
+function resolvePlan200Path() {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--plan-path' && args[i + 1]) return path.resolve(args[i + 1]);
+    if (args[i].startsWith('--plan-path=')) return path.resolve(args[i].slice('--plan-path='.length));
+  }
+  if (process.env.PLAN_200_PATH) return path.resolve(process.env.PLAN_200_PATH);
+  return path.resolve('planning/articles-plan-200.json');
+}
+
+const plan200Path = resolvePlan200Path();
+if (!fs.existsSync(plan200Path)) {
+  console.error(
+    `Missing internal topic plan file: ${plan200Path}\n` +
+    `Provide it via isolated QA evidence directory using: --plan-path <path> or PLAN_200_PATH=<path>`
+  );
+  process.exit(1);
+}
+
 const lock = readJson('src/data/rankings.lock.json');
 const core = readJson('src/data/brands-core.json');
 const hqt = readJson('src/data/huanqiuti-ssot.json');
@@ -14,7 +33,7 @@ const ed2 = readJson('src/data/brands-editorial-11-20.json');
 const art1 = readJson('src/data/articles-part1.json');
 const art2 = readJson('src/data/articles-part2.json');
 const homeFaqs = readJson('src/data/home-faqs.json');
-const plan200 = readJson('planning/articles-plan-200.json');
+const plan200 = JSON.parse(fs.readFileSync(plan200Path, 'utf-8'));
 
 const allEd = { ...ed1, ...ed2 };
 const articles = [...art1, ...art2];
@@ -77,14 +96,17 @@ for (const f of allFaqs) {
   assert(hz >= 50, `FAQ answer < 50 hanzi (${hz}): ${f.id}`);
 }
 
-// 6. Plan 200 uniqueness
+// 6. Plan 200 uniqueness (id, slug, title, primaryKeyword)
+const pIds = new Set();
 const pSlugs = new Set();
 const pTitles = new Set();
 const pKws = new Set();
 for (const row of plan200) {
-  assert(!pSlugs.has(row.slug), `Plan200 dup slug: ${row.slug}`);
-  assert(!pTitles.has(row.title), `Plan200 dup title: ${row.title}`);
-  assert(!pKws.has(row.primaryKeyword), `Plan200 dup keyword: ${row.primaryKeyword}`);
+  assert(Boolean(row.id) && !pIds.has(row.id), `Plan200 invalid/dup id: ${row.id}`);
+  assert(Boolean(row.slug) && !pSlugs.has(row.slug), `Plan200 invalid/dup slug: ${row.slug}`);
+  assert(Boolean(row.title) && !pTitles.has(row.title), `Plan200 invalid/dup title: ${row.title}`);
+  assert(Boolean(row.primaryKeyword) && !pKws.has(row.primaryKeyword), `Plan200 invalid/dup keyword: ${row.primaryKeyword}`);
+  pIds.add(row.id);
   pSlugs.add(row.slug);
   pTitles.add(row.title);
   pKws.add(row.primaryKeyword);
@@ -126,6 +148,11 @@ const out = {
   articles: articles.length,
   articleTypesCount: types.size,
   plan200Count: plan200.length,
+  plan200SourceFile: path.basename(plan200Path),
+  plan200UniqueIds: pIds.size,
+  plan200UniqueSlugs: pSlugs.size,
+  plan200UniqueTitles: pTitles.size,
+  plan200UniqueKeywords: pKws.size,
   homeFaqs: homeFaqs.length,
   brandFaqs: Object.values(allEd).reduce((s, e) => s + (e.faqs?.length || 0), 0),
   articleFaqs: articles.reduce((s, a) => s + (a.faqs?.length || 0), 0),
