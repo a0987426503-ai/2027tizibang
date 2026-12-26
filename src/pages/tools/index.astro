@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBrands, getPlans } from '../../lib/data';
+import { getBrandEntrySummary, formatUnitGb } from '../../lib/pricing';
+
+const brands = getBrands();
+const plans = getPlans();
+
+const brandCompareData = brands.map((b) => {
+  const entry = getBrandEntrySummary(plans, b.slug);
+  return {
+    slug: b.slug,
+    rank: b.rank,
+    name: b.name,
+    lineType: b.lineType,
+    protocolsLabel: b.protocolsLabel,
+    planCount: entry.planCount,
+    couponCode: b.couponCode || '无公开码',
+    hasOnetime: entry.hasOnetime ? '有不限时包' : '无不限时包',
+    primaryPrice: entry.primaryEntry ? entry.primaryEntry.price.headlinePriceText : '-',
+    primarySub: entry.primaryEntry ? entry.primaryEntry.price.secondaryPriceText || '' : '',
+    primaryTraffic: entry.primaryEntry ? entry.primaryEntry.price.trafficDisplay : '-',
+    lowestUnitGb: entry.primaryEntry ? formatUnitGb(entry.primaryEntry.price.unitPricePerGb) : '-',
+    bestFor: b.bestFor.join('、'),
+    hasHuanqiutiDiscount: b.hasHuanqiutiDiscount,
+    affiliateUrl: b.affiliateUrl,
+  };
+});
+---
+<BaseLayout
+  title="对比与测算工具 — 单 GB 成本器与双品牌对照 | 2027梯子帮"
+  description="提供本地实时运行的单 GB 成本测算器（区分月付、年付按月重置、年付共用总流量与不限时包）及 20 家服务商任意双品牌并排对照表。"
+  canonicalPath="/tools/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>对比与测算工具</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">单 GB 成本测算与品牌对照工具</h1>
+      <p class="tzb-page-lead">
+        所有计算在本地浏览器完成，严格区分按月重置、全年共用总流量与一次性不限时包，避免把不同计费周期混为一谈。
+      </p>
+    </header>
+
+    <!-- Tool 1: Unit GB Cost Calculator -->
+    <section id="unit-calc" class="tzb-panel tzb-panel-pad" style="margin-bottom:22px;">
+      <h2 class="tzb-section-title" style="margin-bottom:10px;">单 GB 成本测算器</h2>
+      <div class="tzb-grid-3" style="margin-bottom:14px;">
+        <div style="display:grid;gap:6px;">
+          <label for="calc-price" style="font-size:0.84rem;font-weight:600;">实付价格（人民币元）</label>
+          <input id="calc-price" class="tzb-input tzb-mono" type="number" min="1" step="0.1" value="96" />
+        </div>
+        <div style="display:grid;gap:6px;">
+          <label for="calc-gb" style="font-size:0.84rem;font-weight:600;">标称流量（GB）</label>
+          <input id="calc-gb" class="tzb-input tzb-mono" type="number" min="1" step="1" value="60" />
+        </div>
+        <div style="display:grid;gap:6px;">
+          <label for="calc-mode" style="font-size:0.84rem;font-weight:600;">计费与重置口径</label>
+          <select id="calc-mode" class="tzb-select">
+            <option value="annual_monthly_reset">年付 · 按月重置（年总量 = 流量×12）</option>
+            <option value="annual_shared">年付 · 全年共用总量（不乘 12）</option>
+            <option value="monthly">月付 · 按月重置</option>
+            <option value="onetime">一次性买断 · 不限时流量包</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tzb-grid-3" id="calc-result" style="background:var(--tzb-tint-soft);padding:14px;border-radius:var(--tzb-radius);border:1px solid var(--tzb-line-soft);">
+        <div>
+          <span style="font-size:0.78rem;color:var(--tzb-ink-sub);display:block;">折合月均费用</span>
+          <strong id="out-monthly" class="tzb-mono" style="font-size:1.2rem;">约 ¥8/月</strong>
+        </div>
+        <div>
+          <span style="font-size:0.78rem;color:var(--tzb-ink-sub);display:block;">周期总可用流量</span>
+          <strong id="out-totalgb" class="tzb-mono" style="font-size:1.2rem;">720 GB</strong>
+        </div>
+        <div>
+          <span style="font-size:0.78rem;color:var(--tzb-ink-sub);display:block;">单 GB 参考成本</span>
+          <strong id="out-unit" class="tzb-mono" style="font-size:1.2rem;">¥0.133/GB</strong>
+        </div>
+      </div>
+      <p id="out-note" style="font-size:0.8rem;color:var(--tzb-ink-muted);margin-top:8px;">
+        提示：年付折合月均价仅用于长期成本对照，下单时需按年一次支付。
+      </p>
+    </section>
+
+    <!-- Tool 2: Side-by-side Brand Comparator -->
+    <section id="brand-compare" class="tzb-panel tzb-panel-pad">
+      <h2 class="tzb-section-title" style="margin-bottom:10px;">双品牌并排对照</h2>
+      <div class="tzb-grid-2" style="margin-bottom:14px;">
+        <div style="display:grid;gap:6px;">
+          <label for="cmp-a" style="font-size:0.84rem;font-weight:600;">服务商 A</label>
+          <select id="cmp-a" class="tzb-select">
+            {brandCompareData.map((b, i) => (
+              <option value={b.slug} selected={i === 0}>{String(b.rank).padStart(2, '0')} · {b.name}</option>
+            ))}
+          </select>
+        </div>
+        <div style="display:grid;gap:6px;">
+          <label for="cmp-b" style="font-size:0.84rem;font-weight:600;">服务商 B</label>
+          <select id="cmp-b" class="tzb-select">
+            {brandCompareData.map((b, i) => (
+              <option value={b.slug} selected={i === 1}>{String(b.rank).padStart(2, '0')} · {b.name}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="tzb-table-wrap">
+        <table class="tzb-data-table" id="cmp-table">
+          <thead>
+            <tr>
+              <th>对照维度</th>
+              <th id="cmp-th-a">{brandCompareData[0].name}</th>
+              <th id="cmp-th-b">{brandCompareData[1].name}</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tzb-panel tzb-panel-pad prose" style="margin-top:22px;">
+      <h2>使用这两个测算工具时的算账小窍门</h2>
+      <p>
+        很多读者在对比不同方案时，容易把“全年一次付清的总价”和“单月续订价”直接拉在一起比高低，或者把买断流量包误按十二个月摊分。下面三组演算示范了本站推荐的核对姿势，输入数值时不妨先选清重置逻辑：
+      </p>
+      <ul>
+        <li><strong>例一 · 年付月清零型：</strong>如果某档标称每年收款 ¥96、每月发放 60GB，测算口径应选“年付 · 按月重置”。工具会自动把整年容量算成 720GB，得出月均花销约 ¥8 且每 GB 约 ¥0.133；若用户每月实际只耗 18GB，那真正用上的每 GB 支出反而升至约 ¥0.44。</li>
+        <li><strong>例二 · 整年共享总量型：</strong>部分服务商推出的轻量年付写明全年总共 70GB 或 1TB，遇到这种条款务必切换至“年付 · 全年共用总量”。此模式下工具绝不把总容量误除十二，只替您算出全年等效月均开销与整包单 GB 花费，方便淡季省着、旺季集中用。</li>
+        <li><strong>例三 · 应急买断备用型：</strong>打算给主力方案配一只备用小包时，请切换到“一次性买断 · 不限时流量包”。此时月均支出留空，重点盯住每 GB 买断代价与到期限制，避免为了图单价低买进过量闲置额度。</li>
+      </ul>
+      <p>
+        完成算账后，建议再回到<a href="/brands/">二十家品牌档案库</a>核对协议兼容性、公开码状态与档位梯度，最后在对应服务商页面以实时结算框金额为准拍板。
+      </p>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ brandCompareData }}>
+    (() => {
+      // Calculator
+      const priceEl = document.getElementById('calc-price');
+      const gbEl = document.getElementById('calc-gb');
+      const modeEl = document.getElementById('calc-mode');
+      const outMonthly = document.getElementById('out-monthly');
+      const outTotalGb = document.getElementById('out-totalgb');
+      const outUnit = document.getElementById('out-unit');
+      const outNote = document.getElementById('out-note');
+
+      function fmtMoney(n) {
+        const r = Math.round((n + Number.EPSILON) * 100) / 100;
+        return Number.isInteger(r) ? `¥${r}` : `¥${r.toFixed(2).replace(/0$/, '')}`;
+      }
+
+      function recalc() {
+        const p = Number(priceEl.value);
+        const gb = Number(gbEl.value);
+        const mode = modeEl.value;
+        if (!(p > 0) || !(gb > 0)) {
+          outMonthly.textContent = '-';
+          outTotalGb.textContent = '-';
+          outUnit.textContent = '-';
+          return;
+        }
+        let totalGb = gb;
+        let monthlyText = '-';
+        let note = '';
+        if (mode === 'annual_monthly_reset') {
+          totalGb = gb * 12;
+          monthlyText = `约 ${fmtMoney(p / 12)}/月`;
+          note = '年付按月重置：折合月均仅作对照，需一次支付全年费用。';
+        } else if (mode === 'annual_shared') {
+          totalGb = gb;
+          monthlyText = `约 ${fmtMoney(p / 12)}/月`;
+          note = `年付共用总流量：全年共用 ${gb}GB，不折算为每月固定额度。`;
+        } else if (mode === 'monthly') {
+          totalGb = gb;
+          monthlyText = `${fmtMoney(p)}/月`;
+          note = '按月续费口径：实际支出即为单月金额。';
+        } else {
+          totalGb = gb;
+          monthlyText = '不适用（买断制）';
+          note = '一次性不限时流量包无固定月周期，请以单 GB 成本评估备用性价比。';
+        }
+        const unit = p / totalGb;
+        outMonthly.textContent = monthlyText;
+        outTotalGb.textContent = `${totalGb} GB`;
+        outUnit.textContent = `¥${unit.toFixed(3).replace(/0$/, '')}/GB`;
+        outNote.textContent = note;
+      }
+
+      priceEl.addEventListener('input', recalc);
+      gbEl.addEventListener('input', recalc);
+      modeEl.addEventListener('change', recalc);
+      recalc();
+
+      // Comparator
+      const cmpA = document.getElementById('cmp-a');
+      const cmpB = document.getElementById('cmp-b');
+      const thA = document.getElementById('cmp-th-a');
+      const thB = document.getElementById('cmp-th-b');
+      const tbody = document.getElementById('cmp-tbody');
+
+      function makeCell(text) {
+        const td = document.createElement('td');
+        td.textContent = text;
+        return td;
+      }
+
+      function renderCompare() {
+        const a = brandCompareData.find((x) => x.slug === cmpA.value);
+        const b = brandCompareData.find((x) => x.slug === cmpB.value);
+        if (!a || !b) return;
+        thA.textContent = a.name;
+        thB.textContent = b.name;
+        tbody.innerHTML = '';
+
+        const rows = [
+          ['本站锁定名次', `第 ${a.rank} 名`, `第 ${b.rank} 名`],
+          ['线路标签', a.lineType, b.lineType],
+          ['协议支持', a.protocolsLabel, b.protocolsLabel],
+          ['归档档位数', `${a.planCount} 档`, `${b.planCount} 档`],
+          ['参考入门价', a.primaryPrice, b.primaryPrice],
+          ['对应流量', a.primaryTraffic, b.primaryTraffic],
+          ['价格口径说明', a.hasHuanqiutiDiscount ? '8折参考价（保留原价）' : '归档真实原价', b.hasHuanqiutiDiscount ? '8折参考价（保留原价）' : '归档真实原价'],
+          ['不限时包选项', a.hasOnetime, b.hasOnetime],
+          ['优惠码', a.couponCode, b.couponCode],
+          ['适用场景', a.bestFor, b.bestFor],
+        ];
+        for (const [k, va, vb] of rows) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.textContent = k;
+          tr.appendChild(th);
+          tr.appendChild(makeCell(va));
+          tr.appendChild(makeCell(vb));
+          tbody.appendChild(tr);
+        }
+      }
+
+      cmpA.addEventListener('change', renderCompare);
+      cmpB.addEventListener('change', renderCompare);
+      renderCompare();
+    })();
+  </script>
+</BaseLayout>

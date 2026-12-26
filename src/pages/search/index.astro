@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="站内检索 — 搜索品牌、资费、文章与问答 | 2027梯子帮"
+  description="使用本地全文检索快速查找 2027梯子帮内的服务商档案、参考套餐、技术教程与常见疑问。"
+  canonicalPath="/search/"
+  robots="noindex, follow"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>站内检索</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">站内检索</h1>
+      <p class="tzb-page-lead">输入品牌名称、协议关键词、套餐类型或问题词，本地索引即时返回匹配页面。</p>
+    </header>
+
+    <div class="tzb-panel tzb-panel-pad tzb-search-shell">
+      <div id="tzb-search"></div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        new PagefindUI({
+          element: '#tzb-search',
+          showSubResults: true,
+          translations: {
+            placeholder: '搜索品牌、协议、教程或问答…',
+            clear_search: '清空',
+            load_more: '加载更多结果',
+            search_label: '站内检索',
+            zero_results: '未找到与 [SEARCH_TERM] 匹配的页面',
+            many_results: '共找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果',
+            one_result: '找到 1 条与 [SEARCH_TERM] 相关的结果',
+          },
+        });
+      }
+    });
+  </script>
+</BaseLayout>

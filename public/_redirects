@@ -1,0 +1,9 @@
+# Normalize non-canonical paths without wrapping external affiliate URLs
+/index.html / 301
+/ranking/ /rankings/ 301
+/brand/ /brands/ 301
+/price/ /plans/ 301
+/pricing/ /plans/ 301
+/faqs/ /faq/ 301
+/article/ /articles/ 301
+/posts/ /articles/ 301

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "2027梯子帮",
+  "domain": "https://2027tizibang.top",
+  "generatedAt": "2026-12-26T16:54:00+08:00",
+  "method": "crypto.randomInt one-time Fisher-Yates shuffle (persisted, never re-shuffled on build/render)",
+  "note4to6": "神行加速、榴莲云、闪电鼠三家一次随机并持久化锁定，未固化历史表格顺序",
+  "historicalOrderCheck4to6Avoided": "liulianyun,shandianshu,shenxingjiasu",
+  "rankings": [
+    {
+      "rank": 1,
+      "slug": "huanqiuti",
+      "lockRule": "fixed_rank_1",
+      "groupLabel": "核心首位",
+      "name": "环球梯"
+    },
+    {
+      "rank": 2,
+      "slug": "dalaoyun",
+      "lockRule": "fixed_rank_2",
+      "groupLabel": "常规主力",
+      "name": "大佬云"
+    },
+    {
+      "rank": 3,
+      "slug": "yunjixiexian",
+      "lockRule": "fixed_rank_3",
+      "groupLabel": "常规主力",
+      "name": "云界线"
+    },
+    {
+      "rank": 4,
+      "slug": "shenxingjiasu",
+      "lockRule": "persisted_random_4_to_6",
+      "groupLabel": "均衡优选",
+      "name": "神行加速"
+    },
+    {
+      "rank": 5,
+      "slug": "liulianyun",
+      "lockRule": "persisted_random_4_to_6",
+      "groupLabel": "均衡优选",
+      "name": "榴莲云"
+    },
+    {
+      "rank": 6,
+      "slug": "shandianshu",
+      "lockRule": "persisted_random_4_to_6",
+      "groupLabel": "均衡优选",
+      "name": "闪电鼠"
+    },
+    {
+      "rank": 7,
+      "slug": "shanyue",
+      "lockRule": "fixed_rank_7",
+      "groupLabel": "稳定梯队",
+      "name": "闪跃"
+    },
+    {
+      "rank": 8,
+      "slug": "jilianyun",
+      "lockRule": "fixed_rank_8",
+      "groupLabel": "稳定梯队",
+      "name": "极连云"
+    },
+    {
+      "rank": 9,
+      "slug": "guangsuyun",
+      "lockRule": "fixed_rank_9",
+      "groupLabel": "稳定梯队",
+      "name": "光速云"
+    },
+    {
+      "rank": 10,
+      "slug": "kexinyun",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "可信云"
+    },
+    {
+      "rank": 11,
+      "slug": "lingdongyun",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "灵动云"
+    },
+    {
+      "rank": 12,
+      "slug": "muguangjiasu",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "暮光加速"
+    },
+    {
+      "rank": 13,
+      "slug": "bianyuanjiedian",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "边缘节点"
+    },
+    {
+      "rank": 14,
+      "slug": "guangnianti",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "光年梯"
+    },
+    {
+      "rank": 15,
+      "slug": "kuaili",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "快狸"
+    },
+    {
+      "rank": 16,
+      "slug": "sujie",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "速界"
+    },
+    {
+      "rank": 17,
+      "slug": "tiziyun",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "梯子云"
+    },
+    {
+      "rank": 18,
+      "slug": "langwang",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "浪网"
+    },
+    {
+      "rank": 19,
+      "slug": "feiv",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "飞V"
+    },
+    {
+      "rank": 20,
+      "slug": "yinxingren",
+      "lockRule": "persisted_random_10_to_20",
+      "groupLabel": "扩展名录",
+      "name": "隐形人"
+    }
+  ]
+}

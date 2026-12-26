@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceDisplay from '../../components/PriceDisplay.astro';
+import CouponButton from '../../components/CouponButton.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+import { getBrands, getPlans } from '../../lib/data';
+import { getBrandEntrySummary } from '../../lib/pricing';
+
+const brands = getBrands();
+const plans = getPlans();
+const rows = brands.map((brand) => ({
+  brand,
+  entry: getBrandEntrySummary(plans, brand.slug),
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2027梯子帮 20 家服务商综合排行榜',
+  url: `${SITE_CONFIG.url}/rankings/`,
+  numberOfItems: rows.length,
+  itemListElement: rows.map(({ brand }) => ({
+    '@type': 'ListItem',
+    position: brand.rank,
+    name: brand.name,
+    url: `${SITE_CONFIG.url}/brands/${brand.slug}/`,
+  })),
+};
+---
+<BaseLayout
+  title="2027 综合排行榜 — 20 家服务商锁定名次与入门资费对照 | 2027梯子帮"
+  description="按统一本地排名规则展示 20 家跨境代理服务商，支持按协议类型和月均参考成本筛选排序，清晰区分编辑业务排序与客观价格指标。"
+  canonicalPath="/rankings/"
+  jsonLd={jsonLd}
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>综合榜</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">2027 机场综合排行榜与参考入门对照</h1>
+      <p class="tzb-page-lead">
+        当前共收录 20 家服务商。顺序读取站点持久化排名文件（含编辑与业务排序因素，不等同于独立测速排名）；可切换为按协议筛选或按参考月均入门价重排观察。
+      </p>
+    </header>
+
+    <div class="tzb-filter-bar" role="region" aria-label="榜单视图筛选">
+      <label for="rank-sort" style="font-size:0.86rem;font-weight:600;">视图排序：</label>
+      <select id="rank-sort" class="tzb-select">
+        <option value="lock">本站锁定顺序（默认）</option>
+        <option value="price-asc">参考入门月均价从低到高</option>
+        <option value="plans-desc">归档档位数量从多到少</option>
+      </select>
+
+      <label for="rank-proto" style="font-size:0.86rem;font-weight:600;">协议过滤：</label>
+      <select id="rank-proto" class="tzb-select">
+        <option value="all">全部协议</option>
+        <option value="VLESS">支持 VLESS</option>
+        <option value="Trojan">支持 Trojan</option>
+      </select>
+
+      <span id="rank-count" class="tzb-mono" style="margin-left:auto;font-size:0.82rem;color:var(--tzb-ink-sub);">共 20 家</span>
+    </div>
+
+    <div class="tzb-panel tzb-ledger-desktop">
+      <table class="tzb-ledger-table" id="rank-table">
+        <thead>
+          <tr>
+            <th>名次</th>
+            <th>品牌名称</th>
+            <th>线路 / 协议</th>
+            <th>参考入门价</th>
+            <th>归档档位</th>
+            <th>优惠码</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ brand, entry }) => (
+            <tr
+              data-rank={brand.rank}
+              data-price={entry.lowestMonthlyAvgCost}
+              data-plans={entry.planCount}
+              data-proto={brand.protocols.join(',')}
+            >
+              <td>
+                <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+                  {String(brand.rank).padStart(2, '0')}
+                </span>
+              </td>
+              <td>
+                <a href={`/brands/${brand.slug}/`} style="font-weight:700;color:var(--tzb-ink);">{brand.name}</a>
+                <span class="tzb-price-sub">{brand.tagline}</span>
+              </td>
+              <td>
+                <span style="display:block;font-size:0.85rem;">{brand.lineType}</span>
+                <span class="tzb-tag tzb-mono" style="margin-top:3px;">{brand.protocolsLabel}</span>
+              </td>
+              <td>
+                {entry.primaryEntry && (
+                  <>
+                    <PriceDisplay price={entry.primaryEntry.price} />
+                    <span class="tzb-price-sub">{entry.primaryEntry.price.trafficDisplay}</span>
+                  </>
+                )}
+              </td>
+              <td class="tzb-mono">{entry.planCount} 档</td>
+              <td><CouponButton code={brand.couponCode} /></td>
+              <td>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="tzb-btn tzb-btn-sm" href={`/brands/${brand.slug}/`}>档案</a>
+                  <a
+                    class="tzb-btn tzb-btn-sm tzb-btn-ghost"
+                    href={brand.affiliateUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                  >
+                    访问
+                  </a>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tzb-ledger-mobile" id="rank-mobile">
+      {rows.map(({ brand, entry }) => (
+        <article
+          class="tzb-mobile-row-card"
+          data-rank={brand.rank}
+          data-price={entry.lowestMonthlyAvgCost}
+          data-plans={entry.planCount}
+          data-proto={brand.protocols.join(',')}
+        >
+          <div class="tzb-mobile-row-top">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+                {String(brand.rank).padStart(2, '0')}
+              </span>
+              <a href={`/brands/${brand.slug}/`} style="font-weight:700;color:var(--tzb-ink);">{brand.name}</a>
+            </div>
+            <span class="tzb-tag tzb-mono">{entry.planCount} 档</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--tzb-ink-sub);">{brand.tagline}</p>
+          <div class="tzb-mobile-row-meta">
+            <span>{brand.lineType}</span>
+            <span>·</span>
+            <span class="tzb-mono">{brand.protocolsLabel}</span>
+          </div>
+          {entry.primaryEntry && (
+            <div>
+              <PriceDisplay price={entry.primaryEntry.price} />
+              <span class="tzb-price-sub">{entry.primaryEntry.price.trafficDisplay}</span>
+            </div>
+          )}
+          <div><CouponButton code={brand.couponCode} /></div>
+          <div class="tzb-mobile-row-actions">
+            <a class="tzb-btn tzb-btn-sm" href={`/brands/${brand.slug}/`}>看档案</a>
+            <a
+              class="tzb-btn tzb-btn-sm tzb-btn-ghost"
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              访问服务
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="tzb-note-strip" style="margin-top:18px;">
+      <span>说明：第 1、2、3、7、8、9 名按本站固定规则锁定；第 4–6 名及第 10–20 名均为首次随机一次并持久化锁定。</span>
+      <a href="/methodology/">查看完整排序与核算方法 →</a>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const sortEl = document.getElementById('rank-sort');
+      const protoEl = document.getElementById('rank-proto');
+      const countEl = document.getElementById('rank-count');
+      const tbody = document.querySelector('#rank-table tbody');
+      const mobile = document.getElementById('rank-mobile');
+      if (!sortEl || !protoEl || !tbody || !mobile) return;
+
+      function apply() {
+        const sort = sortEl.value;
+        const proto = protoEl.value;
+
+        const cmp = (a, b) => {
+          if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sort === 'plans-desc') return Number(b.dataset.plans) - Number(a.dataset.plans);
+          return Number(a.dataset.rank) - Number(b.dataset.rank);
+        };
+
+        const trs = Array.from(tbody.querySelectorAll('tr')).sort(cmp);
+        const cards = Array.from(mobile.querySelectorAll('article')).sort(cmp);
+        let visible = 0;
+
+        for (const tr of trs) {
+          const match = proto === 'all' || (tr.dataset.proto || '').split(',').includes(proto);
+          tr.style.display = match ? '' : 'none';
+          tbody.appendChild(tr);
+          if (match) visible++;
+        }
+        for (const c of cards) {
+          const match = proto === 'all' || (c.dataset.proto || '').split(',').includes(proto);
+          c.style.display = match ? '' : 'none';
+          mobile.appendChild(c);
+        }
+        if (countEl) countEl.textContent = `共 ${visible} 家`;
+      }
+
+      sortEl.addEventListener('change', apply);
+      protoEl.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>

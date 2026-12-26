@@ -1,0 +1,112 @@
+---
+import { SITE_CONFIG } from '../lib/site-config';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/tzb-design-system.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  robots?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage = SITE_CONFIG.ogImage,
+  robots = 'index, follow',
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${SITE_CONFIG.url}${normalizedPath}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_CONFIG.url}${ogImage}`;
+
+const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang={SITE_CONFIG.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} Feed`} href="/rss.xml" />
+
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    {ldBlocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+  </head>
+  <body>
+    <a class="tzb-skip" href="#main-content">跳至主要内容</a>
+    <SiteHeader currentPath={normalizedPath} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script is:inline>
+      // Global resilient coupon copy handler (never fakes success on clipboard error)
+      document.addEventListener('click', async (event) => {
+        const target = event.target instanceof Element ? event.target.closest('[data-copy-code]') : null;
+        if (!target) return;
+        const code = target.getAttribute('data-copy-code');
+        if (!code) return;
+        const orig = target.textContent || '复制';
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(code);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (!ok) throw new Error('execCommand copy failed');
+          }
+          target.textContent = '已复制';
+          target.setAttribute('data-copied', 'true');
+          setTimeout(() => {
+            target.textContent = orig;
+            target.removeAttribute('data-copied');
+          }, 1800);
+        } catch {
+          target.textContent = '请手动复制';
+          setTimeout(() => {
+            target.textContent = orig;
+          }, 2200);
+        }
+      });
+    </script>
+  </body>
+</html>

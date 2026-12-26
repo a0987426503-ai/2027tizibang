@@ -1,0 +1,27 @@
+---
+import type { FaqItem } from '../lib/schemas';
+
+interface Props {
+  items: FaqItem[];
+  showSourceLink?: boolean;
+  openFirst?: boolean;
+}
+
+const { items, showSourceLink = false, openFirst = false } = Astro.props;
+---
+<div class="tzb-faq-list">
+  {items.map((item, idx) => (
+    <details class="tzb-faq-item" open={openFirst && idx === 0}>
+      <summary>{item.question}</summary>
+      <div class="faq-answer">
+        <p>{item.answer}</p>
+        {showSourceLink && (
+          <div class="tzb-faq-meta">
+            <span class="tzb-tag">{item.topic}</span>
+            <a href={item.sourceUrl}>来源：{item.sourceTitle}</a>
+          </div>
+        )}
+      </div>
+    </details>
+  ))}
+</div>

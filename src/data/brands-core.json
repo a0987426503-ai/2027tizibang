@@ -1,0 +1,405 @@
+[
+  {
+    "slug": "huanqiuti",
+    "name": "环球梯",
+    "rank": 1,
+    "lockRule": "fixed_rank_1",
+    "groupLabel": "核心首位",
+    "officialUrl": null,
+    "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "inviteCode": "j5VBUvw0",
+    "couponCode": "HQ66",
+    "lineType": "IEPL 物理专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 10,
+    "hasHuanqiutiDiscount": true,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "rank": 2,
+    "lockRule": "fixed_rank_2",
+    "groupLabel": "常规主力",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+    "inviteCode": "Iz1GlCVa",
+    "couponCode": "dly88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 7,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "yunjixiexian",
+    "name": "云界线",
+    "rank": 3,
+    "lockRule": "fixed_rank_3",
+    "groupLabel": "常规主力",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+    "inviteCode": "6Y9vSMcc",
+    "couponCode": "yjx888",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 2,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "shenxingjiasu",
+    "name": "神行加速",
+    "rank": 4,
+    "lockRule": "persisted_random_4_to_6",
+    "groupLabel": "均衡优选",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+    "inviteCode": "6tQ7zHUc",
+    "couponCode": "sx0077",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "liulianyun",
+    "name": "榴莲云",
+    "rank": 5,
+    "lockRule": "persisted_random_4_to_6",
+    "groupLabel": "均衡优选",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+    "inviteCode": "MsZP3u7G",
+    "couponCode": "ll88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 5,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "shandianshu",
+    "name": "闪电鼠",
+    "rank": 6,
+    "lockRule": "persisted_random_4_to_6",
+    "groupLabel": "均衡优选",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=iDcKeUkn",
+    "inviteCode": "iDcKeUkn",
+    "couponCode": "sds88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "shanyue",
+    "name": "闪跃",
+    "rank": 7,
+    "lockRule": "fixed_rank_7",
+    "groupLabel": "稳定梯队",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.flashleapaff.com/#/?code=bXTk7wDp",
+    "inviteCode": "bXTk7wDp",
+    "couponCode": "shanyue",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 6,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "jilianyun",
+    "name": "极连云",
+    "rank": 8,
+    "lockRule": "fixed_rank_8",
+    "groupLabel": "稳定梯队",
+    "officialUrl": null,
+    "affiliateUrl": "https://vipmjj01.jlyvipaff.com/#/?code=jwCMOvQO",
+    "inviteCode": "jwCMOvQO",
+    "couponCode": "JLY888",
+    "lineType": "IPLC / IEPL 专线",
+    "protocols": [
+      "Trojan",
+      "VLESS"
+    ],
+    "protocolsLabel": "Trojan + VLESS",
+    "planCount": 3,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "guangsuyun",
+    "name": "光速云",
+    "rank": 9,
+    "lockRule": "fixed_rank_9",
+    "groupLabel": "稳定梯队",
+    "officialUrl": "https://gscloud.icu/",
+    "affiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+    "inviteCode": "E0h6nk90",
+    "couponCode": "AMM",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 3,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "kexinyun",
+    "name": "可信云",
+    "rank": 10,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://everett7623.kosingaff.com/#/?code=sFKkfEYs",
+    "inviteCode": "sFKkfEYs",
+    "couponCode": "kxy80",
+    "lineType": "IPLC / IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 2,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "lingdongyun",
+    "name": "灵动云",
+    "rank": 11,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+    "inviteCode": "RpGCuoDH",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "protocolsLabel": "VLESS + Trojan",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "muguangjiasu",
+    "name": "暮光加速",
+    "rank": 12,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+    "inviteCode": "JSEqkYiV",
+    "couponCode": null,
+    "lineType": "IPLC / BGP 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "bianyuanjiedian",
+    "name": "边缘节点",
+    "rank": 13,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=mLLL6h6F",
+    "inviteCode": "mLLL6h6F",
+    "couponCode": "xk808",
+    "lineType": "IPLC / VLESS 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 2,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "guangnianti",
+    "name": "光年梯",
+    "rank": 14,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=bB9oEFva",
+    "inviteCode": "bB9oEFva",
+    "couponCode": "GNT80",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 3,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "kuaili",
+    "name": "快狸",
+    "rank": 15,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+    "inviteCode": "e0cAmK7F",
+    "couponCode": "kl888",
+    "lineType": "IPLC / 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 1,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "sujie",
+    "name": "速界",
+    "rank": 16,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG",
+    "inviteCode": "kcoensXG",
+    "couponCode": "sujie888",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 2,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "tiziyun",
+    "name": "梯子云",
+    "rank": 17,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+    "inviteCode": "Sp0UiVhB",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "langwang",
+    "name": "浪网",
+    "rank": 18,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+    "inviteCode": "eX0eW9FH",
+    "couponCode": null,
+    "lineType": "BGP 多线 / 专线出口",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "protocolsLabel": "VLESS + Trojan",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "feiv",
+    "name": "飞V",
+    "rank": 19,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+    "inviteCode": "gpjPGyNB",
+    "couponCode": null,
+    "lineType": "IEPL / BGP 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  },
+  {
+    "slug": "yinxingren",
+    "name": "隐形人",
+    "rank": 20,
+    "lockRule": "persisted_random_10_to_20",
+    "groupLabel": "扩展名录",
+    "officialUrl": null,
+    "affiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+    "inviteCode": "eoNgb3g7",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolsLabel": "VLESS",
+    "planCount": 4,
+    "hasHuanqiutiDiscount": false,
+    "sourceSnapshotDate": "2026-12",
+    "dataUpdatedAt": "2026-12-26T16:54:00+08:00"
+  }
+]

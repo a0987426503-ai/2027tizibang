@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+import { getArticles, getBrands, buildFaqJsonLd } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getArticles().map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const brandMap = new Map(getBrands().map((b) => [b.slug, b]));
+const relatedBrandObjs = article.relatedBrands
+  .map((s) => brandMap.get(s))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': article.articleType === 'tutorial' ? 'TechArticle' : 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    inLanguage: 'zh-CN',
+    image: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+    mainEntityOfPage: `${SITE_CONFIG.url}/articles/${article.slug}/`,
+    author: { '@type': 'Organization', name: SITE_CONFIG.name },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      logo: { '@type': 'ImageObject', url: `${SITE_CONFIG.url}/brand/logo.svg` },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.url}/` },
+      { '@type': 'ListItem', position: 2, name: '文章总目录', item: `${SITE_CONFIG.url}/articles/` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_CONFIG.url}/articles/${article.slug}/` },
+    ],
+  },
+  buildFaqJsonLd(article.faqs),
+];
+---
+<BaseLayout
+  title={`${article.title} | 2027梯子帮`}
+  description={article.description}
+  canonicalPath={`/articles/${article.slug}/`}
+  ogType="article"
+  publishedTime={article.datePublished}
+  modifiedTime={article.dateModified}
+  jsonLd={jsonLd}
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span>
+      <a href="/articles/">文章总目录</a><span>/</span>
+      <span>{article.category}</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center;">
+        <span class="tzb-tag tzb-tag-blue">{article.category}</span>
+        <span class="tzb-mono" style="font-size:0.8rem;color:var(--tzb-ink-muted);">发布于 {article.datePublished}</span>
+        {article.dateModified !== article.datePublished && (
+          <span class="tzb-mono" style="font-size:0.8rem;color:var(--tzb-ink-muted);">更新于 {article.dateModified}</span>
+        )}
+        <span class="tzb-mono" style="font-size:0.8rem;color:var(--tzb-ink-muted);">预计阅读 {article.readingMinutes} 分钟</span>
+      </div>
+      <h1 class="tzb-page-h1">{article.h1}</h1>
+      <p class="tzb-page-lead">{article.summary}</p>
+    </header>
+
+    <div class="tzb-detail-grid">
+      <article class="tzb-detail-main" style="display:grid;gap:20px;">
+        <div class="tzb-panel tzb-panel-pad prose">
+          {article.sections.map((sec) => (
+            <section id={sec.id} style="display:grid;gap:12px;">
+              <h2>{sec.heading}</h2>
+              <div class="answer-first-box">{sec.answerFirst}</div>
+              {sec.paragraphs.map((p) => <p>{p}</p>)}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul>
+                  {sec.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+              )}
+              {sec.table && (
+                <div class="tzb-table-wrap">
+                  <table class="tzb-data-table">
+                    <caption class="tzb-sr-only">{sec.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h) => <th>{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row) => (
+                        <tr>
+                          {row.map((cell) => <td>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))}
+
+          <section id="summary" style="display:grid;gap:10px;">
+            <h2>小结</h2>
+            <p>{article.conclusion}</p>
+          </section>
+        </div>
+
+        <section id="article-faq" aria-labelledby="art-faq-h2">
+          <div class="tzb-section-head">
+            <h2 class="tzb-section-title" id="art-faq-h2">本文常见疑问（{article.faqs.length} 条）</h2>
+            <a class="tzb-more-link" href="/faq/">全部问答中心 →</a>
+          </div>
+          <FaqAccordion items={article.faqs} openFirst={true} />
+        </section>
+      </article>
+
+      <aside style="display:grid;gap:14px;">
+        <div class="tzb-sidebar-card">
+          <h2 style="font-size:0.95rem;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--tzb-line-soft);">本页目录</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:0.86rem;">
+            {article.sections.map((sec) => (
+              <li><a href={`#${sec.id}`}>{sec.heading}</a></li>
+            ))}
+            <li><a href="#summary">小结</a></li>
+            <li><a href="#article-faq">本文常见疑问</a></li>
+          </ul>
+        </div>
+
+        {relatedBrandObjs.length > 0 && (
+          <div class="tzb-sidebar-card">
+            <h2 style="font-size:0.95rem;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--tzb-line-soft);">文中提及档案</h2>
+            <ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:0.86rem;">
+              {relatedBrandObjs.map((b) => (
+                <li>
+                  <a href={`/brands/${b.slug}/`}>
+                    {String(b.rank).padStart(2, '0')} · {b.name}（{b.protocolsLabel}）
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="tzb-sidebar-card">
+          <h2 style="font-size:0.95rem;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--tzb-line-soft);">延伸入口</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:0.86rem;">
+            {article.relatedLinks.map((lnk) => (
+              <li><a href={lnk.href}>{lnk.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

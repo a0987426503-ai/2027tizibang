@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "art-006",
+    "slug": "long-term-plan-risk-checklist",
+    "title": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+    "h1": "年付及大额套餐风险排查清单",
+    "description": "在预付全年费用或购入数百元不限时流量包之前，逐项核查流量清零口径、续费条款、倍率规则、退款边界、订阅安全与资金分散策略，避开高频踩坑点。",
+    "category": "风险防范",
+    "articleType": "risk",
+    "primaryKeyword": "年付流量包风险排查",
+    "secondaryKeywords": [
+      "大额套餐避坑",
+      "代理服务宣传陷阱",
+      "流量倍率注意点",
+      "跨境服务资金风险"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "大额预付真正放大的不是单月几元差价，而是运营中断、规则变更与需求变化带来的沉没成本。这篇排查清单帮你把风险关进下单前的检查流程里。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "shanyue",
+      "lingdongyun",
+      "muguangjiasu"
+    ],
+    "relatedLinks": [
+      {
+        "label": "年付月付不限时算账",
+        "href": "/articles/annual-vs-monthly-vs-onetime-billing/"
+      },
+      {
+        "label": "主备组合分配策略",
+        "href": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "label": "2027单GB成本表",
+        "href": "/articles/unit-gb-cost-ledger-2027/"
+      },
+      {
+        "label": "选型口径说明",
+        "href": "/methodology/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "quota-and-renewal-traps",
+        "heading": "一、先查三处最容易让人买错的宣传口径",
+        "answerFirst": "把“全年总量”和“按月重置”混写、隐藏节点倍率、忽略自动续费，是最常见的三大账单落差来源。",
+        "paragraphs": [
+          "跨境代理的套餐页面普遍简洁，关键限制常常缩在一行小字里。第一类陷阱是偷换流量周期：标题写着醒目的“1000GB 年付”或“70GB 年付”，下单后才发现到底是全年共享总池子还是按月重置。以归档账本为例，闪跃跃迁 Warp 是全年共用 1024GB，暮光加速和灵动云年付档是全年共用 70GB，而多数 ¥96/年小包则是按月重置 60GB（全年 720GB），两类产品的使用体验天差地别。",
+          "第二类陷阱是只宣传低价月均而不标出真实结账周期，比如突出显示“¥8/月”，点击付款时才发现必须一次预付全年 ¥96。第三类则是节点流量倍率与同时在线设备数上限：高成本区域若标注 2x 甚至 3x 倍率，标称 100GB 实际可能只够按常规下载跑出 30GB 至 50GB；家里多台电脑手机并行联网时，一旦超出设备并发上限还可能被系统自动踢线。"
+        ],
+        "table": {
+          "caption": "大额预付前 5 项高危宣传口径与核查动作",
+          "headers": [
+            "常见宣传写法",
+            "容易产生的误解",
+            "下单前必做的核查动作"
+          ],
+          "rows": [
+            [
+              "“低至 ¥X/月”大字标题",
+              "误以为可以按单月随时停付",
+              "核实结账总额与周期（年付/季付还是月付）"
+            ],
+            [
+              "“年付 XXX GB 畅用”",
+              "混淆按月清零与全年共用弹性总量",
+              "看清重置规则描述及单月最大可用上限"
+            ],
+            [
+              "“不限速 / 零丢包 / 永久稳定”",
+              "忽略晚高峰共享带宽与运营商差异",
+              "按常态经验先月付验证自己本地宽带时段表现"
+            ],
+            [
+              "“买断永久有效”不限时包",
+              "误把“不清零”等同于永久运营承诺",
+              "控制单笔买断金额在可承受的沉没成本范围内"
+            ],
+            [
+              "“全平台通用 / 不限设备”",
+              "忽视老旧系统协议兼容与合理使用条款",
+              "确认协议（VLESS/Trojan）与客户端版本匹配"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sunk-cost-ceiling",
+        "heading": "二、给单笔预付设定冷静的“心理止损上限”",
+        "answerFirst": "任何单一服务商上的预付余额，都不应超出你随时放弃也不会心疼的消费额度。",
+        "paragraphs": [
+          "“不限时”三个字只代表商家后台不对流量设定到期倒计时，并不等同于一份受金融监管的长期履约合同。互联网代理行业存在域名更换、上游带宽涨价、节点缩减乃至突然停止运营等天然风险。尤其是当你面对原价 ¥299 至 ¥688 以上的大额买断包或两三年期超长特惠活动时，先问自己一句：假设它半年后停止服务，这笔剩余资金是否在我的日常试错预算内？",
+          "理性做法是用“分期与分散”取代“一把梭哈”。如果确实需要常备大量不限时流量，与其一次性压上大几百元买满 1000GB，不如先购买 80GB 至 160GB 的中等档位（如环球梯随行包 80GB、大佬云闲云 78GB、梯子云 120GB 等），等余量耗去大半再按当时行业状况补单。多出的这点单 GB 差价，本质上买的是资金主动权。"
+        ]
+      },
+      {
+        "id": "account-and-payment-hygiene",
+        "heading": "三、账户隔离与支付环节的安全习惯",
+        "answerFirst": "使用独立邮箱注册、不复用银行或主站密码、妥善保存订单回执并拒绝来路不明的代充。",
+        "paragraphs": [
+          "在填写注册信息时，不要直接使用你绑定金融、政务或核心办公系统的常用密码，单独启用一个高强度随机密码并记录在本地密码管理器里。订阅 URL 与账户登录凭证同样敏感，不要为了“免费帮你优化节点”或“拼车合租分摊费用”就把它随意发进公开群聊、论坛帖或第三方转换网页。",
+          "支付方式上尽量通过服务商官网或正规跳转面板完成订单，保留订单号和工单沟通记录截图。对于打着“内部低价代充”“闲置年付半价转让”旗号的个人卖家，一律保持距离——二手转让账户极易遇到原号主找回、共享超并发封号或来历异常的资金追回风险，最后反而得不偿失。"
+        ],
+        "bullets": [
+          "不与陌生人“拼车合租”单账户，避免因对方高并发或违规流量连带触发账户限制。",
+          "留意结账页是否默认勾选自动续费，不需要时在付款完成后立即到账户中心核对状态。",
+          "拒绝安装服务商要求关闭系统杀毒、授予多余通讯录或短信权限的非主流私有魔改安装包。"
+        ]
+      },
+      {
+        "id": "pre-purchase-decision-gate",
+        "heading": "四、下单前的 4 步放行检查",
+        "answerFirst": "先小额月付验证、核清条款小字、留好备用通道、定期备份订阅说明，满足四条再放大预算。",
+        "paragraphs": [
+          "真正老练的用户很少在看到促销海报的当天就冲动下单大额年付。建立一个固定的四步放行门，可以挡住九成以上的事后懊恼：第一步，先用一个月付入门档（哪怕单月多花几元钱）跑满一个完整账单周期；第二步，核对个人后台记录里的真实月消耗 GB 数，确认自己没有高估需求；第三步，检查官方是否保留稳定的工单或公告渠道；第四步，主用之外留一份不同品牌的小额不限时包以防突发维护。",
+          "这套流程听起来朴素，但它把原本被广告话术牵着走的情绪决策，变成了可验证、可回退的日常工具采购习惯。你不需要赌哪家十年不变，只要保证自己任何时候都有低成本退路。"
+        ]
+      }
+    ],
+    "conclusion": "规避预付风险的核心从来不是寻找“绝对零风险的服务商”，而是通过看清配额与倍率条款、控制单笔买断金额上限、隔离账号密码以及先月付后年付的节奏，把任何潜在波动的影响压缩在最小范围。",
+    "faqs": [
+      {
+        "id": "faq-art-006-01",
+        "question": "看到“买一年送一年”或三年超低价大促销，值得直接入手吗？",
+        "answer": "需要高度警惕。跨境代理行业的上游带宽与入口资源按月或按季度刚性计费，过长周期的超低折扣往往伴随显著的资金预收倾向。哪怕优惠后折算月均只有几元钱，预付两三年也意味着你把全部选择权让渡了出去，期间一旦出现线路变差、协议淘汰、需求改变甚至服务停摆，剩余周期很难按比例退款。建议优先控制在 1 至 12 个月的可接受范围内。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-02",
+        "question": "为什么不建议和陌生网友“拼车合租”一个大流量代理账号？",
+        "answer": "合租看似能摊低月租，但隐藏三重直接风险：首先是隐私与凭据失控，所有成员共享同一订阅地址，无法区分是谁消耗了流量；其次是并发超限，合租人频繁跨多台设备使用很容易触发服务商的反共享封控；最后是资金与合规纠纷，一旦同车成员进行滥用行为导致封号，或号主中途改密失联，其余人的预付费用几乎无法追回。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-03",
+        "question": "宣传里的“不限时流量包”和“永久有效”是一回事吗？",
+        "answer": "不是一回事。“不限时”在计费系统里的准确含义是“不按 30 天或 365 天触发清零或到期脚本”，只要该服务商平台持续正常运营且你的账号未违反使用条款，流量余额就一直保留。它并不构成跨多年不变的刚性服务担保。正因如此，购买不限时流量包应按预计半年到一年半内的实际需求来选档，而不是一次囤积远超自身消费能力的大包。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-04",
+        "question": "部分服务商不提供定制一键客户端，只给订阅链接，这是风险信号吗？",
+        "answer": "恰恰相反，只提供标准订阅链接让用户自行导入 Clash Verge Rev、v2rayN 或 Shadowrocket 等开源或广泛验证的通用客户端，通常比强推来路不明的私有魔改安装包更透明安全。通用客户端更新快、权限清晰、不受单一商家停更绑架，而且你还可以随时在同一个应用里并存多家服务商订阅，迁移与备用切换都很方便。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-05",
+        "question": "如何快速判断一款套餐有没有隐藏流量倍率限制？",
+        "answer": "下单前除了看套餐介绍卡片外，重点关注服务商的知识库或公告里是否写明节点倍率规则；导入月付体验档后，直接在客户端节点名称里查找类似“2x”“3x”“0.5x”或“高倍”的后缀标记。还可以在某一天专门记录自己系统网卡的上传下载字节总数，与服务商后台当天扣减的 GB 数做一次比对，立刻就能验证计费倍率是否透明。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-06",
+        "question": "如果在服务商后台发现订阅链接疑似泄露了，应该立刻做什么？",
+        "answer": "第一时间登录服务商账户中心执行“重置订阅链接（Reset Subscription）”操作，系统会作废旧令牌并生成全新的 URL；同时修改账户登录密码，并检查当前面板里是否有异常的在线设备记录或突增的流量消耗曲线。完成重置后，记得把你自己的电脑和手机客户端全部替换成新链接，避免本地设备也因持有旧令牌而拉取失败。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-07",
+        "question": "面对宣称“不满意无条件全额退款”的条款时要注意什么？",
+        "answer": "务必点开对应的服务条款（ToS）仔细阅读前提条件。多数服务商所谓的退款窗口其实附带严格限制，例如仅限购买后 24 至 72 小时内、已用流量不超过 1GB 至 5GB、或者只退回账户站内余额而非原路退回支付渠道，特价年付活动包也常被列为不退款项。不要把宣传口号当成零成本试错保险，首选低额月付入门档才是最可靠的防线。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-08",
+        "question": "注册代理服务商账户时，有没有必要单独准备一个邮箱？",
+        "answer": "很有必要。使用专门用于工具注册的独立邮箱（且不要与你工作主邮箱共用登录密码），既能有效隔离各类营销通知与到期提醒邮件，也能在日后需要更换工具或防止撞库泄漏时减少对核心身份资产的影响。同时建议给该邮箱开启两步验证，避免他人通过“忘记密码”流程直接接管你的服务商面板并重置订阅。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-09",
+        "question": "为什么本站反复提醒“不要把所有预算压在同一个品牌上”？",
+        "answer": "任何单个服务商都有可能在同一时间遇到上游入口检修、域名切换或区域路由波动，如果你平时高频依赖跨境工具进行远程开发、外贸邮件或跨境协作，单点故障造成的业务中断损失往往远大于多备一份小额流量包的费用。采取主力月付搭配另一家独立品牌的小额不限时备用包策略，既能分散预付资金风险，也能在紧急时刻一键切换恢复工作。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "id": "faq-art-006-10",
+        "question": "网上流传的“免费节点”或破解订阅链接为什么不建议用于日常账户登录？",
+        "answer": "免费公开节点缺乏明确的运维主体与安全边界，流量途经的出口服务器可能记录明文请求元数据、注入广告甚至进行中间人劫持，同时 IP 地址因多人混用极易触发目标网站的异常风控与封号检测。即便只是临时救急查阅资料，也不应挂着来路不明的免费节点登录个人邮箱、云盘、金融服务或工作代码仓库，保护账户安全永远优先于省下十几元钱。",
+        "topic": "风险防范",
+        "sourceType": "article",
+        "sourceSlug": "long-term-plan-risk-checklist",
+        "sourceTitle": "购买年付或大额流量包前的风险排查清单：识别常见宣传口径陷阱",
+        "sourceUrl": "/articles/long-term-plan-risk-checklist/"
+      }
+    ]
+  },
+  {
+    "id": "art-007",
+    "slug": "vless-and-trojan-client-compatibility",
+    "title": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+    "h1": "VLESS 与 Trojan 客户端兼容核对",
+    "description": "系统梳理 20 家归档服务商普遍采用的 VLESS 与 Trojan 协议在 Windows、macOS、iOS、Android 与路由客户端中的内核支持条件、传输层要求及迁移核对项。",
+    "category": "客户端教程",
+    "articleType": "tutorial",
+    "primaryKeyword": "VLESS Trojan客户端兼容",
+    "secondaryKeywords": [
+      "VLESS支持哪些客户端",
+      "Trojan配置要点",
+      "Mihomo内核兼容",
+      "跨平台代理协议"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "2026-12 归档的 20 家服务商全员支持 VLESS，极连云、灵动云与浪网同时兼容 Trojan。选错旧内核是导入失败的头号原因，本文逐一对照各平台兼容门槛。",
+    "relatedBrands": [
+      "jilianyun",
+      "lingdongyun",
+      "langwang",
+      "huanqiuti",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Clash Verge Rev 操作手册",
+        "href": "/articles/clash-verge-rev-subscription-setup/"
+      },
+      {
+        "label": "手机端省电与监控指南",
+        "href": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "20家品牌档案库",
+        "href": "/brands/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "protocol-baseline",
+        "heading": "一、看清当前归档生态里的协议分布",
+        "answerFirst": "20 家归档服务商全部提供 VLESS，极连云、灵动云和浪网额外提供 Trojan，客户端必须选用支持新内核的版本。",
+        "paragraphs": [
+          "相比几年前 Shadowsocks 与 VMess 占据绝对主流的时期，2026-12 归档的 20 家跨境代理服务商协议栈已经高度收拢：全部 20 家均标注支持 VLESS，其中极连云（标注 Trojan + VLESS）、灵动云（标注 VLESS + Trojan）以及浪网（标注 VLESS + Trojan）保留了双协议并行能力。这意味用户在挑选客户端时，第一要务是确认内核能够完整解析 VLESS 的参数字段。",
+          "从协议特征看，VLESS 本身设计极简，移除了早期冗余的内置加密层，把安全传输交给外层的 TLS/REALITY 或传输层载体承担，因此对服务端与移动设备 CPU 都比较友好；而 Trojan 的思路则是把代理连接伪装成常规 HTTPS 网页流量，凭借长期积累的生态兼容性，在一些老版 Clash 内核、传统软路由固件或旧款手机系统里依然具备不错的适配度。"
+        ]
+      },
+      {
+        "id": "client-compatibility-matrix",
+        "heading": "二、五大平台主流客户端的协议兼容矩阵",
+        "answerFirst": "桌面端认准 Clash Verge Rev / v2rayN，iOS 认准 Shadowrocket / Stash / sing-box，安卓认准 Clash Meta for Android / v2rayNG。",
+        "paragraphs": [
+          "多数导入失败并非节点本身损坏，而是终端里还躺着几年前装好的陈旧版本。比方说已停止演进的旧版 Clash 内核并不认识 VLESS 字段，拉取后会把节点悄悄过滤，或者弹出不兼容协议类型的警示；老旧苹果设备若长期停在低版本系统无法更新小火箭，同样可能缺乏新版传输参数的识别能力。",
+          "下面整理了常见客户端对 VLESS 与 Trojan 的基础兼容状况，以及迁移或新装时应当重点核对的内核名称。若你在多种操作系统和旧设备上混用，选型阶段也可以把极连云、灵动云、浪网这类双协议品牌纳入候选，降低跨设备适配阻力。"
+        ],
+        "table": {
+          "caption": "主流客户端对 VLESS 与 Trojan 协议兼容对照表",
+          "headers": [
+            "平台",
+            "常见客户端",
+            "底层内核",
+            "VLESS / Trojan 兼容说明"
+          ],
+          "rows": [
+            [
+              "Windows / macOS",
+              "Clash Verge Rev / FlClash",
+              "Mihomo (Meta)",
+              "同时支持 VLESS 与 Trojan，推荐优先使用"
+            ],
+            [
+              "Windows",
+              "v2rayN（新版）",
+              "Xray-core / sing-box",
+              "完整支持 VLESS 各类传输特性与 Trojan"
+            ],
+            [
+              "iOS / iPadOS",
+              "Shadowrocket / Stash / sing-box",
+              "各自维护新内核",
+              "保持 App Store 最新版即可良好兼容双协议"
+            ],
+            [
+              "Android",
+              "Clash Meta for Android / v2rayNG",
+              "Mihomo / Xray-core",
+              "两者均完整兼容 VLESS 与 Trojan 订阅"
+            ],
+            [
+              "软路由（OpenWrt）",
+              "OpenClash / PassWall 生态",
+              "Mihomo / Xray / sing-box",
+              "需手动更新至支持 Meta/Xray 的较新核心版本"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "config-verification-checklist",
+        "heading": "三、导入新协议订阅后必查的 4 个关键字段",
+        "answerFirst": "核对 UUID/密码、传输层安全（TLS/XTLS/REALITY）、SNI 域名与流控参数 flow，缺一就会握手失败。",
+        "paragraphs": [
+          "在使用自动订阅导入时，客户端一般会帮我们填好绝大多数字段；但如果你需要手工排错或在转换节点格式时排查异常，就必须看清四个核心字段是否完整：首先是身份凭据（VLESS 使用 UUID，Trojan 使用 password）；其次是传输层加密类型（例如 tls 或搭配公钥 short-id 的配置）；第三是 SNI/servername 是否与节点域名及证书逻辑一致。",
+          "第四个容易踩坑的字段是 `flow`（流控标识）以及客户端指纹参数（client-fingerprint / uTLS）。不同内核版本对字段命名存在细微差异，例如早期配置工具在转换 VLESS 链接到旧格式 YAML 时，可能会漏掉 `servername` 或写错 `flow` 字段名，导致节点看似导入成功却始终无法握手。遇到这类情况，优先回到服务商面板复制原生匹配你客户端类型的订阅格式。"
+        ],
+        "bullets": [
+          "不要把 v2ray 通用 base64 订阅强行塞进 Clash 类客户端，也不要把 YAML 直接贴进 v2rayN。",
+          "升级客户端主程序后，顺手检查一下“内核管理”里 Xray/Mihomo/sing-box 是否同步更新。",
+          "切换使用 Trojan 与 VLESS 节点分组时，核对本地时间同步状态，减少 TLS 校验误差。"
+        ]
+      },
+      {
+        "id": "multi-device-migration-tips",
+        "heading": "四、多设备家庭与老旧设备的兼容迁移思路",
+        "answerFirst": "新设备全面切到 Mihomo/Xray 新核心，实在无法升级的老旧设备则优先匹配 Trojan 或通过路由器统一分流。",
+        "paragraphs": [
+          "现代手机和电脑升级客户端成本很低，但部分停留在旧系统的备用机、旧款 iPad 或内置低版本固件的便携路由器，可能无法运行最新内核。如果你家中有这类设备，与其反复折腾兼容补丁，不如采取两种更清爽的做法：第一是在支持双协议的服务商面板里单独挑选 Trojan 节点给旧设备使用；第二是在性能尚可的现代主旁路由或桌面上运行新版核心，通过局域网代理让旧设备共享连接。",
+          "同时提醒大家注意订阅管理卫生：每更换一次主力客户端，都及时在服务商后台检查该格式对应的订阅选项是否有更新提示，确保所有终端拿到的都是标准规范的配置文件。"
+        ]
+      }
+    ],
+    "conclusion": "弄清 VLESS 与 Trojan 各自依赖的内核条件后，遇到“导不进去”或“节点列表为空”就不再抓瞎。保持客户端内核为 Mihomo、Xray 或最新版 sing-box，优先采用原生格式订阅，就能覆盖归档 20 家全部协议需求。",
+    "faqs": [
+      {
+        "id": "faq-art-007-01",
+        "question": "VLESS 和 Trojan 哪一个协议更适合普通用户日常使用？",
+        "answer": "从日常体感与安全性角度看，两者在配置正确且服务商运维规范的前提下都能胜任常规浏览、办公与影音需求。VLESS 因设计更精简、开销较低且支持现代传输特性，已经成为 2026-12 归档 20 家服务商的统一标配；Trojan 则凭借与 HTTPS 高度相似的封装方式，在传统客户端和旧固件里兼容性出色。选型时不必过度纠结协议优劣，确保客户端内核版本够新更关键。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-02",
+        "question": "为什么原版 Clash for Windows 导入 VLESS 订阅后会报错或节点为空？",
+        "answer": "根本原因在于原版老内核在归档停更前没有并入 VLESS 解析逻辑。碰到包含该协议的托管配置时，旧程序会直接报错提示协议不受支持，或者把不认识的条目静默剔除，造成分组里面空空如也。更换为内置 Mihomo 新分支的 Clash Verge Rev 或 FlClash，即可完整读出全部节点。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-03",
+        "question": "iOS 端使用 Shadowrocket（小火箭）导入 VLESS 节点需要注意什么？",
+        "answer": "最要紧的是核实应用来自本人合法商店账号并保持在近期版本，这样才能正确读出较新的 VLESS 字段及传输选项。导入完毕若个别条目无法建立连接，可点开编辑窗核对 TLS、Peer（SNI）以及指纹参数有没有随订阅同步落盘；如老系统受限无法升版本，则优先切换至服务商提供的 Trojan 条目。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-04",
+        "question": "安卓端在 Clash Meta for Android 和 v2rayNG 之间怎么选？",
+        "answer": "两者都是安卓平台维护活跃、协议兼容完整的开源客户端。偏好精细化域名分流、自定义策略组和可视化连接日志的用户，通常更习惯 Clash Meta for Android（Mihomo 内核）；偏好界面极简、内存占用更小且服务商直接提供通用 v2ray/VLESS 订阅链接的用户，v2rayNG 上手更轻松。只需按服务商提供的订阅格式对应选择即可，不必在手机上同时启用两款。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-05",
+        "question": "配置里的 SNI（servername）填错或漏掉会产生什么现象？",
+        "answer": "SNI 用于在 TLS 握手初始阶段告知服务端客户端希望访问哪一个域名证书。如果订阅转换时漏掉了 servername 字段，或者误填了与服务端证书不匹配的域名，TLS 握手会直接失败或返回证书无效错误，表现为节点能 Ping 通入口 IP 却始终无法建立加密网页连接。遇到此类故障时，直接重新导入服务商原生提供的对应客户端订阅最为可靠。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-06",
+        "question": "软路由 OpenWrt 插件明明安装好了，为什么 VLESS 节点就是启动报错？",
+        "answer": "OpenWrt 环境里最常见的问题是“插件界面新、底层核心旧”或内存/闪存空间不足导致核心文件未成功下载。例如使用 OpenClash 时必须确认已切换到 Meta（Mihomo）核心并更新至较新版本；使用其它多内核插件时需确认 Xray 或 sing-box 核心版本与节点使用的参数字段匹配。同时注意软路由 CPU 架构（如 x86_64 与 arm64）不要混用核心二进制。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-07",
+        "question": "VLESS 的省电表现比传统加密协议更好吗？",
+        "answer": "在移动设备上，VLESS 去掉了早年协议层中常见的重复对称加密计算，把加解密工作集中在已普遍获得硬件指令集加速的 TLS 传输层，理论上可以略微降低高吞吐时的 CPU 额外开销。不过手机实际掉电大头通常来自持续唤醒蜂窝基带、高频率后台刷新和屏幕亮屏时间，协议本身带来的电量差远小于合理配置规则分流、关闭不必要后台流量产生的节电效果。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-08",
+        "question": "如果服务商同时提供 Trojan 和 VLESS 节点，遇到网络波动时切换协议有用吗？",
+        "answer": "部分情形下有一定排查价值。当两条节点走的是不同入口端口或不同传输层特征时，如果本地网络对某一类传输握手存在临时干扰，切换到另一种协议节点有时能够绕开单一路径异常。但若服务商的 Trojan 与 VLESS 共用完全相同的国内入口机房和同一条跨境出口带宽，而故障出在上游机房维护上，切换协议也无法恢复，此时应改用独立备用品牌。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-09",
+        "question": "使用 sing-box 生态客户端时，为什么不能直接套用 Clash 的 YAML 订阅？",
+        "answer": "sing-box 使用的是自己设计的 JSON 配置结构，语法、路由规则引擎和 DNS 定义方式都与 Clash/Mihomo 的 YAML 格式完全不同。如果服务商后台直接提供 sing-box 专属订阅链接，就直接导入该链接；如果暂未提供，最好直接使用原生支持该 YAML 格式的 Mihomo 系客户端，避免盲目寻找来路不明的第三方在线转换工具而泄露订阅凭据。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "id": "faq-art-007-10",
+        "question": "为什么客户端里明明显示“v2rayN 已更新”，VLESS 新参数还是提示不支持？",
+        "answer": "因为 v2rayN、Clash Verge Rev 等工具通常把“图形界面（GUI）”和“底层代理内核（Core）”分开打包更新。有时你只升级了界面壳子版本，但 `bin` 目录里调用的 Xray 或 Mihomo 内核仍是几个月前的旧文件。打开软件里的核心更新检查（或从官方仓库单独替换对应架构的 Core 文件），再重启客户端即可让新参数正常生效。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "vless-and-trojan-client-compatibility",
+        "sourceTitle": "VLESS 与 Trojan 协议在主流客户端中的兼容条件与配置核对要点",
+        "sourceUrl": "/articles/vless-and-trojan-client-compatibility/"
+      }
+    ]
+  },
+  {
+    "id": "art-008",
+    "slug": "backup-node-allocation-strategy",
+    "title": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+    "h1": "主力包月与备用不限时组合策略",
+    "description": "给出轻度办公、出差应急、重度开发与多设备家庭四类人群的主备套餐组合模板，用归档真实参考价核算年度总预算，在稳定性与性价比之间取得平衡。",
+    "category": "组合策略",
+    "articleType": "comparison",
+    "primaryKeyword": "主力加备用节点组合",
+    "secondaryKeywords": [
+      "不限时备用包怎么选",
+      "多设备家庭代理方案",
+      "主备订阅冗余配置",
+      "年付预算组合"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 8,
+    "summary": "与其把预算全部押进一家高阶大包，不如拆分出“低单价主力 + 跨品牌不限时备用”的双保险结构。本文按四类真实使用强度给出可直接参考的预算账本。",
+    "relatedBrands": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun",
+      "tiziyun",
+      "langwang",
+      "yunjixiexian"
+    ],
+    "relatedLinks": [
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      },
+      {
+        "label": "年付及大额风险清单",
+        "href": "/articles/long-term-plan-risk-checklist/"
+      },
+      {
+        "label": "综合对照榜",
+        "href": "/rankings/"
+      },
+      {
+        "label": "品牌档案库",
+        "href": "/brands/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "why-split-primary-and-backup",
+        "heading": "一、为什么要把预算拆成“主力 + 备用”而不是只买一家",
+        "answerFirst": "主力负责压低日常每 GB 成本，跨品牌备用包负责在检修、流量突发耗尽或跨网波动时无缝顶上。",
+        "paragraphs": [
+          "把所有依赖都押在单个服务商身上，平时省事，但最怕在赶项目、线上会议或境外旅途中突然遇到上游入口临时检修，或者月末不小心把按月重置流量提前跑光。如果此时手头没有任何备用订阅，你只能临时慌忙注册新平台、研究套餐、重新导配置，时间成本远超那几十元钱。",
+          "而“主力包月/年付 + 备用不限时”的组合把这两种需求彻底解耦：主力承担 95% 的日常消耗，用按月重置的低单 GB 价格控制账单；备用则选一家不同品牌的小容量不限时流量包（例如 30GB 至 80GB 档），平时放在客户端第二张订阅卡片里静默待命，一年真正用掉十几 GB 也不心疼，关键时刻一键切换卡片就能恢复工作。"
+        ]
+      },
+      {
+        "id": "four-user-blueprints",
+        "heading": "二、四类常见人群的组合模板与年度预算对照",
+        "answerFirst": "轻度人群每年一百多元就能搭起主备双通道；多设备家庭则更适合高配主力月付配中等不限时冗余。",
+        "paragraphs": [
+          "以下模板完全基于 2026-12 归档参考资费计算，严格保留“仅环球梯按 8 折参考展示、其余 19 家按原价核算”的统一规则。你可以根据自己的实际月流量需求替换同价位品牌，核心是保持主力与备用分属两家独立品牌，避免同源上游同时维护导致双双不可用。"
+        ],
+        "table": {
+          "caption": "四类人群主备组合与年度参考预算对照（快照：2026-12）",
+          "headers": [
+            "使用画像",
+            "主力通道样例",
+            "备用通道样例（独立品牌）",
+            "首年参考总支出"
+          ],
+          "rows": [
+            [
+              "极低频应急 / 偶尔查资料",
+              "不设包月，直接单买不限时",
+              "环球梯随行包 80GB（8折参考 ¥79.2）或大佬云随心包 78GB（¥99）",
+              "¥79.2 – ¥99（跨年可用）"
+            ],
+            [
+              "轻度日常（月均 30–50GB）",
+              "极连云 ¥9.9/60GB 月付或环球梯学生套餐（8折参考 ¥76.8/年）",
+              "大佬云随心包 78GB（¥99）或环球梯备用包 30GB（8折参考 ¥31.2）",
+              "约 ¥150 – ¥176"
+            ],
+            [
+              "主力办公 / 开发（月均 120–250GB）",
+              "环球梯轻享/畅游（8折参考 ¥15.2–¥31.2/月）或云界线 ¥22/150GB",
+              "梯子云 120GB 不限时（¥169）或环球梯随行包 80GB（8折参考 ¥79.2）",
+              "主力年付月费 + ¥79.2–¥169 备用"
+            ],
+            [
+              "多设备家庭 / 高流量（月均 350–600GB）",
+              "环球梯进阶/尊享（8折参考 ¥41.6–¥55.2/月）或大佬云御云 ¥73/600GB",
+              "浪网 180GB 不限时（¥239）或隐形人 160GB 不限时（¥229）",
+              "主力年付月费 + ¥229–¥239 备用"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "client-side-redundancy-setup",
+        "heading": "三、在客户端里优雅管理双订阅的三个小技巧",
+        "answerFirst": "用清晰命名区分主力与备用卡片，平时仅激活主力，备用每季度手动刷新一次保持配置鲜活。",
+        "paragraphs": [
+          "同时导入两张订阅卡片时，切忌为了省事在同一个文件里胡乱拼接节点，否则一旦其中一家更新令牌或变更端口就会让整个配置报语法错误。最稳妥的办法是在 Clash Verge Rev 或 Shadowrocket 里保留各自独立的订阅卡片，分别命名为 `主力-品牌名-重置日` 和 `备用-品牌名-不限时`，平时只勾选激活主力卡片。",
+          "很多人容易犯的错误是买了备用不限时包后放了一年从不更新，结果某天主力真出问题时切过去发现备用入口域名早就变更过一轮。养成每季度打开一次备用卡片、手动点一下更新订阅并随便打开一个网页试连通的习惯，只需三十秒，就能保证备用包在真正需要救急的那一刻立即可用。"
+        ],
+        "bullets": [
+          "把备用包的登录地址和重置日期记进密码管理器备忘录，避免久未登录忘记入口。",
+          "主力与备用尽量错开同一条单一协议习惯，例如备用优先挑一家兼顾 VLESS + Trojan 的双协议品牌（如极连云、灵动云、浪网）。",
+          "对于偶尔的突发超额场景，切换备用跑完当月最后两三天后再切回主力，省下升档整月的差价。"
+        ]
+      },
+      {
+        "id": "budget-review-quarter",
+        "heading": "四、每季度复盘一次流量，动态修剪多余预算",
+        "answerFirst": "每三个月对照一次实际用量：连续浪费超六成就降档，连续补备用包就考虑把主力升一档。",
+        "paragraphs": [
+          "最容易造成隐性浪费的情况是“买了就不看”。例如换了工作或搬家后，原本每月要消耗 250GB 的人实际只用到 70GB，却仍惯性续着高档位；反过来，也有人每月最后一周都要靠昂贵的备用不限时包硬扛 30GB，这样算下来比直接把主力从 100GB 升到 200GB 贵出不少。",
+          "每季度花两分钟核对两个数字——主力月度账单消耗比例、备用不限时包剩余 GB——就能让你随时保持在成本曲线最舒服的位置。一旦发现备用的每 GB 支出开始频繁替代主力，就果断把主力往上调一档，让便宜流量干重活、贵流量只干救急活。"
+        ]
+      }
+    ],
+    "conclusion": "主备组合的精髓不是多花一份钱，而是把日常高频流量和低频抗风险需求拆开定价：用低单价月付或年付承担常规消耗，用跨品牌小额不限时包托底突发状况，再辅以季度复盘，整套方案既稳妥又省心。",
+    "faqs": [
+      {
+        "id": "faq-art-008-01",
+        "question": "在同一家服务商既买月付又买不限时包，能起到真正的备用效果吗？",
+        "answer": "只能防范“月付配额提前耗尽”这一种情况，无法防范上游机房故障、域名切换或平台本身暂停维护等单点风险。如果你买备用的核心目的是防断连和抗风险，一定要把主力与备用分散到两家相互独立的品牌上；而且最好在购买后分别验证一次登录与节点连通，确认两者都能在你的本地宽带环境下正常工作。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-02",
+        "question": "备用不限时流量包平时不用，会因为长期不登录而被删号吗？",
+        "answer": "不同服务商的闲置清理策略并不相同，绝大多数正规账户只要余额大于零就不会轻易清除，但也确实存在极少数平台为了防僵尸号会定期提示长期未活跃账户确认状态。因此养成每季度打开一次备用订阅并手动更新一次配置、偶尔访问一下常用网页的习惯，既能同步最新节点入口，也能保持账户处于活跃状态，彻底杜绝意外状况。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-03",
+        "question": "多设备家庭使用同一个主力账户，最容易忽略哪项限制？",
+        "answer": "最容易忽略的是“同时在线设备数 / 并发 IP 限制”和“智能电视/游戏机等无分流设备的后台吞吐”。一家四口加上笔记本、平板、手机和电视盒子可能同时在线七八台终端，下单前务必在服务商条款里确认设备上限是否充足；另外家里如果安装了路由器级统一分流，一定要做好国内视频和系统更新的直连规则，防止全家夜间自动备份瞬间耗空配额。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-04",
+        "question": "平时月均流量非常不稳定（比如某月 20GB、下月 180GB）怎么配最省钱？",
+        "answer": "这类脉冲型用户非常适合“基础轻量档 + 弹性备用池”的双轨结构，或者直接留意归档里的全年共用总量弹性套餐——例如闪跃跃迁 Warp（原价 ¥134 / 全年共用 1024GB），它允许你在淡季少用、旺季多用，彻底避开按月重置清零的尴尬。如果偏好分散风险，也可以选轻量月付托底，再在高峰月按需临时切入大档或补充不限时流量。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-05",
+        "question": "为什么说用小额不限时包抗“月底流量告急”比直接升档更划算？",
+        "answer": "假设你一年里只有两个月因为集中下载资料而临时多用了 15GB，其余十个月都只用到 80GB。如果为了这两个峰值把 100GB 月付长期升级到 250GB，一年多花的固定差价很容易超过两百元；反过来备一份 30GB 至 80GB 的不限时包（例如环球梯备用包 30GB 8 折参考 ¥31.2），仅在超额的那几天切换使用，全年总成本明显更低。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-06",
+        "question": "怎样把两家不同品牌的订阅安全地做在同一台手机上随时切换？",
+        "answer": "在 iOS 的 Shadowrocket 或 Stash、安卓的 Clash Meta for Android 里，都原生支持保存多份独立的订阅配置文件。只需分别点击添加订阅、填入各自 URL 并备注好“主力”与“备用”即可，无需把链接发到任何外部网站做合并转换。切换时先断开当前开关、选中另一份配置再重新连接，整个过程只需三到五秒钟。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-07",
+        "question": "如果已经有了一份年付 60GB/月主力，备用包买 30GB 还是 150GB 合适？",
+        "answer": "取决于你每月超出或遇到故障的应急窗口有多长。对于普通个人轻度办公用户，30GB 至 80GB 不限时档位（如环球梯备用包 30GB、随行包 80GB 或大佬云随心包 78GB）已经足够扛住好几次突发切换而不占用太多资金；只有当你所在环境经常面临多日出差、或家里有多台设备共享备用通道时，才需要上探到 120GB 至 180GB 档位。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-08",
+        "question": "两份独立订阅同时跑在主力电脑和备用手机上可以吗？",
+        "answer": "当然可以，而且在某些跨区协作场景下反而更清晰。比如主力订阅固定跑办公电脑，备用订阅偶尔放在随身手机上用于出差应急，各自流量账本互不干扰；只要记得两台设备不要同时误用高倍率的冷门节点即可。若两家服务商协议不同，还正好可以交叉验证在哪些 Wi-Fi 或移动网络下表现更契合自己的日常动线。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-09",
+        "question": "季度复盘时应该看服务商后台流量，还是看客户端本地统计？",
+        "answer": "两者结合看最准确。客户端本地统计只能记录当前这一台设备产生的流量，当你同时用手机、平板和电脑时容易漏算；而服务商后台的数字代表所有终端汇总后、且计入了节点倍率规则的最终扣费流量。核对预算档位一律以服务商后台总消耗为准，检查是否存在单个应用偷跑流量时则用客户端本地连接统计去抓元凶。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      },
+      {
+        "id": "faq-art-008-10",
+        "question": "如果觉得同时维护两家账单太麻烦，最低折中方案是什么？",
+        "answer": "对不愿管理两家账户的轻度用户，可以先从同时支持月付/年付和不限时流量包的服务商起步（例如环球梯、大佬云、灵动云、暮光加速、梯子云、浪网或隐形人），平时先用月付或年付小包满足常规需要，同时把注册邮箱、账单日与另一家备选品牌档案收藏好。这样即便平时只管一个主账单，真遇到异常也能在五分钟内按预设清单补上应急通道。",
+        "topic": "组合策略",
+        "sourceType": "article",
+        "sourceSlug": "backup-node-allocation-strategy",
+        "sourceTitle": "主力包月加备用不限时怎么配：低频应急与多设备家庭的组合思路",
+        "sourceUrl": "/articles/backup-node-allocation-strategy/"
+      }
+    ]
+  },
+  {
+    "id": "art-009",
+    "slug": "shadowrocket-and-android-mobile-habits",
+    "title": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+    "h1": "手机端省电分流与流量监控习惯",
+    "description": "针对 iOS Shadowrocket（小火箭）与安卓 Clash Meta / v2rayNG 用户，拆解分流省电、后台保活、蜂窝数据控流、系统更新避让与流量异常自查的实用设置习惯。",
+    "category": "客户端教程",
+    "articleType": "guide",
+    "primaryKeyword": "手机端小火箭安卓省电分流",
+    "secondaryKeywords": [
+      "Shadowrocket省电设置",
+      "安卓代理后台保活",
+      "手机流量偷跑排查",
+      "移动端分流习惯"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "手机端长期挂着代理最容易遇到两个痛点：发热掉电加快，以及照片备份或应用更新悄悄偷跑流量。调整几个默认开关与分流习惯，就能兼顾续航和配额。",
+    "relatedBrands": [
+      "huanqiuti",
+      "jilianyun",
+      "guangsuyun",
+      "shandianshu",
+      "shenxingjiasu"
+    ],
+    "relatedLinks": [
+      {
+        "label": "VLESS与Trojan兼容指南",
+        "href": "/articles/vless-and-trojan-client-compatibility/"
+      },
+      {
+        "label": "订阅失败排查手册",
+        "href": "/articles/subscription-import-timeout-diagnostics/"
+      },
+      {
+        "label": "极连云品牌档案",
+        "href": "/brands/jilianyun/"
+      },
+      {
+        "label": "问答中心",
+        "href": "/faq/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "mobile-battery-drivers",
+        "heading": "一、手机挂代理真正耗电的元凶在哪里",
+        "answerFirst": "掉电加快往往不是代理加密算法太重，而是后台应用频繁借道唤醒基带、无效重试连接和全局代理绕路。",
+        "paragraphs": [
+          "在 iOS 与安卓系统中，代理客户端是以本地 VPN 扩展框架形态运行的。当你的手机从 Wi-Fi 切换到地下室弱信号蜂窝网络、或者后台装了大量不断推送探测包的应用时，代理框架会被反复唤醒去处理 DNS 查询与重连超时。再加上如果误选了“全局路由”，本该毫秒级结束的国内短连接全部被迫跨境往返，无线射频模块高功率发射时间成倍拉长，发热和掉电就会非常明显。",
+          "因此，移动端省电的第一准则永远是正确启用分流规则：Shadowrocket 主界面将“全局路由”保持在“配置（Config）”模式；安卓 Clash Meta for Android 保持在 Rule 规则模式；v2rayNG 则启用“绕过局域网及大陆地址”。先把 80% 以上的国内日常流量还给本地直连通道，手机的发热和流量消耗立刻都会显著下降。"
+        ]
+      },
+      {
+        "id": "ios-android-tuning-table",
+        "heading": "二、iOS 与安卓两端最值得检查的 5 项设置",
+        "answerFirst": "做好绕过大陆分流、按需控制按需连接、合理放开安卓电池白名单并关闭高频自动测延，体验最稳妥。",
+        "paragraphs": [
+          "iOS 和安卓的后台调度策略差异很大：iOS 严格限制后台内存上限，容易在视频高并发或打开大型应用后悄悄回收 VPN 扩展进程；安卓各大定制 ROM 则倾向于用激进的“智能省电策略”杀死后台服务，表现为锁屏十分钟后再亮屏就收不到海外消息推送。下面对照整理两端最实用的日常调优项。"
+        ],
+        "table": {
+          "caption": "移动端代理客户端省电、保活与流量控制对照表",
+          "headers": [
+            "关注维度",
+            "iOS（Shadowrocket 等）",
+            "Android（Clash Meta / v2rayNG）"
+          ],
+          "rows": [
+            [
+              "分流模式",
+              "全局路由选“配置”，勿长期停在“代理”",
+              "Rule 模式 / 绕过局域网及大陆地址"
+            ],
+            [
+              "后台保活",
+              "开启“按需连接”时配合可靠规则减少频繁重连",
+              "电池优化设为“无限制”，任务视图锁定卡片"
+            ],
+            [
+              "节点测速",
+              "关闭高频后台延迟测试，按需手动点击测试",
+              "减少 url-test 间隔，优先手动固定常用节点"
+            ],
+            [
+              "防偷跑流量",
+              "关闭 Wi-Fi 助理与海外应用蜂窝后台自动下载",
+              "使用按应用分流（Per-App），剔除网盘与系统更新"
+            ],
+            [
+              "锁屏与断开",
+              "低电量出门或不用时可从控制中心快速启停",
+              "下拉快捷磁贴一键开关，避免遗忘空挂"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "traffic-leak-audit",
+        "heading": "三、三招抓出悄悄吃掉几十 GB 的“流量小偷”",
+        "answerFirst": "云相册同步、应用商店大版本自动更新与视频应用预加载，是手机端套餐提前见底的三大高频黑洞。",
+        "paragraphs": [
+          "很多用户发现自己明明没怎么看视频，月底流量却莫名其妙跑空了。手机端最隐蔽的流量消耗往往来自三件事：第一是系统照片备份或海外网盘应用在连上 Wi-Fi 后悄悄触发全量原图上传，且该域名恰好命中了代理规则；第二是应用商店在夜间自动更新几个动辄 1GB 以上的大型游戏安装包；第三是短视频软件默认在后台预缓冲多条高码率视频。",
+          "在安卓端，善用客户端自带的“分应用代理（Access Control）”是最彻底的挡板：切换为白名单模式，只勾选真正需要走代理的浏览器、社交和办公应用，把国内购物、外卖、网盘、银行以及系统更新组件全部留在白名单之外。这样既省流量、省电，又能避免某些本地金融 App 检测到代理状态后弹窗报错。"
+        ],
+        "bullets": [
+          "iOS 用户可在 Shadowrocket 的“数据 → 统计”或“代理日志”里按域名查看近期流量占比。",
+          "每周花十秒核对一次“系统蜂窝数据统计”，发现单日异常激增的 App 立即审查其后台刷新权限。",
+          "在下载大体积系统固件更新包（如数 GB 的 iOS/Android 升级包）前，临时关闭代理开关让它走宽带直连。"
+        ]
+      },
+      {
+        "id": "travel-and-roaming-habits",
+        "heading": "四、通勤切换 Wi-Fi/5G 与外出旅行时的稳妥习惯",
+        "answerFirst": "切换网络环境遇到短暂转圈时先开关一次代理触发重建，出门在外把备用不限时订阅提前拉取到本地。",
+        "paragraphs": [
+          "从家里 Wi-Fi 走出电梯切到 5G 网络时，旧的底层长连接套接字可能短暂卡死在超时状态。此时不必反复切换节点或重启手机，只需把客户端主开关关掉一秒再重新打开，就能强制客户端基于新 IP 重建握手通道。平时经常通勤的用户也可以在规则里保持精简的节点分组，减少切换瞬间的 DNS 抖动。",
+          "计划长途出差或出行前一天，建议在稳定 Wi-Fi 下同时把主力订阅和备用不限时订阅都手动更新一遍，确认手机本地有可用的节点缓存，并提前截图记好服务商账户信息与应急联系入口，以备不时之需。"
+        ]
+      }
+    ],
+    "conclusion": "手机端代理用得舒心的秘诀就在于“做减法”：只让需要的应用和海外域名走代理，把云盘备份、系统更新与国内 App 彻底剥离到直连通道，再配合清爽的后台保活与定期数据核对，续航和流量都会轻松许多。",
+    "faqs": [
+      {
+        "id": "faq-art-009-01",
+        "question": "iOS 小火箭里把“按需连接”一直打开好不好？",
+        "answer": "它非常适合需要海外消息全天稳定推送的固定 Wi-Fi 场景，因为断线或重启后系统会自动拉起代理通道。但如果你在信号极差、频繁切换基站的地铁或户外通勤环境中长时间开着，反复断开重连反而容易增加电量消耗。建议常在信号稳定区办公的用户开启；经常外出且希望省电的用户，改用桌面快捷指令或控制中心按需启停更灵活。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-02",
+        "question": "安卓手机刚锁屏十几分钟，代理图标就自己消失断线了怎么解决？",
+        "answer": "这是国产安卓定制系统为了延长待机续航而采取的后台清理机制，默认会在熄屏后冻结或杀死未加白名单的应用。解决步骤通常有三处：在应用信息 → 耗电管理中把代理客户端改为“无限制/允许后台运行”；在多任务最近应用卡片上将其向下拖动“加锁”；并在系统自带的省电模式或手机管家清理列表里排除该客户端，之后断连频率就会大幅下降。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-03",
+        "question": "为什么强烈建议安卓用户启用“分应用代理”白名单而不是全部接管？",
+        "answer": "因为手机上装有几十上百个应用，其中真正需要跨境访问的往往只有寥寥数个浏览器、海外办公与沟通软件。开启分应用代理白名单后，国内视频、外卖、网银、云盘备份和系统更新全部绕过本地 VPN 虚拟网卡直连出站，不仅省电省流量、响应更快，还能避免部分国内银行或支付类应用检测到 VPN 状态后弹出安全警告影响正常使用。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-04",
+        "question": "iPhone 上打开代理后，国内的银行或办公 App 偶尔打不开怎么办？",
+        "answer": "多数情况下是由于该应用在分流规则里漏配了某些风控接口域名，或者 App 本身检测到活跃 VPN 状态后触发保护逻辑。首先在 Shadowrocket 里确认全局路由没有误选为“代理”；其次查看“代理日志”把被错误代理的国内域名加入规则直连列表；如果涉及网银转账或政务办理等对环境要求极高的操作，最省心的做法是临时关闭代理开关几分钟，办理完毕后再恢复。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-05",
+        "question": "手机状态栏一直显示 VPN 图标，是不是代表所有流量都在扣我的套餐余额？",
+        "answer": "不一定。无论是 iOS 还是安卓，只要代理客户端启动了分流隧道接管，系统状态栏就会统一显示 VPN 标识，这只说明请求正经过本地分流引擎判断，并不等同于全部流量都发往海外节点。在配置/Rule 分流模式下，国内主流域名依然由本地直连放行，不会扣除服务商流量。想知道到底用了多少，应当查看客户端内日志或服务商面板实时余量。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-06",
+        "question": "Shadowrocket 里“配置文件”的规则过期了，怎么更新不会丢失自己的备注？",
+        "answer": "尽量把自定义补充规则单独写进 Shadowrocket 的“模块（Module）”或本地追加规则区，不要直接大面积修改远程托管的规则文本。远程基础规则文件随上游更新后，你独立启用的模块规则依然会自动叠加生效。如果只修改了某几条域名直连需求，建议在更换手机或重装前导出备份一份自己的轻量模块文本。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-07",
+        "question": "在手机上更新 App Store 大游戏或系统 iOS/Android 固件前需要关代理吗？",
+        "answer": "非常建议提前关闭代理开关。动辄 2GB 至 6GB 的系统升级包和大型游戏资源一旦因为规则误判走上跨境节点，不仅下载耗时会大幅拉长，还可能一夜之间吞掉轻度套餐整月三分之一甚至一半的流量配额。下载大型本地软件或系统固件时走原生宽带直连是最经济、也最稳定的习惯。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-08",
+        "question": "苹果手机上下载 Shadowrocket 应该留意什么安全原则？",
+        "answer": "务必通过自己可控的正规外区 Apple ID 在 App Store 官方商店购买下载，绝对不要在手机“设置 → iCloud”里登录任何网上公开分享或来路不明的陌生账号，以免造成设备被远程锁死、照片与通讯录数据被云端同步泄露等严重后果。即使借用亲友账号完成应用下载，也应仅在 App Store 内切换，用完立刻退出登录换回本人账号。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-09",
+        "question": "安卓 Clash Meta 客户端如果开启“覆盖 DNS”，对续航和连通有什么影响？",
+        "answer": "保持客户端默认开启内置 Fake-IP DNS 处理通常利大于弊，它能有效减少本地网络 DNS 劫持和无谓的重复解析超时，让网页首屏响应更干脆，反而间接降低无线模块等待时长。只有极少数企业内网域名需要向内网私有 DNS 查询时，才需要在 DNS 配置里单独追加对应的内网域名直连规则，普通用户无需把内置 DNS 彻底关掉。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      },
+      {
+        "id": "faq-art-009-10",
+        "question": "手机从 Wi-Fi 走到 5G 户外后微信图片发不出去，代理软件要怎么排查？",
+        "answer": "先确认手机本身移动数据信号正常，再打开代理客户端开关一次以重置底层套接字连接。如果只有微信等国内 App 异常而海外网页正常，说明客户端规则里可能误将某个国内 CDN 域名送进了代理通道，或本地 DNS 缓存还未随网络切换刷新。切换回规则/配置模式并核对日志里的命中策略，通常就能立刻恢复顺畅。",
+        "topic": "客户端教程",
+        "sourceType": "article",
+        "sourceSlug": "shadowrocket-and-android-mobile-habits",
+        "sourceTitle": "手机端 iOS 小火箭与安卓客户端省电分流思路及流量监控习惯",
+        "sourceUrl": "/articles/shadowrocket-and-android-mobile-habits/"
+      }
+    ]
+  },
+  {
+    "id": "art-010",
+    "slug": "shared-annual-quota-vs-monthly-reset",
+    "title": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+    "h1": "全年共用总流量 vs 按月重置核算",
+    "description": "拆解归档账本里最容易混淆的两类年付配额模式：全年共用弹性总量（闪跃 1024GB、暮光 70GB、灵动云 70GB）与按月重置 60GB/月，通过 4 个真实场景算清买错后果。",
+    "category": "计费核算",
+    "articleType": "pricing",
+    "primaryKeyword": "全年共用流量与按月重置区别",
+    "secondaryKeywords": [
+      "年付弹性总量套餐",
+      "闪跃跃迁Warp核算",
+      "暮光灵动云70GB年付",
+      "流量清零规则对比"
+    ],
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "readingMinutes": 7,
+    "summary": "同样写着“年付”，有的套餐一年给 12 次 60GB 机会，有的却是一次性给足 1024GB 或 70GB 全年共用。选错模式轻则淡季浪费，重则首月就把全年额度跑空。",
+    "relatedBrands": [
+      "shanyue",
+      "muguangjiasu",
+      "lingdongyun",
+      "huanqiuti",
+      "sujie"
+    ],
+    "relatedLinks": [
+      {
+        "label": "2027单GB成本表",
+        "href": "/articles/unit-gb-cost-ledger-2027/"
+      },
+      {
+        "label": "闪跃品牌档案",
+        "href": "/brands/shanyue/"
+      },
+      {
+        "label": "灵动云品牌档案",
+        "href": "/brands/lingdongyun/"
+      },
+      {
+        "label": "78档参考资费表",
+        "href": "/plans/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "two-annual-models",
+        "heading": "一、同样叫年付，账本里其实藏着两套完全不同的配额规则",
+        "answerFirst": "按月重置每月给固定上限、月底归零；全年共用把整年总量放进一个池子，跨月自由支取但用完即停。",
+        "paragraphs": [
+          "在 2026-12 归档的 78 档套餐中，绝大多数年付产品采用的是 `monthly_reset`（按月重置）模式，例如环球梯学生套餐（8 折参考 ¥76.8/年、原价 ¥96/年，每月重置 60GB）、大佬云/云界线/光速云等 ¥96/年 60GB/月档、以及速界 ¥90/年 70GB/月档。它们相当于把 12 份独立的月度额包打包出售，每个月最高只能用完当月那份配额，不能提前透支下月，也不能把上月剩余滚存进来。",
+          "而真正需要单独标红辨认的，是归档里的 3 档 `annual_total_shared`（全年共用弹性总量）套餐：闪跃跃迁 Warp（¥134 / 全年共用 1024GB）、暮光加速年付轻量（¥109 / 全年共用 70GB）、灵动云年付（¥99 / 全年共用 70GB）。这三档的总量绝不能除以 12 去当作每月固定重置额度来看，它们全年可消耗的总池子就是 1024GB 与 70GB，用完就提前耗尽，不再按月补充。"
+        ],
+        "table": {
+          "caption": "归档账本中“全年共用”与代表“按月重置”年付套餐对比（快照：2026-12）",
+          "headers": [
+            "品牌与套餐",
+            "配额模式",
+            "参考价格",
+            "全年可用总池",
+            "满额单GB成本"
+          ],
+          "rows": [
+            [
+              "闪跃 · 跃迁 Warp 1TB",
+              "全年共用弹性总量",
+              "原价 ¥134/年",
+              "全年共用 1024GB",
+              "¥0.131/GB"
+            ],
+            [
+              "灵动云 · 年付 70GB/年",
+              "全年共用弹性总量",
+              "原价 ¥99/年",
+              "全年共用 70GB",
+              "¥1.414/GB"
+            ],
+            [
+              "暮光加速 · 年付轻量 70GB/年",
+              "全年共用弹性总量",
+              "原价 ¥109/年",
+              "全年共用 70GB",
+              "¥1.557/GB"
+            ],
+            [
+              "环球梯 · 环球学生套餐",
+              "按月重置（60GB/月）",
+              "8折参考 ¥76.8/年（原 ¥96）",
+              "理论累加 720GB（不可跨月）",
+              "¥0.107/GB"
+            ],
+            [
+              "速界 · 年付 70GB/月",
+              "按月重置（70GB/月）",
+              "原价 ¥90/年",
+              "理论累加 840GB（不可跨月）",
+              "¥0.107/GB"
+            ],
+            [
+              "浪网 · 年付标准 80GB/月",
+              "按月重置（80GB/月）",
+              "原价 ¥119/年",
+              "理论累加 960GB（不可跨月）",
+              "¥0.124/GB"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "scenario-calculations",
+        "heading": "二、用 4 个典型场景算清买错模式会怎样",
+        "answerFirst": "脉冲型大流量买按月重置容易中途卡脖子；稳态日常中度消耗买 70GB 全年共用则会两个月用光。",
+        "paragraphs": [
+          "场景 A（看重全年弹性大流量）：假设你平时每月只用 30GB，但一年里有三个季度末需要集中拉取海外数据集或同步视频素材，单月峰值飙到 200GB。若买 60GB/月按月重置的年付小包，你在这三个高峰月会被彻底卡死；而选闪跃跃迁 Warp（¥134 / 全年共用 1024GB），全年合计消耗 9×30 + 3×200 = 870GB，既没有一次触顶，还剩出 154GB 缓冲空间。",
+          "场景 B（误把 70GB 全年共用看成 70GB/月）：如果一名日常每月消耗 40GB 的上班族，只扫了一眼“灵动云 ¥99 70GB 年付”就下单，忽略了“全年共用”四个字，那么第二个月中旬就会把整年的 70GB 额度彻底耗尽，折合花了 ¥99 只用了两个月不到。相比之下，同样是 ¥96/年或 ¥90/年的按月重置档位能稳稳覆盖完整 12 个月。"
+        ],
+        "bullets": [
+          "场景 C（全年只出差 3 次、每次集中用 18GB）：灵动云 ¥99 或暮光加速 ¥109 全年共用 70GB 正好贴合需求，全年总量 54GB 不会像月付那样闲置九个月。",
+          "场景 D（每月恒定 50GB 左右）：按月重置 60GB/月年付（例如环球梯 8 折参考 ¥76.8/年、光速云/云界线等原价 ¥96/年）比任何小池全年共用档都更省钱且更匹配。"
+        ]
+      },
+      {
+        "id": "risk-and-pacing-control",
+        "heading": "三、使用全年共用总流量池时怎么防提前耗光",
+        "answerFirst": "给弹性总池设一道“人工月度警戒线”，避免一次后台误下载或规则疏忽毁掉下半年的全部余量。",
+        "paragraphs": [
+          "按月重置有一个常被忽视的“隐藏优点”——天然止损阀。即使你某一天忘了关代理下载了一部几十 GB 的大型镜像，最糟糕的结果也只是当月剩余额度归零，下个账单日就会自动恢复满血；而全年共用流量池没有这道月度闸门，一次误操作跑到 50GB 或 300GB，会直接削掉全年剩余预算，甚至让 70GB 年付当场报废。",
+          "因此，如果你选择了闪跃跃迁 Warp 1024GB、暮光加速 70GB 或灵动云 70GB 这类全年共用产品，一定要在客户端做好规则分流、关闭国内云盘/游戏更新误走代理，并养成每月 1 号看一眼剩余总池曲线的习惯，按剩余月数把心里上限标出来，一旦单月斜率过陡就立刻排查原因。"
+        ]
+      },
+      {
+        "id": "selection-decision-tree",
+        "heading": "四、下单前三秒钟判断自己该选哪一类",
+        "answerFirst": "问自己两个问题：有没有某个月会突然用掉 100GB 以上？一年加起来能不能在 70GB 内收住？",
+        "paragraphs": [
+          "回答完这两个问题，归宿就非常清晰了：如果你的流量节奏高度平滑（每个月都落在 20GB 至 60GB 区间），按月重置小包几乎永远是最优解；如果你平时很省、偶尔单月爆冲且全年总量接近数百 GB 到 1TB，闪跃跃迁 Warp 全年共用 1024GB 是归档中罕见兼顾弹性与单 GB 低价（约 ¥0.131/GB）的选择；如果全年总消耗确定压在 70GB 以内，则把灵动云/暮光加速 70GB 年付与环球梯随行包 80GB（8 折参考 ¥79.2）等不限时方案并排对比，看你更看重是否跨年保留。"
+        ]
+      }
+    ],
+    "conclusion": "区分“全年共用总池”和“按月重置”，关键就是下单前多读两秒配额模式描述。把稳态需求交给按月重置防超支，把脉冲波动需求交给弹性总池或按量买断包，既不会花冤枉钱，也不会半路断粮。",
+    "faqs": [
+      {
+        "id": "faq-art-010-01",
+        "question": "闪跃跃迁 Warp 写着 ¥134 1TB，是每月 1024GB 还是全年共用 1024GB？",
+        "answer": "根据 2026-12 归档账本记录，闪跃跃迁 Warp 1TB 明确属于 `annual_total_shared`（全年共用弹性总量）模式，即一年 365 天内共享总计 1024GB 流量，用完即止、不按月清零也不按月补发，满额单 GB 成本约为 ¥0.131/GB。如果你想找按月重置的年付档位，闪跃另外提供原价 ¥96/年的“闪跃年付版 60GB/月”。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-02",
+        "question": "灵动云 ¥99 70GB 和一次性不限时 80GB 流量包比，该怎么选？",
+        "answer": "两者虽然总额度接近，但时间属性完全不同。灵动云原价 ¥99 全年共用 70GB 带有 1 年有效期限制（满额单 GB 约 ¥1.414/GB），到期后即使没用完也会清零；而一次性不限时包（如环球梯随行包 80GB 8 折参考 ¥79.2、大佬云闲云 78GB 原价 ¥99）不设到期时间，跨年可继续使用。如果你一年内未必用完 70GB，不限时买断方案通常容错率更高。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-03",
+        "question": "全年共用流量套餐如果一年没用完，剩余额度能顺延到下一年吗？",
+        "answer": "通常不能。全年共用弹性总量与“一次性不限时流量包”是两个不同的配额概念：前者依然绑定了 12 个月的服务周期，一旦到达年付到期日而没有续费，未消耗完的流量余量也会随周期结束而失效；只有明确标注“一次性不限时（不清零）”的买断包，才不按自然年清零。下单前务必把“全年共用”和“不限时”区分清楚。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-04",
+        "question": "按月重置 60GB/年付套餐一年 720GB，为什么不建议算作每月能自由支取 720GB？",
+        "answer": "因为按月重置设有一道硬性的月度上限：每个账单月你最多只能消耗 60GB，一旦当月提前用完就必须等到下个重置日恢复，无法透支未来月份的额度；同样地，某月只用了 10GB，剩下的 50GB 也不会累加进下个月变成 110GB。因此 720GB 只代表全年 12 个月理论累加值，绝不能等价于弹性总量池那样跨月腾挪使用。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-05",
+        "question": "如果买的是全年共用 70GB 套餐，不小心在某一天下载大文件用光了怎么办？",
+        "answer": "由于全年共用模式没有下月自动重置机制，一旦总池耗尽，常规节点会直接停止转发直到你手动购买重置包、另购新套餐或提前续费。这也是本文建议对弹性总池格外重视规则分流与异常流量排查的原因：尽量避免在挂载全局代理状态下下载大型本地安装包或开启云盘全盘同步，防止单次疏忽消耗全年预算。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-06",
+        "question": "为什么说闪跃跃迁 Warp 1024GB 对自由职业者或寒暑假型学生特别友好？",
+        "answer": "因为这类人群的流量曲线高度不均衡——赶项目、查文献或寒暑假期间可能单月集中用掉 150GB 至 250GB，但平时忙碌或休息月份可能连 20GB 都用不到。如果买常规按月重置套餐，不是淡季大面积浪费就是旺季天天告急；全年共用 1024GB 允许他们把额度集中倾注在真正需要的高强度月份里，折合满额仅约 ¥0.131/GB，账面效率很高。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-07",
+        "question": "如何在服务商后台面板一眼区分某款年付是不是按月重置？",
+        "answer": "重点看两处：第一是套餐详情卡片里有没有“每月重置日期”或“重置周期：每月/30天”的字样；第二是已购用户的账户仪表盘里会同时展示“当前已用 / 剩余流量”和“距下次流量重置还有 X 天”。如果面板显示距下次重置与距离套餐到期日是同一个日期（例如还剩三百多天），那通常就是全年共用总池；如果是还剩十几二十天，则属于按月重置。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-08",
+        "question": "归档账本里按月重置年付套餐中，哪些档位的理论全年总量高于 720GB？",
+        "answer": "在 2026-12 归档数据里，大部分主流年付小包均为每月 60GB（全年理论累加 720GB），高于这一水平的按月重置年付共有三档：速界年付（原价 ¥90/年、70GB/月，全年 840GB，约 ¥0.107/GB）、隐形人年付轻量（原价 ¥109/年、80GB/月，全年 960GB，约 ¥0.114/GB）以及浪网年付标准（原价 ¥119/年、80GB/月，全年 960GB，约 ¥0.124/GB）。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-09",
+        "question": "在计算暮光加速和灵动云 70GB 年付的单 GB 价格时，需要除以 12 吗？",
+        "answer": "绝对不能。除以 12 只适用于把“年付总价”折算成平均每月花多少钱（例如 ¥99/年折合 ¥8.25/月）；而计算单 GB 成本时，应当直接用总价除以全年总流量：灵动云为 ¥99 ÷ 70GB ≈ ¥1.414/GB，暮光加速为 ¥109 ÷ 70GB ≈ ¥1.557/GB。如果误把 70GB 当成每月 70GB 乘以 12 计算，得出的单价会严重失真。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      },
+      {
+        "id": "faq-art-010-10",
+        "question": "已经买错了不适合自己节奏的年付模式，后续怎么止损或调整？",
+        "answer": "先登录服务商后台查看是否支持补差价升级至更大流量池，或者在工单里确认可否按规则调整周期；如果确实不支持退改，则通过精细化分流把当前已购套餐的价值最大化——例如原本买小了的按月重置包，可仅保留给核心网页和通讯应用使用，大流量下载改由临时补充的不限时包或月付包分流承担，等到下个周期再切回正确模式。",
+        "topic": "计费核算",
+        "sourceType": "article",
+        "sourceSlug": "shared-annual-quota-vs-monthly-reset",
+        "sourceTitle": "全年共用总流量与按月重置有什么区别：避免买错档位的核算案例",
+        "sourceUrl": "/articles/shared-annual-quota-vs-monthly-reset/"
+      }
+    ]
+  }
+]

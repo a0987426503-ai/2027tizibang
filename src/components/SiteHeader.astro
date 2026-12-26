@@ -1,0 +1,109 @@
+---
+import { SITE_CONFIG } from '../lib/site-config';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+<header class="tzb-header">
+  <div class="tzb-wrap tzb-header-inner">
+    <a class="tzb-brand-link" href="/" aria-label={`${SITE_CONFIG.name} 首页`}>
+      <img class="tzb-brand-mark" src="/brand/favicon.svg" alt="" width="28" height="28" decoding="async" />
+      <span>{SITE_CONFIG.name}</span>
+    </a>
+
+    <nav class="tzb-nav-desktop" aria-label="主导航">
+      {SITE_CONFIG.primaryNav.map((item) => (
+        <a
+          class:list={['tzb-nav-link', { 'is-active': isActive(item.href) }]}
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="tzb-header-actions">
+      <a class="tzb-search-btn" href={SITE_CONFIG.utilityNav.href} aria-label="站内检索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <span class="tzb-search-text">{SITE_CONFIG.utilityNav.label}</span>
+      </a>
+
+      <button
+        type="button"
+        class="tzb-menu-toggle"
+        id="tzb-menu-btn"
+        aria-expanded="false"
+        aria-controls="tzb-mobile-drawer"
+        aria-label="展开导航菜单"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="tzb-mobile-drawer" id="tzb-mobile-drawer">
+    <nav aria-label="移动端主导航">
+      <ul class="tzb-mobile-nav-list">
+        {SITE_CONFIG.primaryNav.map((item) => (
+          <li>
+            <a
+              class:list={['tzb-mobile-nav-link', { 'is-active': isActive(item.href) }]}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span>{item.label}</span>
+              <span class="tzb-mono" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="tzb-mobile-nav-link" href="/tools/">
+            <span>对比与测算工具</span>
+            <span class="tzb-mono" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="tzb-mobile-nav-link" href="/search/">
+            <span>站内检索</span>
+            <span class="tzb-mono" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('tzb-menu-btn');
+    const drawer = document.getElementById('tzb-mobile-drawer');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', '展开导航菜单');
+        btn.focus();
+      }
+    });
+  })();
+</script>

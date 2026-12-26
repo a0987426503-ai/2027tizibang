@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllUniqueFaqs, getSiteCounts, buildFaqJsonLd } from '../../lib/data';
+
+const faqs = getAllUniqueFaqs();
+const counts = getSiteCounts();
+
+const jsonLd = buildFaqJsonLd(faqs);
+---
+<BaseLayout
+  title="问答中心 — 全站常见疑问检索与答案索引 | 2027梯子帮"
+  description={`完整接入 2027梯子帮全部 ${counts.uniqueFaqCount} 条去重问答（覆盖首页口径、20家品牌档案与全部已发布文章），支持按来源筛选与关键词检索。`}
+  canonicalPath="/faq/"
+  jsonLd={jsonLd}
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>问答中心</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">2027梯子帮 · 常见疑问检索库</h1>
+      <p class="tzb-page-lead">
+        汇总当前全站 {counts.uniqueFaqCount} 条去重问答（首页口径 {counts.homeFaqCount} 条、品牌档案 {counts.brandFaqCount} 条、正式文章 {counts.articleFaqCount} 条），支持实时搜索、来源筛选与展开阅读完整答案。
+      </p>
+    </header>
+
+    <div class="tzb-filter-bar" role="region" aria-label="问答筛选">
+      <input
+        id="faq-q"
+        class="tzb-input"
+        type="search"
+        placeholder="输入品牌名、协议、年付或关键词…"
+        aria-label="搜索问答"
+        style="flex:1 1 220px;"
+      />
+      <select id="faq-src" class="tzb-select" aria-label="按来源筛选">
+        <option value="all">全部来源（{counts.uniqueFaqCount}）</option>
+        <option value="home">站点口径（{counts.homeFaqCount}）</option>
+        <option value="brand">品牌档案（{counts.brandFaqCount}）</option>
+        <option value="article">文章专题（{counts.articleFaqCount}）</option>
+      </select>
+      <span id="faq-count" class="tzb-mono" style="font-size:0.82rem;color:var(--tzb-ink-sub);">共 {faqs.length} 条</span>
+    </div>
+
+    <div class="tzb-faq-list" id="faq-hub-list">
+      {faqs.map((item) => (
+        <details
+          class="tzb-faq-item"
+          data-src={item.sourceType}
+          data-text={`${item.question} ${item.answer} ${item.topic} ${item.sourceTitle}`.toLowerCase()}
+        >
+          <summary>{item.question}</summary>
+          <div class="faq-answer">
+            <p>{item.answer}</p>
+            <div class="tzb-faq-meta">
+              <span class="tzb-tag">{item.topic}</span>
+              <a href={item.sourceUrl}>来源：{item.sourceTitle}</a>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const qEl = document.getElementById('faq-q');
+      const srcEl = document.getElementById('faq-src');
+      const countEl = document.getElementById('faq-count');
+      const list = document.getElementById('faq-hub-list');
+      if (!qEl || !srcEl || !list) return;
+
+      function apply() {
+        const q = qEl.value.trim().toLowerCase();
+        const src = srcEl.value;
+        let visible = 0;
+        for (const el of Array.from(list.querySelectorAll('details'))) {
+          const okSrc = src === 'all' || el.dataset.src === src;
+          const okQ = !q || (el.dataset.text || '').includes(q);
+          el.style.display = okSrc && okQ ? '' : 'none';
+          if (okSrc && okQ) visible++;
+        }
+        if (countEl) countEl.textContent = `共 ${visible} 条`;
+      }
+
+      qEl.addEventListener('input', apply);
+      srcEl.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>

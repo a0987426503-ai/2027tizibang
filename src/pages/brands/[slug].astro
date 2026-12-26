@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import PriceDisplay from '../../components/PriceDisplay.astro';
+import CouponButton from '../../components/CouponButton.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+import { getBrands, getBrandPlans, buildFaqJsonLd } from '../../lib/data';
+import { formatUnitGb } from '../../lib/pricing';
+
+export function getStaticPaths() {
+  return getBrands().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = getBrandPlans(brand.slug);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.url}/` },
+      { '@type': 'ListItem', position: 2, name: '品牌库', item: `${SITE_CONFIG.url}/brands/` },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: `${SITE_CONFIG.url}/brands/${brand.slug}/` },
+    ],
+  },
+  buildFaqJsonLd(brand.faqs),
+];
+---
+<BaseLayout
+  title={`${brand.name} 档案：套餐参考价、协议属性与常见问题 | 2027梯子帮`}
+  description={`${brand.name}（本站第${brand.rank}名）档案整理：包含${brand.planCount}档参考套餐、${brand.protocolsLabel}协议说明、计费周期分析与10条专属常见疑问。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span>
+      <a href="/brands/">品牌库</a><span>/</span>
+      <span>{brand.name}</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;">
+        <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+          {String(brand.rank).padStart(2, '0')}
+        </span>
+        <span class="tzb-tag">{brand.lineType}</span>
+        <span class="tzb-tag tzb-mono">{brand.protocolsLabel}</span>
+        {brand.hasHuanqiutiDiscount && <span class="tzb-tag tzb-tag-warn">8折参考口径</span>}
+      </div>
+      <h1 class="tzb-page-h1">{brand.name} 档案与参考套餐对照</h1>
+      <p class="tzb-page-lead">{brand.tagline}</p>
+    </header>
+
+    <div class="tzb-detail-grid">
+      <div class="tzb-detail-main" style="display:grid;gap:20px;">
+        <!-- Overview -->
+        <section class="tzb-panel tzb-panel-pad prose">
+          <h2>概况与定位观察</h2>
+          <p>{brand.summary}</p>
+          <h2>资费与流量结构</h2>
+          <p>{brand.pricingObservation}</p>
+          <h2>选购建议</h2>
+          <p>{brand.selectionNote}</p>
+          <h2>适用场景参考</h2>
+          <ul>
+            {brand.bestFor.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Plans Table -->
+        <section aria-labelledby="brand-plans-h2">
+          <div class="tzb-section-head">
+            <div>
+              <h2 class="tzb-section-title" id="brand-plans-h2">{brand.name} 归档参考套餐（{brandPlans.length} 档）</h2>
+              <p class="tzb-section-sub">
+                {brand.hasHuanqiutiDiscount
+                  ? '主价格按归档原价乘以 0.8 派生为参考值并保留划线原价；最终成交金额以服务商结算页为准。'
+                  : '均按归档真实原价展示，年付方案同步给出折合月均价与一次支付年费。'}
+              </p>
+            </div>
+          </div>
+
+          <div class="tzb-table-wrap">
+            <table class="tzb-data-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>参考价格</th>
+                  <th>流量额度</th>
+                  <th>单 GB 参考</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brandPlans.map(({ plan, price }) => (
+                  <tr>
+                    <td>
+                      <strong>{plan.name}</strong>
+                      <span class="tzb-price-sub">{plan.resetNote}</span>
+                    </td>
+                    <td><span class="tzb-tag">{price.cycleLabel}</span></td>
+                    <td><PriceDisplay price={price} compact={true} /></td>
+                    <td class="tzb-mono">{price.trafficDisplay}</td>
+                    <td class="tzb-mono">{formatUnitGb(price.unitPricePerGb)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 10 Unique Brand FAQs -->
+        <section aria-labelledby="brand-faq-h2">
+          <div class="tzb-section-head">
+            <h2 class="tzb-section-title" id="brand-faq-h2">{brand.name} 常见疑问（{brand.faqs.length} 条）</h2>
+            <a class="tzb-more-link" href="/faq/">全部问答中心 →</a>
+          </div>
+          <FaqAccordion items={brand.faqs} openFirst={true} />
+        </section>
+      </div>
+
+      <!-- Sticky Summary Sidebar -->
+      <aside class="tzb-sidebar-card" aria-label="核心参数速查">
+        <h2 style="font-size:1rem;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--tzb-line-soft);">参数速查卡</h2>
+        <dl class="tzb-kv-list">
+          <div class="tzb-kv-row">
+            <dt>本站名次</dt>
+            <dd class="tzb-mono">第 {brand.rank} 名</dd>
+          </div>
+          <div class="tzb-kv-row">
+            <dt>线路类型</dt>
+            <dd>{brand.lineType}</dd>
+          </div>
+          <div class="tzb-kv-row">
+            <dt>协议支持</dt>
+            <dd class="tzb-mono">{brand.protocolsLabel}</dd>
+          </div>
+          <div class="tzb-kv-row">
+            <dt>归档档位</dt>
+            <dd class="tzb-mono">{brand.planCount} 档</dd>
+          </div>
+          <div class="tzb-kv-row">
+            <dt>邀请码</dt>
+            <dd class="tzb-mono">{brand.inviteCode}</dd>
+          </div>
+          <div class="tzb-kv-row">
+            <dt>优惠码</dt>
+            <dd><CouponButton code={brand.couponCode} /></dd>
+          </div>
+          {brand.officialUrl && (
+            <div class="tzb-kv-row">
+              <dt>参考官网</dt>
+              <dd><a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a></dd>
+            </div>
+          )}
+          <div class="tzb-kv-row">
+            <dt>快照口径</dt>
+            <dd class="tzb-mono">{brand.sourceSnapshotDate}</dd>
+          </div>
+        </dl>
+
+        <a
+          class="tzb-btn tzb-btn-primary"
+          href={brand.affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          style="width:100%;"
+        >
+          前往 {brand.name} 页面
+        </a>
+
+        <p style="font-size:0.78rem;color:var(--tzb-ink-muted);line-height:1.55;">
+          {brand.caveat}
+        </p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--tzb-line-soft);font-size:0.8rem;">
+          <a href="/tools/#brand-compare">与其它品牌对比</a>
+          <a href="/disclosure/">推广说明</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

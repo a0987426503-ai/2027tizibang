@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F3F5F8"/>
+  <g stroke="#DCE3EC" stroke-width="1">
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="90" y1="0" x2="90" y2="630"/>
+    <line x1="1110" y1="0" x2="1110" y2="630"/>
+  </g>
+  <rect x="90" y="90" width="1020" height="450" fill="#FFFFFF" stroke="#CED6E0" stroke-width="2"/>
+  <rect x="90" y="90" width="1020" height="10" fill="#1652F0"/>
+  <g transform="translate(150, 170)">
+    <rect x="0" y="0" width="64" height="64" rx="8" fill="#1652F0"/>
+    <path d="M14 50V16h7v34h-7zm29 0V16h7v34h-7z" fill="#FFFFFF"/>
+    <path d="M21 22h22v6H21v-6zm0 14h22v6H21v-6z" fill="#DDE7FF"/>
+  </g>
+  <text x="234" y="217" fill="#121B26" font-family="PingFang SC, Microsoft YaHei UI, Segoe UI, sans-serif" font-size="44" font-weight="700">2027梯子帮</text>
+  <text x="150" y="318" fill="#121B26" font-family="PingFang SC, Microsoft YaHei UI, Segoe UI, sans-serif" font-size="38" font-weight="600">跨境网络服务实务对照台与参考资费账本</text>
+  <text x="150" y="378" fill="#4A5969" font-family="PingFang SC, Microsoft YaHei UI, Segoe UI, sans-serif" font-size="24">20家核心档案 · 78档参考套餐 · 计费周期与月均成本核算 · 问答索引</text>
+  <rect x="150" y="438" width="248" height="44" rx="4" fill="#E8EEF6" stroke="#1652F0" stroke-width="1.5"/>
+  <text x="174" y="468" fill="#1652F0" font-family="Cascadia Mono, Consolas, monospace" font-size="20" font-weight="600">2027tizibang.top</text>
+</svg>

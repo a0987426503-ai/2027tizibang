@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+---
+<BaseLayout
+  title="联系与信息更正 — Telegram 沟通渠道 | 2027梯子帮"
+  description="2027梯子帮官方指定联系渠道、信息勘误反馈方式与服务边界说明。"
+  canonicalPath="/contact/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>联系与更正</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">联系与信息更正说明</h1>
+      <p class="tzb-page-lead">用于站内资费变动提醒、失效链接反馈、技术表述勘误及合规合作沟通。</p>
+    </header>
+
+    <article class="tzb-panel tzb-panel-pad prose" style="max-width:860px;">
+      <h2>指定联系方式</h2>
+      <p>
+        Telegram 账号：<strong class="tzb-mono">{SITE_CONFIG.telegramHandle}</strong><br />
+        直达链接：<a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegramUrl}</a>
+      </p>
+      <h2>反馈内容建议</h2>
+      <ul>
+        <li>涉及资费或优惠码变更时，请注明对应品牌名、档位名称及发现日期。</li>
+        <li>涉及教程步骤或客户端兼容勘误时，请附系统版本、客户端名称与实际表现。</li>
+      </ul>
+      <h2>服务边界说明</h2>
+      <p>
+        上述 Telegram 仅作为 {SITE_CONFIG.name} 站点本身的信息沟通与勘误通道，并不代表任何第三方机场的官方客服、全天候技术支持、售后工单或退款受理渠道。有关账号、账单或节点异常，请直接联系对应服务商页面提供的官方支持。
+      </p>
+      <h2>纠错处理方式与反馈节奏</h2>
+      <p>
+        当收到可验证的套餐变更、优惠码停用或文档笔误消息后，站点维护方会先回到对应资料源头逐项核对金额、周期、流量重置方式及链接参数，确认无误后再同步修订受影响的档案、资费账本和文章，并在出现实质变动时如实更新页面修改日期。纯粹排版微调不会改变内容修改时间，以免误导读者判断信息时效。
+      </p>
+      <h2>发送线索前可附带的最小信息</h2>
+      <ul>
+        <li>问题页面路径：复制浏览器地址栏中的本站相对路径即可。</li>
+        <li>差异所在字段：例如月付金额、年付总流量口径、优惠码大小写或客户端菜单名称变化。</li>
+        <li>核对依据：简述您在对应公开页看到的新数值与发生日期，请勿发送个人账号密码、订阅链接或支付凭据。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

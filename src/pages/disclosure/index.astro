@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+---
+<BaseLayout
+  title="商业推广关系披露 — 联盟链接与编辑说明 | 2027梯子帮"
+  description="说明 2027梯子帮所含推广链接的性质、外链安全属性、参考价格适用范围以及与各第三方服务商的边界关系。"
+  canonicalPath="/disclosure/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>商业推广关系披露</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">梯子帮 2027 商业链接与合作披露</h1>
+      <p class="tzb-page-lead">集中、透明地说明本站与所收录服务商之间的商业关系及链接规则，避免在阅读过程中重复打扰。</p>
+    </header>
+
+    <article class="tzb-panel tzb-panel-pad prose" style="max-width:860px;">
+      <h2>一、合作收益从哪里来</h2>
+      <p>
+        {SITE_CONFIG.name}（{SITE_CONFIG.domain}）整理了 20 家跨境代理服务商的参考档案，部分外跳入口带有推广合作标识。当读者点开这类入口并在对方站点完成付费订阅时，对方可能向本站支付一笔推广分成。这笔分成由服务商承担，不会抬高读者结账时的原定标价，主要用来覆盖域名续费、资料校对与静态站点维护开销。
+      </p>
+
+      <h2>二、外跳入口怎么标示</h2>
+      <ul>
+        <li>所有直达服务商页面的入口都原样保留对方域名、哈希路由与优惠邀请参数，不做站内遮蔽或暗链中转。</li>
+        <li>涉及商业推广的外部链接统一开启新标签页，并附带赞助与不追踪关系属性，方便浏览器与搜索引擎清晰识别性质。</li>
+        <li>除光速云档案单独登记了官方展示地址外，其余 19 家档案均以已核验的推广入口直达；请不要把本站误认为任何一家服务商的官方门户。</li>
+      </ul>
+
+      <h2>三、排序口径与价格快照边界</h2>
+      <p>
+        站内综合对照榜采用人工持久化顺序，包含业务合作与编辑归档因素，并不代表实时测速成绩或单价自动排位；完整说明可查阅 <a href="/methodology/">评测与排序方法说明</a>。现行资费表以 2026-12 归档快照为准：仅环球梯同步列示单次 8 折参考数（与 HQ66 不二次叠算），其余 19 家统一保留原始标价。下单前的实际金额、续费周期、倍率规则与活动有效性，务必以你在目标商家付款页面当场看到的明细为准。
+      </p>
+
+      <h2>四、售后边界与勘误反馈</h2>
+      <p>
+        本站既不经手用户付款、不留存任何代理账号凭据，也无权处理退款、节点维护或工单投诉；涉及账单与连接问题请直接联系相应商家后台。若你发现档案里的套餐数字、优惠码状态或入口链接失效，可通过 <a href="/contact/">勘误说明页</a> 或 Telegram <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegramHandle}</a> 提交修正线索，核实后我们会同步修订账本记录。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

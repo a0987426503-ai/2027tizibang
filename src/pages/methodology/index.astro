@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBrands, RANKINGS_LOCK } from '../../lib/data';
+
+const brands = getBrands();
+---
+<BaseLayout
+  title="评测与排序方法说明 — 数据口径与排名规则透明公开 | 2027梯子帮"
+  description="说明 2027梯子帮的榜单锁定规则、参考资费口径、年付月均换算方法、全年共用总流量原则及无实测数据时的表述边界。"
+  canonicalPath="/methodology/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>评测与排序说明</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">梯子帮排序口径、计费算法与资料边界</h1>
+      <p class="tzb-page-lead">公开说明本站榜单顺序、资费换算口径、协议资料边界以及商业排序与客观指标之间的区别。</p>
+    </header>
+
+    <article class="tzb-panel tzb-panel-pad prose" style="max-width:860px;">
+      <h2>一、榜单顺序规则</h2>
+      <p>
+        本站榜单顺序由本地持久化锁定文件统一驱动，包含站点业务与编辑排序因素，不等同于独立网络测速成绩：
+      </p>
+      <ul>
+        <li>第 1 名固定为环球梯；第 2 名大佬云；第 3 名云界线。</li>
+        <li>第 4 至第 6 名（{brands.slice(3, 6).map((b) => b.name).join('、')}）在首次建档时一次随机确定并持久化锁定。</li>
+        <li>第 7 名闪跃；第 8 名极连云；第 9 名光速云。</li>
+        <li>第 10 至第 20 名其余 11 家服务商在首次建档时一次随机确定并持久化锁定。</li>
+      </ul>
+      <p class="tzb-mono" style="font-size:0.82rem;color:var(--tzb-ink-muted);">锁定文件版本：{RANKINGS_LOCK.schemaVersion} · 生成时间：{RANKINGS_LOCK.generatedAt}</p>
+
+      <h2>二、参考资费与月均折算口径</h2>
+      <p>
+        站内 78 档套餐均整理自 2026-12 归档参考快照。为了方便在同一尺度下比较长期与短期方案，年付套餐主价格统一优先展示“折合每月成本（年付总额 ÷ 12）”，同时在次级位置清晰保留一次支付年费总额。
+      </p>
+      <ul>
+        <li><strong>环球梯专属参考口径：</strong>站内仅环球梯档位按归档原价乘以 0.8 派生参考价并附划线原价；其余 19 家服务商一律按归档真实原价展示。</li>
+        <li><strong>全年共用总流量：</strong>如“全年共用 1024GB”或“全年共用 70GB”类套餐，只折算年付月均费用，不把全年总流量除以 12 误写为每月固定配额。</li>
+        <li><strong>一次性不限时流量包：</strong>不适用按月摊销，仅列示买断总价、总流量额度及每 GB 参考单价。</li>
+      </ul>
+
+      <h2>三、事实边界与表达原则</h2>
+      <p>
+        本站仅依据可追溯的归档资料与公开协议说明编写档案与教程。缺乏统一环境实测记录时，不编造下载速度、晚高峰延迟、丢包率、节点数量、流媒体解锁结果或用户评价。如对某项参数有疑问，建议前往服务商结算页核对当期条款，并可先通过低门槛月付检验自身网络环境。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

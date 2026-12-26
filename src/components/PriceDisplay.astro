@@ -1,0 +1,30 @@
+---
+import type { ComputedPlanPrice } from '../lib/pricing';
+import { formatCny } from '../lib/pricing';
+
+interface Props {
+  price: ComputedPlanPrice;
+  compact?: boolean;
+}
+
+const { price, compact = false } = Astro.props;
+---
+<div class="tzb-price-cell">
+  <span class="tzb-price-main">{price.headlinePriceText}</span>
+  {price.hasDiscount && !compact && (
+    <span class="tzb-tag tzb-tag-warn" style="margin-left:6px;vertical-align:middle;">{price.discountLabel}</span>
+  )}
+  {price.hasDiscount ? (
+    price.isAnnualBilling ? (
+      <span class="tzb-price-sub">
+        参考年付 {formatCny(price.displayPriceCny)}<span class="tzb-price-strike">{formatCny(price.originalPriceCny)}</span>（一次支付）
+      </span>
+    ) : (
+      <span class="tzb-price-sub">
+        原价<span class="tzb-price-strike">{formatCny(price.originalPriceCny)}</span>{price.cycleLabel === '不限时包' ? ' · 一次买断' : '/月'}
+      </span>
+    )
+  ) : (
+    <span class="tzb-price-sub">{price.secondaryPriceText}</span>
+  )}
+</div>

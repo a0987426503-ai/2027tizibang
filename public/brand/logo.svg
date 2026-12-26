@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" role="img" aria-label="2027梯子帮">
+  <rect x="2" y="4" width="32" height="32" rx="4" fill="#1652F0"/>
+  <path d="M9 28V12h3.5v16H9zm14.5 0V12H27v16h-3.5z" fill="#FFFFFF"/>
+  <path d="M12.5 15h11v3h-11v-3zm0 7h11v3h-11v-3z" fill="#DDE7FF"/>
+  <rect x="16" y="9" width="4" height="3" rx="0.5" fill="#7FB0FF"/>
+  <text x="44" y="27" fill="#121B26" font-family="PingFang SC, HarmonyOS Sans SC, Microsoft YaHei UI, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="0.4">2027梯子帮</text>
+</svg>

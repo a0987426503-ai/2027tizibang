@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceDisplay from '../../components/PriceDisplay.astro';
+import { getBrands, getPlans } from '../../lib/data';
+import { computePlanPrice, formatUnitGb } from '../../lib/pricing';
+
+const brands = getBrands();
+const plans = getPlans();
+const brandMap = new Map(brands.map((b) => [b.slug, b]));
+
+const items = plans
+  .map((plan) => {
+    const brand = brandMap.get(plan.brandSlug)!;
+    const price = computePlanPrice(plan);
+    const shortRule =
+      plan.quotaMode === 'onetime_no_expire'
+        ? '一次买断无期限'
+        : plan.quotaMode === 'annual_total_shared'
+          ? '整年共享总额'
+          : plan.cycleType === 'annual'
+            ? '按年续订·月清零'
+            : '逐月结算·月清零';
+    return { plan, brand, price, shortRule };
+  })
+  .sort((a, b) => a.brand.rank - b.brand.rank);
+---
+<BaseLayout
+  title="梯子帮 2027 资费对照总表 — 20 家服务商 78 档参考方案筛选 | 2027梯子帮"
+  description="汇总 20 家跨境代理服务商 78 档归档参考方案，支持按计费周期、预算上限与关键词实时筛选，年付优先展示折合月均价与每GB参考成本。"
+  canonicalPath="/plans/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>资费表</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">梯子帮 2027 全档位参考资费账本</h1>
+      <p class="tzb-page-lead">
+        查阅前可先留意三项规则：年付账期以折合每月开销作主字号，并紧邻注明实付年费；全年共用配额按整年容量呈现，不拆分到单月；环球梯采用专属八折参考估算并附划线原值，其余十九家保持归档原值不变。
+      </p>
+    </header>
+
+    <div class="tzb-grid-3" style="margin-bottom:16px;">
+      <div class="tzb-panel tzb-panel-pad" style="padding:14px 16px;">
+        <strong style="font-size:0.9rem;display:block;margin-bottom:4px;">先看配额归零逻辑</strong>
+        <p style="font-size:0.83rem;color:var(--tzb-ink-sub);">月刷新适合用量平稳的日常办公；全年共享方便淡旺季腾挪；买断流量包则专门应对低频应急。</p>
+      </div>
+      <div class="tzb-panel tzb-panel-pad" style="padding:14px 16px;">
+        <strong style="font-size:0.9rem;display:block;margin-bottom:4px;">勿把年折月价当月付</strong>
+        <p style="font-size:0.83rem;color:var(--tzb-ink-sub);">标有“约 X/月”的年付项目仍须一次结清全年费用，资金占用高于等额月付入门档。</p>
+      </div>
+      <div class="tzb-panel tzb-panel-pad" style="padding:14px 16px;">
+        <strong style="font-size:0.9rem;display:block;margin-bottom:4px;">下单前核对当期结算页</strong>
+        <p style="font-size:0.83rem;color:var(--tzb-ink-sub);">下表全部数字源于 2026-12 快照整理，遇到调价、活动或券码变更时以服务商实时结账界面为准。</p>
+      </div>
+    </div>
+
+    <div class="tzb-filter-bar" role="region" aria-label="资费筛选器">
+      <input
+        id="plan-q"
+        class="tzb-input"
+        type="search"
+        placeholder="输入品牌或档位词…"
+        aria-label="搜品牌名或套餐名"
+        style="flex:1 1 180px;"
+      />
+      <select id="plan-cycle" class="tzb-select" aria-label="按计费周期筛选">
+        <option value="all">全部账期</option>
+        <option value="monthly">逐月结算</option>
+        <option value="annual">整年账期</option>
+        <option value="onetime">买断流量包</option>
+      </select>
+      <select id="plan-max" class="tzb-select" aria-label="按价格上限筛选">
+        <option value="9999">不限预算</option>
+        <option value="20">¥20 以内</option>
+        <option value="40">¥40 以内</option>
+        <option value="100">¥100 以内</option>
+        <option value="200">¥200 以内</option>
+      </select>
+      <select id="plan-sort" class="tzb-select" aria-label="排序方式">
+        <option value="rank">按站点顺序</option>
+        <option value="unit-asc">每 GB 单价升序</option>
+        <option value="price-asc">参考金额升序</option>
+      </select>
+      <span id="plan-count" class="tzb-mono" style="font-size:0.82rem;color:var(--tzb-ink-sub);">共 {items.length} 档</span>
+    </div>
+
+    <div class="tzb-panel">
+      <div class="tzb-bench-head" aria-hidden="true">
+        <span>序位</span>
+        <span>服务商</span>
+        <span>档位与规则</span>
+        <span>参考价格</span>
+        <span>周期</span>
+        <span>流量配额</span>
+        <span style="text-align:right;">单 GB / 详情</span>
+      </div>
+      <ol class="tzb-bench-list" id="plans-list">
+        {items.map(({ plan, brand, price, shortRule }) => (
+          <li
+            class="tzb-bench-row"
+            data-brand={brand.name}
+            data-name={plan.name}
+            data-cycle={price.isAnnualBilling ? 'annual' : plan.cycleType}
+            data-price={price.displayPriceCny}
+            data-effective-price={price.isAnnualBilling && price.monthlyAvgCny !== null ? price.monthlyAvgCny : price.displayPriceCny}
+            data-unit={price.unitPricePerGb.toFixed(6)}
+            data-rank={brand.rank}
+          >
+            <div class="tzb-bench-cell-rank">
+              <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+                {String(brand.rank).padStart(2, '0')}
+              </span>
+            </div>
+            <div class="tzb-bench-cell-name" style="min-width:0;">
+              <a href={`/brands/${brand.slug}/`} style="font-weight:700;color:var(--tzb-ink);">{brand.name}</a>
+            </div>
+            <div class="tzb-bench-cell-line" style="min-width:0;">
+              <strong style="font-size:0.88rem;display:block;">{plan.name}</strong>
+              <span class="tzb-price-sub">{shortRule}</span>
+            </div>
+            <div class="tzb-bench-cell-price" style="min-width:0;">
+              <PriceDisplay price={price} />
+            </div>
+            <div class="tzb-bench-cell-count">
+              <span class="tzb-tag">{price.cycleLabel}</span>
+            </div>
+            <div class="tzb-bench-cell-coupon tzb-mono" style="font-size:0.82rem;">
+              {price.trafficDisplay}
+            </div>
+            <div class="tzb-bench-actions" style="flex-direction:column;align-items:flex-end;gap:4px;">
+              <span class="tzb-mono" style="font-size:0.82rem;font-weight:700;">{formatUnitGb(price.unitPricePerGb)}</span>
+              <a href={`/brands/${brand.slug}/`} style="font-size:0.78rem;">看档案 →</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const qEl = document.getElementById('plan-q');
+      const cycleEl = document.getElementById('plan-cycle');
+      const maxEl = document.getElementById('plan-max');
+      const sortEl = document.getElementById('plan-sort');
+      const countEl = document.getElementById('plan-count');
+      const list = document.getElementById('plans-list');
+      if (!qEl || !cycleEl || !maxEl || !sortEl || !list) return;
+
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('cycle') && ['monthly', 'annual', 'onetime'].includes(sp.get('cycle'))) {
+        cycleEl.value = sp.get('cycle');
+      }
+      if (sp.get('max') && ['20', '40', '100', '200'].includes(sp.get('max'))) {
+        maxEl.value = sp.get('max');
+      }
+
+      function apply() {
+        const q = qEl.value.trim().toLowerCase();
+        const cycle = cycleEl.value;
+        const maxPrice = Number(maxEl.value);
+        const sort = sortEl.value;
+
+        const cmp = (a, b) => {
+          if (sort === 'unit-asc') return Number(a.dataset.unit) - Number(b.dataset.unit);
+          if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          return Number(a.dataset.rank) - Number(b.dataset.rank);
+        };
+
+        const rows = Array.from(list.querySelectorAll('li')).sort(cmp);
+        let visible = 0;
+
+        for (const el of rows) {
+          const text = `${el.dataset.brand || ''} ${el.dataset.name || ''}`.toLowerCase();
+          const okQ = !q || text.includes(q);
+          const okC = cycle === 'all' || el.dataset.cycle === cycle;
+          const compareVal = el.dataset.cycle === 'onetime' ? Number(el.dataset.price) : Number(el.dataset.effectivePrice);
+          const okP = compareVal <= maxPrice;
+          const ok = okQ && okC && okP;
+          el.style.display = ok ? '' : 'none';
+          list.appendChild(el);
+          if (ok) visible++;
+        }
+        if (countEl) countEl.textContent = `共 ${visible} 档`;
+      }
+
+      qEl.addEventListener('input', apply);
+      cycleEl.addEventListener('change', apply);
+      maxEl.addEventListener('change', apply);
+      sortEl.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
+</BaseLayout>

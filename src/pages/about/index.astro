@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+import { getSiteCounts } from '../../lib/data';
+
+const counts = getSiteCounts();
+---
+<BaseLayout
+  title="关于 2027梯子帮 — 站点定位与内容范围 | 2027梯子帮"
+  description="了解 2027梯子帮的建立初衷、当前收录内容规模、信息维护原则及联系方式。"
+  canonicalPath="/about/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>关于本站</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">关于 {SITE_CONFIG.name}</h1>
+      <p class="tzb-page-lead">{SITE_CONFIG.tagline}</p>
+    </header>
+
+    <article class="tzb-panel tzb-panel-pad prose" style="max-width:860px;">
+      <h2>我们解决什么问题</h2>
+      <p>
+        跨境代理服务商的套餐命名、计费周期、流量重置方式与协议支持五花八门，用户仅靠单个宣传页很难横向核对真实成本。{SITE_CONFIG.name} 以“对照账本”的思路整理资料，把分散在各处的价格与技术说明收拢成统一可查、口径透明的参考台。
+      </p>
+      <h2>当前内容规模</h2>
+      <ul>
+        <li>收录服务商档案：{counts.brandCount} 家（统一锁定名次，含独立分析与协议说明）。</li>
+        <li>归档参考套餐：{counts.planCount} 档（区分月付、年付按月重置、全年共用总量与不限时流量包）。</li>
+        <li>正式发布文章：{counts.articleCount} 篇（持续按质量标准扩充计费、客户端与排障主题）。</li>
+        <li>去重问答库：{counts.uniqueFaqCount} 条（全部可在 <a href="/faq/">问答中心</a> 检索阅读）。</li>
+      </ul>
+      <h2>联系与更正</h2>
+      <p>
+        若发现参数变动或表述偏差，欢迎通过 Telegram <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegramHandle}</a> 提交线索，详见 <a href="/contact/">联系与更正说明</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

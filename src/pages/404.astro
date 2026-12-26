@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到（404） | 2027梯子帮"
+  description="您访问的页面不存在或已移动，可返回 2027梯子帮首页、综合榜、文章总目录或使用站内检索。"
+  canonicalPath="/404.html"
+  robots="noindex, follow"
+>
+  <div class="tzb-wrap" style="padding:48px 20px;">
+    <div class="tzb-panel tzb-panel-pad" style="max-width:620px;margin:0 auto;text-align:left;">
+      <span class="tzb-kicker">HTTP 404</span>
+      <h1 class="tzb-page-h1" style="margin-top:8px;">没有找到这个页面</h1>
+      <p class="tzb-page-lead">链接可能已调整或输入有误。您可以从以下常用入口继续浏览：</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <a class="tzb-btn tzb-btn-primary" href="/">返回首页</a>
+        <a class="tzb-btn" href="/rankings/">综合榜</a>
+        <a class="tzb-btn" href="/articles/">文章总目录</a>
+        <a class="tzb-btn" href="/faq/">问答中心</a>
+        <a class="tzb-btn" href="/search/">站内检索</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

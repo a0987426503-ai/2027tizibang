@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../lib/site-config';
+---
+<BaseLayout
+  title="隐私说明 — 本地工具与无追踪承诺 | 2027梯子帮"
+  description="说明 2027梯子帮如何处理访客浏览与本地测算工具输入信息，保护访客基本隐私。"
+  canonicalPath="/privacy/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>隐私说明</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">隐私说明</h1>
+      <p class="tzb-page-lead">本站为静态信息对照站点，不设用户注册系统，也不采集个人身份资料。</p>
+    </header>
+
+    <article class="tzb-panel tzb-panel-pad prose" style="max-width:860px;">
+      <h2>一、本地交互与计算</h2>
+      <p>
+        站内搜索（Pagefind）、资费表筛选、单 GB 成本测算器与双品牌对照工具均在您的浏览器本地执行，不会将您输入的筛选词或测算数字上传至本站服务器。
+      </p>
+      <h2>二、第三方外链</h2>
+      <p>
+        当您点击前往第三方服务商页面或 Telegram 外部链接时，后续访问受对应平台的隐私政策约束。{SITE_CONFIG.name} 无法控制亦不对第三方网站的数据收集行为负责。
+      </p>
+      <h2>三、基础访问日志</h2>
+      <p>
+        静态托管服务商可能按行业常规产生访问状态码、IP 与请求时间等基础网络运维日志，用于防护异常流量与保障可用性。如需就本站隐私说明沟通，请联系 <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.telegramHandle}</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

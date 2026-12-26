@@ -1,0 +1,137 @@
+---
+import { SITE_CONFIG } from '../lib/site-config';
+import { getBrands } from '../lib/data';
+
+const brands = getBrands();
+const topSix = brands.slice(0, 6);
+const nextGroup = brands.slice(6, 12);
+const tailGroup = brands.slice(12, 20);
+---
+<footer class="tzb-footer">
+  <div class="tzb-wrap">
+    <div class="tzb-footer-top">
+      <section class="tzb-footer-col" aria-labelledby="ft-brand">
+        <h2 class="tzb-footer-heading" id="ft-brand">{SITE_CONFIG.name} · {SITE_CONFIG.domain}</h2>
+        <p class="tzb-footer-text">
+          专注跨境网络服务商档案对照、归档资费核算、计费周期比较与使用指南整理，帮助读者按真实需求做理性决策。榜单读取统一本地锁定规则，包含业务与编辑排序因素，不等同于独立测速结论。
+        </p>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-contact">
+        <h2 class="tzb-footer-heading" id="ft-contact">联系与更正</h2>
+        <ul class="tzb-footer-list">
+          <li>
+            <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer">
+              Telegram 联系：{SITE_CONFIG.telegramHandle}
+            </a>
+          </li>
+          <li><a href="/contact/">信息勘误与合作说明</a></li>
+        </ul>
+        <p class="tzb-footer-text" style="margin-top:6px;">
+          仅用于站点沟通与勘误反馈，并非任何第三方服务商官方客服或退款通道。
+        </p>
+      </section>
+    </div>
+
+    <div class="tzb-footer-dir">
+      <section class="tzb-footer-col" aria-labelledby="ft-rank">
+        <h3 class="tzb-footer-heading" id="ft-rank">榜单名录</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/rankings/">2027 综合排行榜总览</a></li>
+          {topSix.map((b) => (
+            <li>
+              <a href={`/brands/${b.slug}/`}>
+                {String(b.rank).padStart(2, '0')} · {b.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-brands">
+        <h3 class="tzb-footer-heading" id="ft-brands">核心档案（07–12）</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/brands/">全部 20 家品牌名录</a></li>
+          {nextGroup.map((b) => (
+            <li>
+              <a href={`/brands/${b.slug}/`}>
+                {String(b.rank).padStart(2, '0')} · {b.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-brands-ext">
+        <h3 class="tzb-footer-heading" id="ft-brands-ext">扩展档案（13–20）</h3>
+        <ul class="tzb-footer-list">
+          {tailGroup.map((b) => (
+            <li>
+              <a href={`/brands/${b.slug}/`}>
+                {String(b.rank).padStart(2, '0')} · {b.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-plans">
+        <h3 class="tzb-footer-heading" id="ft-plans">资费与决策工具</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/plans/">参考资费总表</a></li>
+          <li><a href="/plans/?cycle=monthly">月付方案筛选</a></li>
+          <li><a href="/plans/?cycle=annual">年付方案（月均折算）</a></li>
+          <li><a href="/plans/?cycle=onetime">一次性不限时流量包</a></li>
+          <li><a href="/tools/">单 GB 成本与品牌对照台</a></li>
+          <li><a href="/search/">全站关键词检索</a></li>
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-articles">
+        <h3 class="tzb-footer-heading" id="ft-articles">文章与教程目录</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/articles/">文章总目录</a></li>
+          <li><a href="/articles/annual-vs-monthly-vs-onetime-billing/">三种计费周期核算框架</a></li>
+          <li><a href="/articles/clash-verge-rev-subscription-setup/">Clash Verge Rev 导入手册</a></li>
+          <li><a href="/articles/subscription-import-timeout-diagnostics/">订阅更新与超时排查</a></li>
+          <li><a href="/articles/iepl-iplc-bgp-line-architecture-guide/">IEPL / IPLC / BGP 概念辨析</a></li>
+          <li><a href="/articles/long-term-plan-risk-checklist/">长期套餐风险排查清单</a></li>
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-docs">
+        <h3 class="tzb-footer-heading" id="ft-docs">问答与方法说明</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/faq/">问答中心</a></li>
+          <li><a href="/methodology/">评测与排序方法说明</a></li>
+          <li><a href="/disclosure/">商业推广关系披露</a></li>
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-policy">
+        <h3 class="tzb-footer-heading" id="ft-policy">声明与政策</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/about/">关于 {SITE_CONFIG.name}</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/terms/">使用条款与免责声明</a></li>
+        </ul>
+      </section>
+
+      <section class="tzb-footer-col" aria-labelledby="ft-clients">
+        <h3 class="tzb-footer-heading" id="ft-clients">客户端与协议参考</h3>
+        <ul class="tzb-footer-list">
+          <li><a href="/articles/vless-and-trojan-client-compatibility/">VLESS / Trojan 兼容核对</a></li>
+          <li><a href="/articles/shadowrocket-and-android-mobile-habits/">手机端分流与省电思路</a></li>
+          <li><a href="/articles/backup-node-allocation-strategy/">主力与备用组合思路</a></li>
+          <li><a href="/articles/shared-annual-quota-vs-monthly-reset/">共用总量与月重置区别</a></li>
+          <li><a href="/articles/unit-gb-cost-ledger-2027/">2027 单 GB 核算表</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="tzb-footer-bottom">
+      <span>© 2027 {SITE_CONFIG.name} · {SITE_CONFIG.domain}</span>
+      <span>本站含商业推广链接，详见 <a href="/disclosure/">商业推广关系披露</a>；套餐价格为归档参考口径，以结算页实显为准。</span>
+    </div>
+  </div>
+</footer>

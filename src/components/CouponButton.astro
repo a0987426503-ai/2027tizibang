@@ -1,0 +1,15 @@
+---
+interface Props {
+  code: string | null;
+}
+
+const { code } = Astro.props;
+---
+{code ? (
+  <span class="tzb-coupon-row">
+    <span class="tzb-coupon-code">{code}</span>
+    <button type="button" class="tzb-btn btn-copy tzb-btn-sm" data-copy-code={code}>复制</button>
+  </span>
+) : (
+  <span class="tzb-tag">无公开码</span>
+)}

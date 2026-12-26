@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceDisplay from '../../components/PriceDisplay.astro';
+import { getBrands, getPlans } from '../../lib/data';
+import { getBrandEntrySummary } from '../../lib/pricing';
+
+const brands = getBrands();
+const plans = getPlans();
+const items = brands.map((brand) => ({
+  brand,
+  entry: getBrandEntrySummary(plans, brand.slug),
+}));
+---
+<BaseLayout
+  title="品牌库 — 20 家跨境代理服务商档案索引 | 2027梯子帮"
+  description="浏览 2027梯子帮收录的 20 家服务商独立档案，查看各品牌协议属性、档位结构、优惠码与专属常见疑问。"
+  canonicalPath="/brands/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>品牌库</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">20 家服务商独立档案库</h1>
+      <p class="tzb-page-lead">
+        每份档案均包含归档参考套餐明细、计费周期特点、适用场景、使用注意事项及 10 条针对该品牌的独立问答。
+      </p>
+    </header>
+
+    <div class="tzb-grid-2">
+      {items.map(({ brand, entry }) => (
+        <article class="tzb-panel tzb-panel-pad tzb-card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+                {String(brand.rank).padStart(2, '0')}
+              </span>
+              <h2 style="font-size:1.1rem;font-weight:700;">
+                <a href={`/brands/${brand.slug}/`} style="color:var(--tzb-ink);">{brand.name}</a>
+              </h2>
+            </div>
+            <span class="tzb-tag tzb-mono">{entry.planCount} 档 · 10 问答</span>
+          </div>
+
+          <p style="font-size:0.88rem;color:var(--tzb-ink-sub);">{brand.tagline}</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tzb-tag">{brand.lineType}</span>
+            <span class="tzb-tag tzb-mono">{brand.protocolsLabel}</span>
+            {entry.hasOnetime && <span class="tzb-tag tzb-tag-ok">含不限时包</span>}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding-top:6px;border-top:1px solid var(--tzb-line-soft);margin-top:auto;">
+            {entry.primaryEntry && (
+              <PriceDisplay price={entry.primaryEntry.price} />
+            )}
+            <a class="tzb-btn tzb-btn-sm" href={`/brands/${brand.slug}/`}>阅读档案 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

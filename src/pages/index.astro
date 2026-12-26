@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import PriceDisplay from '../components/PriceDisplay.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+import { getBrands, getPlans, getArticles, getHomeFaqs, buildFaqJsonLd, getSiteCounts } from '../lib/data';
+import { getBrandEntrySummary } from '../lib/pricing';
+
+const brands = getBrands();
+const plans = getPlans();
+const articles = getArticles();
+const homeFaqs = getHomeFaqs();
+const counts = getSiteCounts();
+
+const ledgerRows = brands.map((brand) => ({
+  brand,
+  entry: getBrandEntrySummary(plans, brand.slug),
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.url}/`,
+    description: SITE_CONFIG.description,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.url}/`,
+    logo: `${SITE_CONFIG.url}/brand/logo.svg`,
+    sameAs: [SITE_CONFIG.telegramUrl],
+  },
+  buildFaqJsonLd(homeFaqs),
+];
+---
+<BaseLayout
+  title="2027梯子帮 — 跨境网络服务实务对照台与参考资费账本"
+  description="2027梯子帮提供20家跨境代理服务商统一榜单对照、78档参考套餐与年付月均核算、单GB成本工具、客户端教程及完整常见疑问检索。"
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <div class="tzb-wrap tzb-workbench">
+    <aside class="tzb-rail" aria-label="工作台快捷索引">
+      <div>
+        <div class="tzb-rail-title">
+          <span>页内导航</span>
+          <span class="tzb-mono" style="color:var(--tzb-ink-muted);">INDEX</span>
+        </div>
+        <ul class="tzb-rail-links" style="margin-top:8px;">
+          <li><a href="#tools-bench">实用测算工具</a></li>
+          <li><a href="#ledger-20">20 家对照账本</a></li>
+          <li><a href="#reading-digest">最新指南与文章</a></li>
+          <li><a href="#home-faq">选型常见疑问</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="tzb-rail-title"><span>按周期快查</span></div>
+        <div class="tzb-chip-row" style="margin-top:8px;">
+          <a class="tzb-chip-link" href="/plans/?cycle=monthly">月付</a>
+          <a class="tzb-chip-link" href="/plans/?cycle=annual">年付月均</a>
+          <a class="tzb-chip-link" href="/plans/?cycle=onetime">不限时包</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="tzb-rail-title"><span>按预算直达</span></div>
+        <div class="tzb-chip-row" style="margin-top:8px;">
+          <a class="tzb-chip-link" href="/plans/?max=20">≤ ¥20</a>
+          <a class="tzb-chip-link" href="/plans/?max=40">≤ ¥40</a>
+          <a class="tzb-chip-link" href="/plans/?max=100">≤ ¥100</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="tzb-workbench-main">
+      <div class="tzb-masthead">
+        <span class="tzb-kicker">2027tizibang.top · 实务对照台</span>
+        <h1 class="tzb-hero-h1">按预算、计费周期与协议条件，对照选择适合自己的机场服务</h1>
+        <p class="tzb-hero-desc">
+          年付方案优先展示折合月均价，同步保留实付年费总额；集中收录 20 家档案、78 档归档参考套餐、使用教程与全量问答，减少来回翻找。
+        </p>
+        <div class="tzb-hero-actions">
+          <a class="tzb-btn tzb-btn-primary" href="/rankings/">打开综合榜</a>
+          <a class="tzb-btn" href="/plans/">筛选资费表</a>
+          <a class="tzb-btn tzb-btn-ghost" href="/articles/">文章总目录</a>
+        </div>
+      </div>
+
+      <div id="tools-bench" class="tzb-grid-3" aria-label="实用测算工具">
+        <a class="tzb-tool-card" href="/tools/#unit-calc">
+          <span class="tzb-tag tzb-tag-blue" style="align-self:flex-start;">成本核算</span>
+          <h2 style="font-size:1rem;font-weight:700;">单 GB 成本测算器</h2>
+          <p>区分按月重置、全年共用总量与一次性买断，输入价格与流量即时核算。</p>
+        </a>
+        <a class="tzb-tool-card" href="/tools/#brand-compare">
+          <span class="tzb-tag tzb-tag-blue" style="align-self:flex-start;">并排核对</span>
+          <h2 style="font-size:1rem;font-weight:700;">双品牌横向对照</h2>
+          <p>任选 20 家中的两家，同屏对比线路标签、协议、入门档位与优惠码。</p>
+        </a>
+        <a class="tzb-tool-card" href="/faq/">
+          <span class="tzb-tag tzb-tag-blue" style="align-self:flex-start;">全库检索</span>
+          <h2 style="font-size:1rem;font-weight:700;">问答中心（{counts.uniqueFaqCount} 条）</h2>
+          <p>汇集首页口径、全部品牌档案与正式文章问答，支持关键词即时筛查。</p>
+        </a>
+      </div>
+
+      <div id="ledger-20" aria-labelledby="ledger-20-title">
+        <div class="tzb-section-head">
+          <div>
+            <h2 id="ledger-20-title" class="tzb-section-title">20 家服务商统一对照账本</h2>
+            <p class="tzb-section-sub">顺序读取本地持久化锁定规则（含业务与编辑排序因素，不等同于独立测速成绩）；年付优先展示月均成本。</p>
+          </div>
+          <a class="tzb-more-link" href="/rankings/">完整榜单视图 →</a>
+        </div>
+
+        <div class="tzb-panel">
+          <div class="tzb-bench-head" aria-hidden="true">
+            <span>名次</span>
+            <span>服务商</span>
+            <span>线路 / 协议</span>
+            <span>参考入门方案</span>
+            <span>档位</span>
+            <span>优惠码</span>
+            <span style="text-align:right;">操作</span>
+          </div>
+          <ol class="tzb-bench-list">
+            {ledgerRows.map(({ brand, entry }) => (
+              <li class="tzb-bench-row">
+                <div class="tzb-bench-cell-rank">
+                  <span class:list={['tzb-rank-num', { 'is-top1': brand.rank === 1 }]}>
+                    {String(brand.rank).padStart(2, '0')}
+                  </span>
+                </div>
+                <div class="tzb-bench-cell-name" style="min-width:0;">
+                  <a href={`/brands/${brand.slug}/`} style="font-weight:700;color:var(--tzb-ink);">{brand.name}</a>
+                  <span class="tzb-price-sub">{brand.groupLabel}</span>
+                </div>
+                <div class="tzb-bench-cell-line" style="min-width:0;">
+                  <span style="font-size:0.84rem;display:block;">{brand.lineType}</span>
+                  <span class="tzb-tag tzb-mono" style="margin-top:2px;">{brand.protocolsLabel}</span>
+                </div>
+                <div class="tzb-bench-cell-price" style="min-width:0;">
+                  {entry.primaryEntry && (
+                    <>
+                      <PriceDisplay price={entry.primaryEntry.price} />
+                      <span class="tzb-price-sub">{entry.primaryEntry.price.trafficDisplay}</span>
+                    </>
+                  )}
+                </div>
+                <div class="tzb-bench-cell-count tzb-mono" style="font-size:0.86rem;">
+                  {entry.planCount} 档
+                </div>
+                <div class="tzb-bench-cell-coupon">
+                  {brand.couponCode ? (
+                    <span class="tzb-coupon-code">{brand.couponCode}</span>
+                  ) : (
+                    <span style="font-size:0.78rem;color:var(--tzb-ink-muted);">无公开码</span>
+                  )}
+                </div>
+                <div class="tzb-bench-actions">
+                  <a class="tzb-btn tzb-btn-sm" href={`/brands/${brand.slug}/`}>档案</a>
+                  <a
+                    class="tzb-btn tzb-btn-sm tzb-btn-ghost"
+                    href={brand.affiliateUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                  >
+                    访问
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div id="reading-digest" aria-labelledby="reading-digest-title">
+        <div class="tzb-section-head">
+          <div>
+            <h2 id="reading-digest-title" class="tzb-section-title">最新指南与实务文章</h2>
+            <p class="tzb-section-sub">覆盖计费核算、客户端导入、故障排查、线路概念与风险清单。</p>
+          </div>
+          <a class="tzb-more-link" href="/articles/">全部 {counts.articleCount} 篇文章 →</a>
+        </div>
+        <div class="tzb-article-list">
+          {articles.map((art) => (
+            <div class="tzb-article-row">
+              <span class="tzb-article-date">{art.datePublished}</span>
+              <div style="min-width:0;">
+                <a class="tzb-article-title" href={`/articles/${art.slug}/`}>{art.title}</a>
+                <p class="tzb-article-desc">{art.summary}</p>
+              </div>
+              <span class="tzb-tag" style="justify-self:start;">{art.category}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="home-faq" aria-labelledby="home-faq-title">
+        <div class="tzb-section-head">
+          <div>
+            <h2 id="home-faq-title" class="tzb-section-title">选型与口径常见疑问</h2>
+            <p class="tzb-section-sub">关于榜单规则、月均折算、流量口径与联系更正的集中解答。</p>
+          </div>
+          <a class="tzb-more-link" href="/faq/">进入问答中心 →</a>
+        </div>
+        <FaqAccordion items={homeFaqs} openFirst={true} />
+      </div>
+
+      <div class="tzb-note-strip">
+        <span>排名含编辑与业务排序因素；归档参考资费以各服务商实际结算页面为准。</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="/methodology/">评测与排序说明</a>
+          <a href="/disclosure/">商业推广关系披露</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

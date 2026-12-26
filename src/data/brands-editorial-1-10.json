@@ -1,0 +1,1142 @@
+{
+  "huanqiuti": {
+    "tagline": "十档矩阵覆盖年付、月付及不限时包，配八折参考口径",
+    "summary": "环球梯是本名录中唯一提供十个归档档位的服务商，采用 IEPL 物理专线与 VLESS 单协议架构，同时涵盖 1 个年付、5 个月付和 4 个一次性不限时流量包。整套产品线既能承接轻度年付，也能向上延伸至单月 1200GB 或买断 1000GB 的大容量配置。",
+    "bestFor": [
+      "需要在同一品牌内从百 GB 过渡到 1200GB 月付的重度用户",
+      "偏好不按月清零、希望囤积 30GB 至 1000GB 备用流量的低频群体",
+      "预算敏感、关注归档八折参考区间并计划长期使用的个人读者"
+    ],
+    "pricingObservation": "仅环球梯标注八折参考价：年付原价 ¥96（月均 ¥8.00，720GB/年），八折 ¥76.8（月均 ¥6.40）；月付原价 ¥19 至 ¥128，八折 ¥15.2 至 ¥102.4；不限时原价 ¥39 至 ¥688，八折 ¥31.2 至 ¥550.4。",
+    "selectionNote": "固定高耗选月付 ¥19/110GB（参考 ¥15.2）或 ¥39/280GB（¥31.2）；月均不超 60GB 选年付；低频备用看 ¥39/30GB 起的不限时包。",
+    "caveat": "以上均为 2026-12 归档参考口径，HQ66 对应八折展示勿重复折算；无独立测速记录，结算以服务商页为准。",
+    "faqs": [
+      {
+        "id": "faq-huanqiuti-01",
+        "question": "环球梯为什么同时保留月付、年付和四档不限时流量包？",
+        "answer": "三种计费结构对应完全不同的消耗节奏：月付适合每月流量波动小且用量在一百至一千二百吉字节之间的长期主力需求；学生年付用全年七百二十吉字节的按月重置池换取更低的月均门槛；四档不限时包则免去按月清零的压力，让低频差旅或备用设备按实际消耗慢慢扣减。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-02",
+        "question": "使用优惠码 HQ66 时能否在八折参考价上再叠乘一次八折？",
+        "answer": "不能重复折算。站内展示的环球梯八折参考价已经反映归档记录中的优惠口径，优惠码 HQ66 是结算页填写该折扣的对应凭证，并非额外叠加的折上折。若把参考价再次乘以零点八会产生偏低的错误预算，实际应付金额应以结账页面最终显示为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-03",
+        "question": "环球学生套餐年付原价 96 元的月均成本与流量规则怎么算？",
+        "answer": "环球学生套餐归档原价为全年九十六元，折合每月八元，对应每月重置六十吉字节、全年累计七百二十吉字节的配额模式；按八折参考口径计算，年付参考金额为七十六点八元，折合每月约六点四元。需要留意当月未用完的流量不会结转到下一个自然月。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-04",
+        "question": "环球梯五档月付方案的每吉字节单价呈现怎样的变化规律？",
+        "answer": "从轻享一百一十吉字节到极客一千二百吉字节，单价随档位上升逐步摊薄。轻享原价十九元折合每吉字节约零点一七三元，畅游三十九元对应二百八十吉字节约零点一三九元，进阶五十二元对应四百二十吉字节约零点一二四元，极客一百二十八元对应一千二百吉字节约零点一零七元，按八折参考价换算整体再下探两成。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-05",
+        "question": "环球尊享 600GB 与环球极客 1200GB 两档月付适合如何取舍？",
+        "answer": "环球尊享归档原价六十九元提供六百吉字节，八折参考五十五点二元；环球极客原价一百二十八元提供一千二百吉字节，八折参考一百零二点四元。两档相比极客总价未到尊享两倍，流量却刚好翻倍，单月耗量长期超过七百吉字节的家庭或协作环境选择极客档更划算，反之停留在尊享即可避免闲置。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-06",
+        "question": "环球梯四档不限时流量包的单价差距体现在哪里？",
+        "answer": "不限时包跨度从 30GB 到 1000GB，小包偏重低总价试水，大包才体现单价优势。备用包原价 ¥39（八折 ¥31.2）对应 30GB；随行包原价 ¥99（八折 ¥79.2）对应 80GB；灵活包原价 ¥299（八折 ¥239.2）对应 400GB，单价骤降至约 ¥0.75/GB；海量包原价 ¥688（八折 ¥550.4）对应 1000GB。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-07",
+        "question": "如果每月只用 10GB 左右，买环球备用包 30GB 还是学生年付更合理？",
+        "answer": "单看年度现金支出，环球备用包原价三十九元、八折参考三十一点二元，按月均十吉字节可使用约三个月，折合全年消耗约一百二十吉字节则需要四次复购，总花费反而超过年付九十六元。若连续一年每月都会用到十吉字节，直接选学生年付更省钱；只有全年总耗量不超过三十吉字节时备用包才占优。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-08",
+        "question": "环球梯归档的线路和协议配置对日常客户端选型有何影响？",
+        "answer": "当前归档信息显示环球梯采用物理专线搭配单一的轻量传输协议架构，不包含多协议混编条目。在准备桌面端或移动端软件时，只需确认客户端内核支持标准的现代加密传输协议并能正确解析订阅链接即可，避免选用只支持老旧协议的陈旧版本，以减少导入后无法识别节点的兼容问题。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-09",
+        "question": "为什么环球梯在本站名录中是唯一标注八折参考价的品牌？",
+        "answer": "这是为了避免混用不同来源的折扣假设而设定的统一口径规则。其余十九家品牌在站内全部只呈现归档原始标价，不做任何预扣折算，即便带有优惠码也仅列明代码本身；唯有环球梯单独记录并展示八折参考区间，同时保留原价对照，方便读者自行核验每一档位的原始价格基数。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      },
+      {
+        "id": "faq-huanqiuti-10",
+        "question": "初次接触环球梯时，在付款前有哪些风险控制步骤值得养成？",
+        "answer": "建议先从总金额最低的月付轻享档或三十吉字节不限时备用包切入，而不是一开始就锁定高额年付或大额海量包。下单前核对页面上的计费周期、重置规则以及优惠码是否正常生效，确认本地常用网络环境与客户端连接表现符合预期后，再根据真实月消耗账单决定是否升级到更大流量档位。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "huanqiuti",
+        "sourceTitle": "环球梯",
+        "sourceUrl": "/brands/huanqiuti/"
+      }
+    ]
+  },
+  "dalaoyun": {
+    "tagline": "七档梯次排布均衡，含双不限时包与 600GB 大流量月付",
+    "summary": "大佬云归档 7 个档位，是除首位外 SKU 最丰富的品牌。线路为 IEPL / IPLC 专线与 VLESS 协议，月付覆盖 100GB 至 600GB，并配有 78GB 和 160GB 两档买断不限时包，兼顾主力与备份需求。",
+    "bestFor": [
+      "日常消耗在 150GB 至 300GB 区间、希望按需平缓升档的月付用户",
+      "想在同一面板下额外购买 78GB 或 160GB 不限时应急包的备用场景",
+      "月均耗量接近 600GB、注重高档位边际流量单价的多设备家庭用户"
+    ],
+    "pricingObservation": "原价展示：年付 ¥96（月均 ¥8.00，60GB/月，全年 720GB）；月付 ¥19.99/100GB、¥25/150GB、¥43/300GB、¥73/600GB；不限时 ¥99/78GB、¥199/160GB。",
+    "selectionNote": "¥19.99 升 ¥25 仅加 ¥5.01 即多 50GB，边际约 ¥0.100/GB，因此 100GB 与 150GB 间建议直选后者；不限时包仅限超低频备用。",
+    "caveat": "价格为 2026-12 归档原价，未预扣优惠码 dly88 折扣；无独立测速记录，实际价格与库存以结算页为准。",
+    "faqs": [
+      {
+        "id": "faq-dalaoyun-01",
+        "question": "大佬云的月付 100GB 和进阶 150GB 之间差距有多大？",
+        "answer": "两档归档原价分别为十九点九九元和二十五元，总价仅相差五点零一元，流量却增加了五十吉字节。这意味着多出的五十吉字节边际成本低至约零点一零元每吉字节，明显低于入门档本身约零点二零元每吉字节的均价。只要月耗量偶尔接近或超过八十吉字节，直接选进阶一百五十吉字节会更从容。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-02",
+        "question": "凌云基础版 300GB 与御云高级版 600GB 的阶梯性价比如何计算？",
+        "answer": "凌云基础版原价四十三元对应三百吉字节，单价约零点一四三元每吉字节；御云高级版原价七十三元对应六百吉字节，单价进一步降至约零点一二二元每吉字节。多付三十元即可再得三百吉字节，新增部分边际单价恰好零点一零元每吉字节，适合桌面与移动端长期并行的重度场景。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-03",
+        "question": "闲云随心包 78GB 卖 99 元，和 96 元的年付活动包怎么对比？",
+        "answer": "两款总价非常接近，闲云随心包贵三元且一次性给出七十八吉字节不限时总量，而年付活动包九十六元一年累计七百二十吉字节但按月重置六十吉字节。如果一年内有持续使用习惯，年付总量接近随心包的十倍；只有在年均消耗不足八吉字节、想跨多年慢慢用完时，不限时随心包才更有意义。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-04",
+        "question": "悠云长享包 160GB 相比闲云随心包 78GB 划算多少？",
+        "answer": "悠云长享包归档原价一百九十九元对应一百六十吉字节，单价约一点二四四元每吉字节；闲云随心包九十九元对应七十八吉字节，单价约一点二六九元每吉字节。大包虽然总流量略高于小包两倍，但单价仅便宜约零点零二五元每吉字节，差距并不悬殊，因此按真实备用周期选小包通常压力更低。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-05",
+        "question": "大佬云优惠码 dly88 在站内价格表中是如何处理的？",
+        "answer": "站内对大佬云所有七个套餐均严格展示归档原始标价，并未预先扣除优惠码 dly88 可能带来的减免。优惠码的适用档位、有效期以及是否支持续费抵扣都会随服务商运营策略调整，建议在下单结算页手动填入该代码核实实时金额，切勿在预算阶段自行假定固定折扣比例。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-06",
+        "question": "大佬云归档的 IEPL / IPLC 专线与 VLESS 协议对使用端有什么要求？",
+        "answer": "归档信息表明大佬云采用混合专线表述搭配单一轻量传输协议，不包含多协议并行清单。日常在手机、电脑或软路由环境中配置时，需要先确保所装代理核心为支持该协议的新版本内核，再通过官方订阅地址同步节点列表，避免手动拼写旧参数导致导入失败或路由规则不匹配。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-07",
+        "question": "为什么说大佬云年付活动包 96 元适合当做低耗量主线？",
+        "answer": "该年付包折合每月八元，全年七百二十吉字节按月发放六十吉字节，相当于入门月付一百吉字节档十九点九九元价位的四成左右。对于仅用于邮件同步、网页检索、文档协作和轻度影音的用户，六十吉字节的月度天花板通常留有余量，全年开销可控在百元以内。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-08",
+        "question": "大佬云的不限时流量包会不会在某个月末被系统清零？",
+        "answer": "按照归档的配额模式标注，闲云随心包七十八吉字节和悠云长享包一百六十吉字节都属于一次性买断且不按月清零的类型，这一点与月付及年付活动包的按月重置规则完全不同。不过实际账号有效期、闲置回收条款以及倍率计费细节，仍需在购买前阅读服务商结算页面中的说明文字。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-09",
+        "question": "在大佬云下单月付之前，怎么评估自己该从哪一档起步？",
+        "answer": "最务实的做法是先回看手机系统流量统计或路由器近三个月的代理分流总量，再在此基础上预留三成波动空间。如果没有历史数据参考，建议先用月付一百吉字节或进阶一百五十吉字节试跑一个完整账单周期，待月底确认真实剩余比例后，再决定降回年付小包还是升至凌云三百吉字节。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      },
+      {
+        "id": "faq-dalaoyun-10",
+        "question": "浏览大佬云归档资料时需要注意哪些信息边界？",
+        "answer": "本页聚焦于大佬云已归档的七档价格、流量配额、重置方式、线路协议标签与优惠代码，不包含独立节点的延迟数值、吞吐测速曲线、流媒体解锁清单或历史用户口碑评价。任何影响续费决策的细节，包括实际支付通道、并发设备限制及售后工单规则，均应以服务商当前页面公开条款为准。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "dalaoyun",
+        "sourceTitle": "大佬云",
+        "sourceUrl": "/brands/dalaoyun/"
+      }
+    ]
+  },
+  "yunjixiexian": {
+    "tagline": "双档极简结构，150GB 月付与 96 元年付直选",
+    "summary": "云界线是前十名中产品线最精简的服务商之一，仅设 2 个归档档位：月付 150GB（¥22）与年付特惠 60GB/月（¥96），线路标注 IEPL 专线并采用 VLESS 协议。省去繁杂中间档后，选择逻辑只剩“轻度长持”与“中等灵活”二选一。",
+    "bestFor": [
+      "不愿在大量相似套餐间反复比对、偏好精简菜单的决策型用户",
+      "月均耗量在 100GB 至 150GB 之间、看重较低入门月付单价的用户",
+      "希望用百元以内年度预算锁定每月 60GB 基础额度的轻度用户"
+    ],
+    "pricingObservation": "严格展示原价：月付 150GB 定价 ¥22/月（约 ¥0.147/GB），低于常见百元档前的小包单价；年付特惠 60GB/月定价 ¥96/年（折合 ¥8.00/月，全年 720GB，约 ¥0.133/GB），较连续十二个月购买月付可少付 ¥168/年。",
+    "selectionNote": "每月不超 60GB 且长期自用，选 ¥96 年付更节省；仍考虑中途更换或单月接近 150GB 时，¥22 月付起步更灵活。",
+    "caveat": "归档未含 200GB 以上月付及不限时包；优惠码 yjx888 未预扣，无独立测速记录，结算以服务商页面为准。",
+    "faqs": [
+      {
+        "id": "faq-yunjixiexian-01",
+        "question": "云界线只设两个归档套餐，对普通读者来说是优势还是限制？",
+        "answer": "对于需求清晰的轻中度用户，极简双档省去了对比五六个近似档位的认知成本，直接在月付一百五十吉字节和年付六十吉字节之间做周期取舍即可；但对单月耗量超过两百吉字节的重度用户，或只想买几十吉字节不限时应急包的低频群体来说，缺乏高阶档和买断包则构成了明显限制。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-02",
+        "question": "云界线月付 150GB 定价 22 元在同梯队里算什么水平？",
+        "answer": "把二十二元除以一百五十吉字节，折合每吉字节约零点一四七元。相比许多把入门月付设在二十元左右却只给一百至一百二十吉字节的方案，云界线直接将起点拉到一百五十吉字节，单位流量成本更克制。不过由于没有更大档位衔接，耗量突破一百五十吉字节后只能额外复购或换线。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-03",
+        "question": "选择云界线 96 元年付特惠对比按月买 22 元套餐能省多少钱？",
+        "answer": "如果连续十二个月都购买二十二元的月付套餐，全年总支出为两百六十四元、累计流量一千八百吉字节；而年付特惠全年九十六元、折合每月八元、累计流量七百二十吉字节，账面现金节省一百六十八元。两者的核心差异在于你是否用得上每月额外多出的九十吉字节配额以及能否接受年付周期。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-04",
+        "question": "云界线年付特惠每月 60GB 会不会在年底一次性发放？",
+        "answer": "不会。归档记录中该套餐的配额模式标注为按月重置，即每个账单月提供六十吉字节额度，十二个月累计七百二十吉字节，并非全年共用一个大池子。假设某个月只用了十五吉字节，剩余的四十五吉字节也不会滚存到下个月，因此它适合用量分布相对均匀而非集中爆发的人群。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-05",
+        "question": "如果月耗量常在 180GB 上下波动，云界线是否合适？",
+        "answer": "不太匹配。云界线归档最大月付档位就是一百五十吉字节，遇到一百八十吉字节的月度峰值时会出现三十吉字节缺口，要么临时叠加第二个套餐拉高成本，要么被迫压缩使用频率。此类场景更适合转向拥有二百五十吉字节至三百吉字节档位的其他专线品牌，避免频繁面临额度告警。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-06",
+        "question": "云界线的优惠码 yjx888 是否已经计入 22 元或 96 元中？",
+        "answer": "没有计入。站内涉及云界线的价格全部采用归档原始标价，不会把优惠码 yjx888 预先折算进展示数字里。读者前往服务商页面下单时，可在订单确认框尝试填入该代码并观察总价是否变动，同时留意该码是否仅限首购或特定周期生效，一切扣款金额以实时结算页为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-07",
+        "question": "云界线标注为 IEPL 专线与 VLESS 协议，配置时要避开哪些常见误区？",
+        "answer": "第一是不要在未更新内核的旧版客户端中直接粘贴订阅链接，老版本可能无法解析新式传输参数导致节点列表为空；第二是不要混淆全局代理与分流规则，若误开全局模式，国内视频与下载流量也会走代理通道，很容易把月付一百五十吉字节或年付六十吉字节的额度提前耗尽。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-08",
+        "question": "没有不限时流量包的情况下，能不能把云界线当备用线路？",
+        "answer": "可以采用年付特惠作为低成本常备副线，全年九十六元折合每月八元，即使某个月只在主线波动时切换几天，心里压力也远低于再养一条高价月付线。但若你的备份需求是半年才开机一次，按月重置的六十吉字节会有大量浪费，此时挑选具备不限时买断包的品牌往往更贴切。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-09",
+        "question": "云界线与同样只有两档的可信云在公开参数上有何区别？",
+        "answer": "两者年付特惠完全一致，都是九十六元一年、每月六十吉字节，差别集中在月付定价与线路标签上。云界线月付一百五十吉字节定价二十二元，标注为纯粹的内网专线标签；可信云同为一百五十吉字节但定价二十五元，多出三元差价，且两者归档的优惠码和入口域名彼此独立。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      },
+      {
+        "id": "faq-yunjixiexian-10",
+        "question": "打算尝试云界线时，怎样安排首次测试周期最稳妥？",
+        "answer": "即便年付折合每月八元的数字很诱人，仍建议首次接触先用二十二元买一个月付一百五十吉字节档位作为验证期。这样不仅能观察日常使用环境中的连接顺畅度与客户端兼容性，还能顺便测算自己三十天内的真实流量消耗，确认符合预期后再决定续月还是切换为年付特惠。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "yunjixiexian",
+        "sourceTitle": "云界线",
+        "sourceUrl": "/brands/yunjixiexian/"
+      }
+    ]
+  },
+  "shenxingjiasu": {
+    "tagline": "四档专线布局，月付 120GB 至 520GB 梯次倍增",
+    "summary": "神行加速归档了 4 个标准档位，无不限时包，主打 IEPL / IPLC 专线与 VLESS 协议。三档月付以近似翻倍的节奏排开（120GB / 260GB / 520GB），再配一档 ¥96 年付小包承接轻度长持用户，适合按用量梯队直接对号入座。",
+    "bestFor": [
+      "习惯在 120GB、260GB、520GB 三个清晰台阶间按需切换的用户",
+      "不需要不限时买断包、偏好纯周期重置账单管理方式的订阅者",
+      "希望用 ¥72 档位覆盖单月约 500GB 消耗的小型多端环境"
+    ],
+    "pricingObservation": "原价列示：年付 ¥96（月均 ¥8.00，60GB/月，全年 720GB）；月付尝鲜包 ¥23/120GB、基础包 ¥40/260GB、尊享包 ¥72/520GB（约 ¥0.192 至 ¥0.138/GB）。",
+    "selectionNote": "从尝鲜包 ¥23 升至基础包 ¥40 多付 ¥17 换回 +140GB（边际约 ¥0.121/GB）；再从基础包升至尊享包 ¥72 多付 ¥32 流量刚好翻倍。中度用量直选基础包性价比更突出。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 sx0077 未预扣；不含不限时包与独立测速记录，结算以服务商页为准。",
+    "faqs": [
+      {
+        "id": "faq-shenxingjiasu-01",
+        "question": "神行加速的三档月付是按怎样的流量倍增逻辑定价的？",
+        "answer": "神行尝鲜包一百二十吉字节定价二十三元，向上走到基础包二百六十吉字节定价四十元，流量略高于两倍而价格上涨不到一倍；继续走到尊享包五百二十吉字节定价七十二元，流量精准翻倍而价格只增加三十二元。整个月付阶梯的设计思路是鼓励中重度用户靠更高档位摊薄每吉字节成本。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-02",
+        "question": "尝鲜包 120GB（23 元）与基础包 260GB（40 元）差价花得值吗？",
+        "answer": "两档价差为十七元，增加的流量是一百四十吉字节，折算增量部分仅约零点一二一元每吉字节，明显优于尝鲜包自身约零点一九二元每吉字节的基准价。如果你平时只消耗八十吉字节，停留在尝鲜包能省下十七元现金；但只要经常逼近一百五十吉字节，基础包就能用很小的加价避免月底限流。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-03",
+        "question": "尊享包 520GB 的月付单价和年付特惠版 60GB/月差距有多大？",
+        "answer": "年付特惠版九十六元全年共七百二十吉字节，折算每吉字节约零点一三三元；尊享包月付七十二元提供五百二十吉字节，折算每吉字节约零点一三八元。两者单位流量成本只差约零点零零五元，也就是说高档月付无需承担一年预付周期，就能获得几乎贴近年付特惠的单价水平。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-04",
+        "question": "神行加速没有不限时包，低频出差用户还能考虑吗？",
+        "answer": "低频出差群体若一年只外出两三周，买按月重置的尝鲜包会浪费大部分周期，甚至不如选带有买断不限时包的品牌。但如果是每月固定需要少量外网检索、邮件收发和文档同步的轻度出差族，神行九十六元年付特惠每月六十吉字节、折合每月八元，总成本反而比频繁单买小包更省心。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-05",
+        "question": "归档优惠码 sx0077 在计算神行加速年付预算时该如何看待？",
+        "answer": "站内表格展示的九十六元年付以及二十三、四十、七十二元月付均为未折算原价，并没有套用优惠码 sx0077 做减法。由于不同优惠码可能限定新用户首单或特定套餐类别，建议先按原价做好预算上限，结账时再填入代码核验实际减免金额，避免因规则变更打乱支出计划。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-06",
+        "question": "神行加速和同为四档结构的闪电鼠在数字上有哪些细微差异？",
+        "answer": "两者年付特惠都是九十六元给每月六十吉字节，中档也都是四十元。区别在于神行尝鲜包二十三元给一百二十吉字节，比闪电鼠轻快版贵一元；神行中档四十元给二百六十吉字节，多出十吉字节；神行高档七十二元给五百二十吉字节，比闪电鼠七十元五百吉字节多花两元多得二十吉字节。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-07",
+        "question": "神行加速的排名第 4 位是否代表本站评测认为它优于其他品牌？",
+        "answer": "不是的。名录中的第 4 至第 6 位属于持久化随机轮换区间，排序只用于页面展示与固定索引管理，并非基于速度测试、丢包率或售后评分得出的优劣榜单。判断神行加速是否适合自己，应回到它的四档流量结构、纯周期计费方式、专线协议标签以及自身预算匹配度。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-08",
+        "question": "使用神行加速的 VLESS 单协议订阅时，多终端同步要注意什么？",
+        "answer": "在手机、笔记本与平板之间共用同一份订阅时，首先确认各端软件内核版本一致且均支持该现代轻量协议；其次留意各端是否同时开启了局域网共享或系统自动云备份走代理，这类后台任务往往在无察觉间吃掉大量额度，提前做好应用分流规则能显著减少无效流量消耗。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-09",
+        "question": "神行加速各套餐的按月重置周期是不是统一在每月 1 号？",
+        "answer": "不能直接默认每月一号重置。大多数服务商会以账号首次购买付款的日期作为每月的账单锚点，也可能按自然月或固定三十天周期刷新，具体算法在归档字段中并未写明。下单完成后建议立刻在用户面板里核查下次流量重置时间，避免因为误判日期而在月底突然耗尽额度。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      },
+      {
+        "id": "faq-shenxingjiasu-10",
+        "question": "初次选购神行加速前，有哪些客观风险需要提前做好预案？",
+        "answer": "首要风险是对单一周期的过度预付，尤其在提前验证本地宽带与服务商节点匹配度之前，不建议直接跳过月付去购入年付特惠。此外本名录未录入独立测速记录和退款说明，建议先以二十三元尝鲜包验证一个月并留存备用联络方式，后续再依据真实体验决定续费策略。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "shenxingjiasu",
+        "sourceTitle": "神行加速",
+        "sourceUrl": "/brands/shenxingjiasu/"
+      }
+    ]
+  },
+  "liulianyun": {
+    "tagline": "五档月付延伸至 750GB，高档单价贴近年付基准",
+    "summary": "榴莲云提供 5 个归档档位，主打 IEPL / IPLC 专线与 VLESS 协议。除常规 ¥96 年付小包外，月付从轻享包 140GB 一路铺到榴莲王 750GB（¥100），没有不限时包，重点服务持续按月消耗中大型流量的用户。",
+    "bestFor": [
+      "每月流量需求稳步增长、希望在同一家内有四级月付阶梯过渡的用户",
+      "单月耗量在 400GB 至 750GB 之间的桌面协作或多终端家庭用户",
+      "希望用月付方式获得接近 ¥0.133/GB 单位成本、不想锁年付的读者"
+    ],
+    "pricingObservation": "原价展示：年付 ¥96（月均 ¥8.00，60GB/月，全年 720GB）；月付 ¥24/140GB、¥40/260GB、¥60/420GB 及榴莲王 ¥100/750GB（约 ¥0.133/GB）。",
+    "selectionNote": "¥40 升 ¥60 多 160GB（边际 ¥0.125/GB），升 ¥100 多 330GB（边际约 ¥0.121/GB）；榴莲王已把月付单价压至与年付齐平。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 ll88 未预扣；未设不限时流量包且无独立测速记录，结算以官网页为准。",
+    "faqs": [
+      {
+        "id": "faq-liulianyun-01",
+        "question": "榴莲云的月付顶配榴莲王 750GB 在单价上有什么特别之处？",
+        "answer": "榴莲王归档原价一百元对应七百五十吉字节，折合每吉字节约零点一三三元，每花一元钱可以买到七点五吉字节流量。这个单位成本竟然与九十六元年付特惠全年七百二十吉字节的单价完全持平，这意味着大流量用户无需预付一整年，也能按月享受到同等的流量折算效率。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-02",
+        "question": "畅享包 260GB 与尊享包 420GB 的边际差价怎么算更直观？",
+        "answer": "畅享包四十元给二百六十吉字节，尊享包六十元给四百二十吉字节，花多二十元可以额外获得一百六十吉字节，增量部分相当于每吉字节零点一二五元，比畅享包自身约零点一五四元每吉字节划算不少。对于每月流量在三百吉字节上下徘徊的用户，选尊享包能避免月底卡量。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-03",
+        "question": "榴莲云轻享包 140GB 定价 24 元，适合哪类入门场景？",
+        "answer": "它比许多百吉字节入门包多出四十吉字节余量，但总价也略微抬升到二十四元，折合每吉字节约零点一七一元。比较适合日常除了网页文档之外，还会轻度观看高清视频、拉取开发依赖或同步云盘相册，单月很容易冲破一百吉字节门槛却又不至于用到二百吉字节的个人用户。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-04",
+        "question": "连续买一年榴莲包年付特惠和偶尔买月付轻享包怎么权衡？",
+        "answer": "榴莲包年付原价九十六元、折合每月八元，全年十二个月每期重置六十吉字节；如果你一年中真正密集使用外网的时间不超过四个月，买四次轻享包二十四元合计九十六元，总花费完全相同但可用总额达五百六十吉字节且单月弹性更大。只有全年十二个月都需要在线时，年付包才更占优势。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-05",
+        "question": "榴莲云的优惠码 ll88 是否会自动扣减在榴莲王 100 元账单里？",
+        "answer": "不会自动反映在本站表格数字中。本名录对榴莲云五个档位全部保持原始标价展示，没有把优惠码 ll88 的潜在折扣提前扣除。在实际服务商结算页，优惠码通常需要在提交订单前手动输入并点击应用，且不同套餐档位可能适用不同优惠限制，最终应付额以收银台页面为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-06",
+        "question": "榴莲云在 40 元档位上和神行加速、闪电鼠比有什么差异？",
+        "answer": "三家在四十元月付档位刚好处于同一起跑线：榴莲云畅享包与神行加速基础包都是给二百六十吉字节，单位成本约零点一五四元每吉字节；闪电鼠疾速版则是给二百五十吉字节。单看四十元这一档，榴莲云在纸面流量上与神行加速打平，比闪电鼠多出十吉字节。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-07",
+        "question": "缺少不限时流量包，榴莲云该如何搭配才能兼顾应急需求？",
+        "answer": "由于榴莲云目前归档的五款套餐全部属于按月重置模式，若需要一份不会随月清零的应急备线，不建议在榴莲云里空转一套高价月付。比较合理的组合是把榴莲云用作主力月付通道，同时另外从带有小额不限时包的品牌挑选一份几十吉字节的买断包作为故障或断线时的临时接替。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-08",
+        "question": "用榴莲王 750GB 跑大流量任务时，怎么防止后台无谓损耗？",
+        "answer": "即使月度总额高达七百五十吉字节，仍建议在代理客户端启用完善的绕过大陆与局域网分流规则，将国内网盘备份、操作系统大补丁下载以及本地视频站点直连处理。否则多设备并行时，几十吉字节的系统镜像更新可能在短时间内被误走代理通道并显著压缩原本宽裕的额度。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-09",
+        "question": "榴莲云归档的 IEPL / IPLC 专线搭配 VLESS 协议对客户端有何要求？",
+        "answer": "归档记录仅标注了专线线路类型与单一轻量加密传输协议，没有列出多协议兼容清单。准备在桌面、手机或路由器端导入订阅时，请选用近一年仍有维护更新的主流开源客户端核心，确保协议字段与传输层加密选项能完整解析，并避免直接导入来源不明的第三方精简包。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      },
+      {
+        "id": "faq-liulianyun-10",
+        "question": "在没有历史口碑与测速数据的前提下，怎样控制榴莲云的试错成本？",
+        "answer": "本名录不虚构测速曲线或用户评分，建议你遵循先小后大的原则：先花二十四元购买一个月付轻享包，在日常最常使用的早晚时段观察连接连贯度与客户端耗电情况。如果连续四周表现合意且流量确实偏紧，下一个账单周期再平滑升级至畅享包、尊享包或榴莲王即可。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "liulianyun",
+        "sourceTitle": "榴莲云",
+        "sourceUrl": "/brands/liulianyun/"
+      }
+    ]
+  },
+  "shandianshu": {
+    "tagline": "规整四档整数梯度，覆盖 120/250/500GB",
+    "summary": "闪电鼠同样采用 4 档精简结构，主打 IEPL / IPLC 专线与 VLESS 协议。月付额度取整为 120GB、250GB 与 500GB 三档，对应 ¥22、¥40 与 ¥70，另有 ¥96 年付小包承接轻度长持需求，账单阶梯清晰直观。",
+    "bestFor": [
+      "喜欢规整整数预算（¥22 / ¥40 / ¥70）并按月核对消耗账单的用户",
+      "单月流量需求集中在 120GB 至 500GB 区间、暂不需要 TB 级额度的群体",
+      "想在轻度年付 ¥96 与中端月付 ¥40 之间灵活对照的个人用户"
+    ],
+    "pricingObservation": "原价展示：年付 ¥96（月均 ¥8.00，60GB/月，全年 720GB）；月付轻快版 ¥22/120GB、疾速版 ¥40/250GB、雷霆版 ¥70/500GB（¥0.183 至 ¥0.140/GB）。",
+    "selectionNote": "从疾速版 ¥40/250GB 升至雷霆版 ¥70/500GB 流量翻倍，增量边际低至 ¥0.120/GB；月耗量长期高于 350GB 时雷霆版更突出。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 sds88 未预扣；未包含不限时包与独立测速数据，结算以服务商页面为准。",
+    "faqs": [
+      {
+        "id": "faq-shandianshu-01",
+        "question": "闪电鼠轻快版 120GB、疾速版 250GB 和雷霆版 500GB 的单价递减幅度大吗？",
+        "answer": "递减幅度比较明显。轻快版二十二元对应一百二十吉字节，每吉字节约零点一八三元；疾速版四十元对应二百五十吉字节，降至零点一六零元；雷霆版七十元对应五百吉字节，再降至零点一四零元。从轻快版升到雷霆版，每吉字节成本累计下降约两成三，说明它更偏向奖励中高档用户。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-02",
+        "question": "雷霆版 500GB 卖 70 元，相比疾速版 250GB 卖 40 元多了哪些性价比？",
+        "answer": "流量方面直接翻倍增加了二百五十吉字节，而月费只增加三十元，相当于新增的这部分流量每吉字节仅零点一二零元，明显低于疾速版零点一六零元的基础均价。如果每月中旬就已经消耗掉一百八十吉字节以上，与其月底担心超额再续购小包，不如在下一周期切到雷霆版更合算。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-03",
+        "question": "闪电鼠限时钜惠小包 96 元全年 720GB 是按月怎么分配的？",
+        "answer": "该年付套餐属于按月重置模式，并非把七百二十吉字节一次性放进账户任由挥霍。它按每个账单周期发放六十吉字节，十二个周期合计七百二十吉字节，总价九十六元折合每月八元。单月用完六十吉字节后会触发限流或停用，而未用完的余额也不会滚存到下个周期。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-04",
+        "question": "如果每月流量刚好卡在 110GB，选轻快版 120GB 会不会太紧？",
+        "answer": "余量确实偏紧，仅剩下约十吉字节缓冲，相当于不到百分之十的安全边际。只要遇到一次手机应用商店批量更新、云盘文件拉取或客户端误切全局模式，就很容易提前触发配额耗尽。如果预算允许，适当考虑升级疾速版二百五十吉字节，或者先排查系统后台是否有可改为直连的大流量应用。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-05",
+        "question": "闪电鼠优惠码 sds88 能否保证在结算时直接打八八折？",
+        "answer": "不能提前做这样的假设。虽然优惠码尾号为八八，但站内归档并未记录该代码在所有周期与所有活动档上的实时折扣率，更没有把它预扣进展示价格里。优惠码的生效门槛、适用范围以及是否仅限新客首购都可能变化，付款前请务必在官方结算页输入代码并核实实付总额。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-06",
+        "question": "从轻快版 22 元换算全年支出，对比年付小包 96 元差多少？",
+        "answer": "按原价连续一年购买轻快版二十二元套餐，全年总支出为二百六十四元、累计获得一千四百四十吉字节；年付小包九十六元全年总流量为七百二十吉字节。两者对比刚好是流量翻倍而总支出贵出一百六十八元，也就是如果你确定自己每个月都会超出六十吉字节，才值得承担这笔月付差价。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-07",
+        "question": "闪电鼠和云界线在 22 元入门月付上各自有什么优势？",
+        "answer": "两家都是二十二元起售入门月付且年付小包同为九十六元，但给的配额不同：闪电鼠轻快版是二十二元给一百二十吉字节，云界线月付二十二元给一百五十吉字节，云界线入门多出三十吉字节。不过闪电鼠的强项在于拥有二百五十吉字节和五百吉字节两个进阶档位，向上扩展的空间更大。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-08",
+        "question": "闪电鼠排在第 6 位是否说明其表现落后于第 4、第 5 位？",
+        "answer": "并非如此。本名录中第 4 至第 6 位属于持久化随机排序区间，神行加速、榴莲云与闪电鼠三家并无测速名次高下之分。页面上的固定序号只是为了保持每次访问与内链索引一致，选型时应对比各自的档位数量、单价阶梯和是否契合你真实的月流量区间。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-09",
+        "question": "闪电鼠标注 IEPL / IPLC 专线与 VLESS 协议，导入失败时先查哪几项？",
+        "answer": "第一步检查本地客户端核心是否过旧，老版本往往无法识别新式传输协议字段；第二步核对设备系统时间是否自动同步，时间偏差超过数分钟会导致握手校验失败；第三步确认订阅链接完整无多余空格，并避免在已开启其他代理软件或系统防火墙拦截的情况下反复拉取配置。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      },
+      {
+        "id": "faq-shandianshu-10",
+        "question": "使用闪电鼠作为日常订阅时，怎样避免因单一品牌变动带来不便？",
+        "answer": "首先不要把所有重要工作流押在单一年付大额订单上，初次使用先买轻快版验证完整月周期；其次定期在安全位置保留一份本地客户端配置导出备份，并留意服务商面板给出的公告与备用域名通知。若属于高频刚需环境，可再搭配一个他牌小额不限时包以备临时切换。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "shandianshu",
+        "sourceTitle": "闪电鼠",
+        "sourceUrl": "/brands/shandianshu/"
+      }
+    ]
+  },
+  "shanyue": {
+    "tagline": "首创 5GB 极低试水月付与 1TB 全年弹性共享池",
+    "summary": "闪跃共归档 6 个档位，采用 IEPL 专线与 VLESS 协议。最大辨识度在于两端设计：最低有 ¥8/5GB 的微光试水月付，高阶则设“跃迁 Warp 1TB”——¥134 买断全年共用 1024GB 弹性总额池，打破了按月平均切分并清零的常规束缚。",
+    "bestFor": [
+      "习惯用极低金额（¥8）先行检验本地兼容性的谨慎试水用户",
+      "流量呈现明显淡旺季波动、适合全年共用 1024GB 弹性池的读者",
+      "常规 150GB 至 600GB 按月重置区间内需要清晰四档梯队的用户"
+    ],
+    "pricingObservation": "原价：月付微光 ¥8/5GB、闪动 ¥24/150GB、飞跃 ¥44/300GB、瞬移 ¥84/600GB；年付 ¥96（月均 ¥8.00，720GB/年）；跃迁 ¥134 全年共用 1024GB 总量。",
+    "selectionNote": "初次验证选微光 ¥8/5GB 成本最低；若全年总耗量起伏大、某几个月猛增而其余月份空闲，跃迁 Warp ¥134 比常规年付 ¥96 仅多 ¥38，却多出 304GB 且免受单月封顶限制。",
+    "caveat": "原价口径，优惠码 shanyue 未预扣；跃迁 1TB 为全年共用池非按月重置，结算以官网页为准。",
+    "faqs": [
+      {
+        "id": "faq-shanyue-01",
+        "question": "闪跃的跃迁 Warp 1TB 套餐到底怎么计费，会不会按月清零？",
+        "answer": "它采用的是全年共用弹性总量模式，归档原价为全年一百三十四元，对应总计一千零二十四吉字节的共享流量池。与常规按月重置套餐不同，它不会把总额拆分成十二个孤立的小月包，也不会因为某个月没用完就清零，用户可以在一年有效期内根据淡旺季需求自由调配消耗节奏。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-02",
+        "question": "对比闪跃年付版 96 元，多花 38 元升级到跃迁 Warp 1TB 值不值？",
+        "answer": "从账面数字看，年付版九十六元折合每月八元、全年累计七百二十吉字节且受限于每月六十吉字节上限；跃迁一百三十四元贵出三十八元，总流量却增加三百零四吉字节，新增部分折合每吉字节约零点一二五元，同时解除了单月配额束缚。只要全年中有两三个月流量尖峰超过六十吉字节，升级就非常划算。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-03",
+        "question": "微光 Mini 5GB 只卖 8 元一个月，它的真正用途是什么？",
+        "answer": "微光五吉字节按单价算是每吉字节一点六元，显然不适合拿来当作日常影音主力包。它真正的价值在于将初次体验的试错门槛压到前十名品牌里的最低月付票面——花八元就能完整检验本地宽带兼容性、客户端导入流程和常用站点访问体验，也可以当作极低频的账号保活或应急文字检索渠道。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-04",
+        "question": "闪跃三档主力月付（150GB / 300GB / 600GB）的单价走势如何？",
+        "answer": "闪动一百五十吉字节定价二十四元，折合每吉字节零点一六零元；飞跃三百吉字节定价四十四元，降至约零点一四七元；瞬移六百吉字节定价八十四元，再降至零点一四零元。可以看到每翻倍一次，增加的那一倍流量边际成本分别是二十元换一百五十吉字节和四十元换三百吉字节，边际单价稳稳落在约零点一三三元。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-05",
+        "question": "如果在闪跃瞬移 600GB 月付和跃迁 1TB 全年总量之间犹豫怎么选？",
+        "answer": "核心分水岭在于你的全年总耗量是否超过一千吉字节。如果每月都要用掉三百到六百吉字节，全年总量将达数千吉字节，跃迁的一千零二十四吉字节共享池显然不够支撑全年，只能选择月付瞬移或飞跃；反之如果只是某两三个月任务繁重冲到三百吉字节、其余月份极低，跃迁一百三十四元就能省下大量月费。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-06",
+        "question": "跃迁 Warp 1TB 的流量如果在半年内就用完了怎么办？",
+        "answer": "由于该套餐是全年共用一千零二十四吉字节的总额池，一旦提前消耗完毕，后续剩余月份将没有可自动刷新的月度额度，需要另行续购、加购其他套餐或切换到备线。因此使用共享总量池时，建议每月初在面板看一眼剩余百分比，或者为系统大更新配置直连规则，避免集中爆发提前透支。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-07",
+        "question": "为什么阅读闪跃价格时不能把 1024GB 简单等同于固定月度额度？",
+        "answer": "因为按月均摊的算术结果会误导实际预期：弹性共享池的本质是不设月度硬重置门槛，某个月集中下载资料用掉两百吉字节完全合规，另一个月出差休息只用十吉字节也不会白白作废。把它误解成每月固定额度的重置包，既会低估它的弹性优势，也容易忽略总额提前用尽后的断流风险。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-08",
+        "question": "闪跃的优惠码 shanyue 填在哪里，站内价格是否已经扣减？",
+        "answer": "站内展示的微光八元、闪动二十四元、飞跃四十四元、瞬移八十四元、跃迁一百三十四元以及年付版九十六元全部是归档原价，没有预先扣除优惠码 shanyue。结账前可在服务商订单页的优惠栏手动填入该代码核实实时规则，留意是否限定特定套餐类型或首次下单，最终以实际支付金额为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-09",
+        "question": "微光 Mini 5GB 适合拿来做双线备份架构里的副线吗？",
+        "answer": "适合极轻量的文字与认证应急备份。每月八元成本很低，五吉字节用来查文档、收发消息、登录云端控制台和应急查资料绰绰有余。但因为它是按月重置而不是永久买断，连续闲置一年也要付出九十六元总成本，若追求极致省心且一年只用几次，对比其他家的不限时小包会更客观。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      },
+      {
+        "id": "faq-shanyue-10",
+        "question": "闪跃标注 IEPL 专线与 VLESS 协议，从微光升级到闪动需要重导订阅吗？",
+        "answer": "通常来说在同一家服务商账号内更换套餐档位时，订阅地址是否变动取决于面板后台的配置策略，有些系统自动热更新配额，有些则会签发新的节点分组或链接。最稳妥的习惯是在套餐切换完成后，手动点击一次客户端的更新订阅按钮并确认可用流量字段已刷新，防止继续走旧缓存配置。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "shanyue",
+        "sourceTitle": "闪跃",
+        "sourceUrl": "/brands/shanyue/"
+      }
+    ]
+  },
+  "jilianyun": {
+    "tagline": "前十唯一双协议组合，纯月付轻门槛起步",
+    "summary": "极连云归档 3 个纯月付档位（60GB / 100GB / 200GB），无年付与不限时包，主打 IPLC / IEPL 专线。它是前十名中唯一同时标注 Trojan 与 VLESS 双协议的品牌，入门月付仅 ¥9.9，适合偏好灵活按月结算及多协议兼容的用户。",
+    "bestFor": [
+      "设备环境复杂、需要 Trojan 与 VLESS 双协议互为回退的折腾型用户",
+      "只想按月付费、不愿提前锁定一整年预算的谨慎型轻度消费者",
+      "月均耗量 60GB 左右、寻找十元以内灵活月付入口的个人读者"
+    ],
+    "pricingObservation": "全部为归档原价且仅设月付：轻量月付 ¥9.9/60GB（¥0.165/GB）、标准月付 ¥18/100GB（¥0.180/GB）、进阶 ¥30.5/200GB（约 ¥0.153/GB）。值得注意的是，入门 60GB 的单位流量成本反而低于标准 100GB 档。",
+    "selectionNote": "单价视角 ¥9.9/60GB 低于 ¥18/100GB；用量介于 60GB 至 120GB 时，可在标准 100GB 与进阶 ¥30.5/200GB 间按需权衡。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 JLY888 未预扣；归档未含年付、不限时包及 200GB 以上大档。",
+    "faqs": [
+      {
+        "id": "faq-jilianyun-01",
+        "question": "极连云在 1 到 10 名品牌中，协议配置有什么独一无二之处？",
+        "answer": "前十名中其余九家在归档记录里都只标注了单一轻量传输协议，唯有极连云同时标注了木马伪装类传统加密协议与新一代轻量传输协议的双协议组合。这种结构在跨平台老旧终端与新款核心之间提供了更好的兼容性余地，遇到某一协议在特定网络策略下表现波动时，还能切换到另一协议排查。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-02",
+        "question": "为什么极连云轻量月付 60GB 的单价反而比标准月付 100GB 更低？",
+        "answer": "直接算账就能看到这一倒挂现象：轻量月付九点九元除以六十吉字节，每吉字节是零点一六五元；标准月付十八元除以一百吉字节，每吉字节反而升至零点一八零元。也就是说从第一档升到第二档多付了八点一元，多拿的四十吉字节边际成本高达零点二零二五元，轻度用户没必要为了凑整数盲目升档。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-03",
+        "question": "极连云进阶 200GB 卖 30.5 元，适合什么用量画像？",
+        "answer": "进阶二百吉字节折合每吉字节约零点一五二五元，终于把单位成本压到了三档里的最低点。相比标准月付十八元一百吉字节，多花十二点五元即可让总流量翻倍，边际成本仅零点一二五元每吉字节。如果你确认每月都会越过一百吉字节线，直接跳到进阶档能显著避开第二档的定价凹坑。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-04",
+        "question": "极连云没有 96 元年付档，连续买 12 个月 9.9 元轻量月付划算吗？",
+        "answer": "按归档原价计算，连续十二个月购买轻量月付总支出为一百一十八点八元，同样获得每月六十吉字节、全年七百二十吉字节的额度，比常见九十六元年付档贵出二十二点八元。这笔差价相当于每月多花约一点九元，换来随时停续、不锁定全年资金的灵活性，对观望期用户而言并非坏买卖。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-05",
+        "question": "同时包含 Trojan 与 VLESS 双协议，对手机和老电脑意味着什么？",
+        "answer": "这意味着兼容面更宽。部分年份较早的移动端应用或路由器插件对新协议解析还不完善，但往往能流畅支持更早普及的加密传输协议；而较新的桌面客户端则可以充分利用新一代协议的扩展参数。订阅导入后若发现某一组节点无法握手，可以在客户端里尝试切换另一协议分组进行对照排查。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-06",
+        "question": "极连云与光速云在 100GB 和 200GB 两个月付档位上有什么区别？",
+        "answer": "两者一百吉字节月付定价完全相同，都是十八元每月；到了二百吉字节月付档，极连云为三十点五元，光速云为二十八元，光速云略便宜二点五元。此外极连云多出九点九元六十吉字节轻量月付和双协议特征，而光速云多出九十六元年付档和已归档的独立官网域名。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-07",
+        "question": "极连云的优惠码 JLY888 能不能压低 9.9 元轻量月付的门槛？",
+        "answer": "站内所有极连云价格均按归档原始标价展示，没有把优惠码 JLY888 预扣进来。尤其对于九点九元这类本身票面就很低的入门月付档，不少服务商可能会设置优惠码最低消费门槛或仅限更高档位生效，实际能否抵扣以及减免比例如何，必须以订单确认页实时返回的结果为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-08",
+        "question": "缺乏大流量档的情况下，单月突然需要 400GB 怎么办？",
+        "answer": "极连云归档的最大档位只有二百吉字节，遇到单月四百吉字节的突发任务时，要么在服务商允许的情况下购买两份或提前重置，要么配合另一家拥有五百吉字节以上月付的品牌临时承接高耗量任务。如果高频爆发已经成为常态，长期依赖二百吉字节上限的品牌会带来额外的账单管理负担。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-09",
+        "question": "极连云的 9.9 元轻量月付适不适合作为临时副线？",
+        "answer": "非常适合短期差旅或主线波动期的按月应急。当你只是下个月预计出差或者想临时多备一套不同协议架构的通道时，花九点九元买六十吉字节并不用背负一整年合同，下个月无需继续时直接停续即可。但如果是常年低频备用，买断制不限时小包依然会比按月重置更少浪费。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      },
+      {
+        "id": "faq-jilianyun-10",
+        "question": "选择极连云纯月付模式时，有哪些续费与数据核验要点？",
+        "answer": "由于只做月付，最需要留意的是每月到期时间以及是否默认开启自动续费扣款，避免不需要继续使用时产生意外账单。此外本页不虚构节点数量、测速成绩或流媒体清单，建议先购入九点九元轻量档验证常用时段和两种协议的可用情况，再视实际体验决定是否留用或升至进阶档。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "jilianyun",
+        "sourceTitle": "极连云",
+        "sourceUrl": "/brands/jilianyun/"
+      }
+    ]
+  },
+  "guangsuyun": {
+    "tagline": "唯一附带独立归档官网域名的三档精简专线品牌",
+    "summary": "光速云归档 3 个简洁档位，采用 IEPL / IPLC 专线与 VLESS 协议，涵盖入门 100GB（¥18）、进阶 200GB（¥28）两档月付与 ¥96 年付特惠（60GB/月）。它是整个 20 品牌名录中唯一记录了独立官网域名 gscloud.icu 的服务商。",
+    "bestFor": [
+      "重视品牌信息可核查性、偏好有独立归档官网入口的谨慎型读者",
+      "月均耗量在 100GB 至 200GB 之间、看重加量不加价进阶体验的用户",
+      "在月付 ¥18/¥28 与常规年付 ¥96 之间做简单三选一的轻中度人群"
+    ],
+    "pricingObservation": "原价：月付 ¥18/100GB（¥0.180/GB）、¥28/200GB（¥0.140/GB），加 ¥10 多 100GB；年付 ¥96（月均 ¥8.00，60GB/月，全年 720GB）。",
+    "selectionNote": "¥18 升至 ¥28 流量翻倍而价格仅增 ¥10，边际成本突出；月耗量日常控制在 60GB 以内且长期使用选年付更省。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 AMM 未预扣；仅标注 gscloud.icu 独立官网域名，无独立测速记录。",
+    "faqs": [
+      {
+        "id": "faq-guangsuyun-01",
+        "question": "光速云在 20 家归档品牌里，独立官网字段有什么特殊之处？",
+        "answer": "在整个名录的二十家服务商中，其余十九家的归档官方地址字段都为空值，仅保留推广注册入口；唯有光速云单独记录了一个可公开识别的独立官网域名 gscloud.icu。虽然域名信息本身不等于性能担保，但多了一条便于读者核验官方公告与基础页面信息的独立索引渠道。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-02",
+        "question": "入门月付 18 元与进阶月付 28 元之间差价十元值不值得升级？",
+        "answer": "非常值得对照。入门月付十八元给一百吉字节，折合每吉字节零点一八零元；进阶月付二十八元给二百吉字节，折合每吉字节骤降至零点一四零元。多花十元就多拿整整一百吉字节，新增部分边际成本仅零点一零元每吉字节。只要日常偶尔接近八十吉字节，选进阶档的容错空间和单价都更优。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-03",
+        "question": "对比光速云进阶月付 28 元与年付特惠 96 元，怎么算账最清楚？",
+        "answer": "连续十二个月购买进阶月付全年开销为三百三十六元、总流量两千四百吉字节；年付特惠全年开销九十六元、折合每月八元、总流量七百二十吉字节，两者单位成本分别为零点一四零元和约零点一三三元每吉字节，差距极小。因此唯一需要决定的就是你每月真实用量能不能压在六十吉字节以内。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-04",
+        "question": "光速云的优惠码 AMM 在结账前应该怎么核对？",
+        "answer": "本名录展示的光速云三档价格——十八元、二十八元和九十六元——均为归档原始标价，并未针对优惠码 AMM 做任何预扣计算。读者在服务商结账页面填入该代码后，应仔细查看订单小计是否发生变化、折扣是否仅适用于年付或首单，切记以系统最终生成的应付金额为准。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-05",
+        "question": "单月需要 300GB 以上流量时，光速云还能不能满足？",
+        "answer": "按照归档的三档结构来看无法单包覆盖。光速云归档最大单包就是二百吉字节月付，既没有三百至六百吉字节的大月付，也没有不限时叠加包。如果家庭影音或多台开发设备合并消耗经常超过三百吉字节，建议直接参考具备更大档位梯队的品牌，避免反复复购增加管理成本。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-06",
+        "question": "光速云与极连云在 200GB 月付和线路标签上有何异同？",
+        "answer": "两家归档的线路标识完全一致，都是混合专线表述。在二百吉字节月付这一档上，光速云定价二十八元，比极连云的三十点五元便宜二点五元；一百吉字节档则同为十八元。协议方面光速云采用单一轻量传输协议，而极连云提供双协议组合；周期方面光速云多了年付特惠而少了九点九元小月付。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-07",
+        "question": "访问 gscloud.icu 时有哪些基础的安全核验习惯值得注意？",
+        "answer": "打开任何外部服务商域名时，首先检查浏览器地址栏的完整拼写与安全连接状态，防止误点拼写相近的仿冒站点；其次避免在注册账号时复用与个人邮箱、支付平台或社交账号相同的密码；最后留心页面上的服务条款与最新公告栏，确保自己了解的是当前生效的规则而非旧缓存网页。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-08",
+        "question": "光速云归档的年付特惠 60GB/月适合什么类型的办公场景？",
+        "answer": "对于以文本与网页为主的轻量办公群体来说，每月六十吉字节通常相当充裕，足以应对日常电子邮件收发、在线文档协作、代码仓库拉取、即时通信工具以及适度的参考资料查阅。但如果每天需要长时间参与高清视频会议、频繁上传下载数吉字节设计源文件或播放高码率视频，额度则容易偏紧。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-09",
+        "question": "光速云没有不限时包，怎样兼顾偶尔的高频出差备份？",
+        "answer": "可以把光速云的十八元或二十八元月付当作常规期按需启停的主力方案，若只是偶尔担心网络突发切换，可以额外配合他牌小额不限时流量包放在客户端里备用。另一种轻量做法是在确定全年都会低频用到时直接启用光速云九十六元年付特惠，以折合每月八元的固定开销兜底。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      },
+      {
+        "id": "faq-guangsuyun-10",
+        "question": "使用光速云 VLESS 订阅时，遇到节点更新但无法联网该如何逐项排查？",
+        "answer": "先确认套餐流量是否仍在可用余额内以及账户是否到期；随后检查客户端核心版本是否支持该现代轻量协议并同步系统时间；再尝试切换不同的分流模式或重启本地网卡；若仅个别网站打不开而其他正常，通常是本地域名解析缓存或分流规则把目标误判为直连，刷新规则集即可定位。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "guangsuyun",
+        "sourceTitle": "光速云",
+        "sourceUrl": "/brands/guangsuyun/"
+      }
+    ]
+  },
+  "kexinyun": {
+    "tagline": "双档极简专线，150GB 月付与 96 元年付",
+    "summary": "可信云位于扩展名录起始位（第 10 位，持久化随机区间），仅归档 2 个套餐：基础版 150GB 月付（¥25）与年费礼包 60GB/月（¥96），标注 IPLC / IEPL 专线与 VLESS 协议。结构克制，适合轻中度需求快速对比决策。",
+    "bestFor": [
+      "希望在 150GB 月付和 60GB/月年付两档之间简单直选的轻中度用户",
+      "偏好 IPLC / IEPL 混合专线标签与单一 VLESS 协议架构的读者",
+      "预算控制在月均 ¥8 至 ¥25 区间、暂无大额流量扩张计划的群体"
+    ],
+    "pricingObservation": "全部为归档原价：基础版 150GB 月付定价 ¥25/月（约 ¥0.167/GB）；年费礼包 60GB/月定价 ¥96/年（折合 ¥8.00/月，全年 720GB，约 ¥0.133/GB）。相比连续十二个月买基础版（¥300），年费礼包可少支 ¥204/年。",
+    "selectionNote": "若每月消耗稳稳低于 60GB 且确认长期自用，年费礼包 ¥96 更节省；若不想锁定全年或偶有 100GB 以上月度高峰，则以基础版 ¥25 按月管理更灵活。",
+    "caveat": "价格为 2026-12 归档原价，优惠码 kxy80 未预扣；仅两档归档，无不限时包与独立测速记录。",
+    "faqs": [
+      {
+        "id": "faq-kexinyun-01",
+        "question": "可信云基础版 150GB 定价 25 元，在同类双档或入门品牌中处于什么位置？",
+        "answer": "折算下来基础版每吉字节约零点一六七元。放在一百五十吉字节这个细分档位里横向对照，它比云界线的二十二元高出三元，比榴莲云一百四十吉字节的二十四元略高一元但多出十吉字节，又与大佬云进阶一百五十吉字节的二十五元完全持平。整体属于常见原价中枢区间，谈不上激进低价但也并不离谱。",
+        "topic": "套餐资费",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-02",
+        "question": "可信云年费礼包 96 元与基础版 25 元月付的全年账面差价有多少？",
+        "answer": "若一年十二个月全部按原价购买二十五元的基础版月付，全年总支出高达三百元，累计获得一千八百吉字节流量；改选九十六元年费礼包则只需不到三分之一的现金预算，折合每月八元，全年累计七百二十吉字节但单月封顶六十吉字节。差额两百零四元相当于每月多花十七元购买九十吉字节额外空间。",
+        "topic": "周期对比",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-03",
+        "question": "看到优惠码 kxy80 时，能不能直接按八折预算去算可信云价格？",
+        "answer": "不建议提前这样折算。站内对除环球梯以外的全部品牌一律坚持归档原价口径，没有将任何优惠码预先套用到金额里。代码字面的数字提示不能替代真实结账校验，不同周期或新老账号在下单页看到的折扣结果可能完全不同，合理做法是先按原价评估承受能力，付款前再填码核验。",
+        "topic": "优惠口径",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-04",
+        "question": "可信云排在第 10 位进入了扩展名录，这代表它质量不如前九家吗？",
+        "answer": "不是这样解读的。第 10 至第 20 位属于持久化随机排列的扩展名录分组，序号本身只起到页面导航和归档定位作用，并不代表测速排名、节点规模或口碑等级。可信云与前九家同样记录了完整的专线类型、协议标识、套餐价格和优惠代码，读者应依据自身用量匹配度客观挑选。",
+        "topic": "口径说明",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-05",
+        "question": "只提供两档套餐的情况下，可信云适合哪些人、不适合哪些人？",
+        "answer": "它适合需求边界非常清晰的个人用户：要么是每月轻度查阅资料、六十吉字节绰绰有余的年付党，要么是每月持续消耗百吉字节上下、懒得在复杂套餐表里纠结的月付党。相反，如果你需要三百至一千吉字节的大容量月付，或者想要永不过期的应急买断包，可信云的归档菜单就难以覆盖。",
+        "topic": "选型建议",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-06",
+        "question": "可信云的年费礼包每月 60GB 会因为节假日临时加量吗？",
+        "answer": "归档记录中没有任何节假日临时加量或弹性滚存条款，该套餐被明确标注为按月重置模式，即每个账单周期固定六十吉字节、全年十二个月合计七百二十吉字节。制定年度流量规划时应严格按这一基准上限测算，切勿寄希望于非承诺性的临时活动额度来兜底刚性任务。",
+        "topic": "流量规则",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-07",
+        "question": "可信云标注的 IPLC / IEPL 专线搭配 VLESS，在路由器部署时要注意什么？",
+        "answer": "若打算在软路由或家用路由插件上统一承载全家流量，务必提前确认固件里的代理核心版本支持现代轻量加密协议及其传输参数；同时务必维护好分流列表，把智能电视国内点播、游戏主机大体积更新包和手机备份划回直连，否则一百五十吉字节月付甚至六十吉字节年付会很快被后台任务掏空。",
+        "topic": "协议线路",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-08",
+        "question": "可信云和云界线同样只有两档，挑选时应重点比较哪几点？",
+        "answer": "两家年费都是九十六元给每月六十吉字节，因此选年付主要看各自在你的宽带环境里谁的兼容性更顺手；如果打算选月付一百五十吉字节，云界线原价二十二元比可信云二十五元省三元，而两家在归档里的线路标签与优惠码各有不同，建议以首次短期月付的实际体验来决定去留。",
+        "topic": "场景适配",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-09",
+        "question": "想用最低成本验证可信云是否适合作为备用线路，应该怎么安排？",
+        "answer": "先不要急于直接买九十六元的年费礼包，而是从二十五元的基础版月付起步，在一个月内把常用设备全部接入并观察连接表现与流量消耗分布。待确定它在关键时段能够胜任应急或日常辅助角色，且自己全年每月用量都在六十吉字节以内时，再转入年费礼包降低长期维护支出。",
+        "topic": "备用策略",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      },
+      {
+        "id": "faq-kexinyun-10",
+        "question": "查看可信云归档资料并下单前，还有哪些客观风险提示需要留意？",
+        "answer": "首先请意识到本页不含独立测速曲线、延迟数据、在线率统计和历史用户评价，任何关于速度或售后响应的判断都不应凭空预设；其次可信云归档暂无独立官网域名字段，访问注册入口时务必核对完整域名并避免复用重要密码；最后付款前务必截图留存订单页上的计费周期与流量规则说明。",
+        "topic": "风险提示",
+        "sourceType": "brand",
+        "sourceSlug": "kexinyun",
+        "sourceTitle": "可信云",
+        "sourceUrl": "/brands/kexinyun/"
+      }
+    ]
+  }
+}

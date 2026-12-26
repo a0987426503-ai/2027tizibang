@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles } from '../../lib/data';
+
+const articles = getArticles();
+const categories = Array.from(new Set(articles.map((a) => a.category)));
+---
+<BaseLayout
+  title="文章总目录 — 计费核算、客户端教程与选型指南 | 2027梯子帮"
+  description="完整收录 2027梯子帮已发布的全部正式文章，支持按主题分类与关键词快速筛选，覆盖计费周期、客户端配置、故障排查、线路概念与风险清单。"
+  canonicalPath="/articles/"
+>
+  <div class="tzb-wrap">
+    <nav class="tzb-breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span><span>文章总目录</span>
+    </nav>
+
+    <header class="tzb-page-header">
+      <h1 class="tzb-page-h1">文章总目录</h1>
+      <p class="tzb-page-lead">
+        当前已正式发布 {articles.length} 篇文章，涵盖计费核算、客户端教程、故障排查、线路架构、风险防范与组合策略，可按分类或关键词检索。
+      </p>
+    </header>
+
+    <div class="tzb-filter-bar" role="region" aria-label="文章筛选">
+      <input
+        id="art-q"
+        class="tzb-input"
+        type="search"
+        placeholder="搜索标题、关键词或摘要…"
+        aria-label="搜索文章"
+        style="flex:1 1 200px;"
+      />
+      <select id="art-cat" class="tzb-select" aria-label="按分类筛选">
+        <option value="all">全部分类</option>
+        {categories.map((cat) => (
+          <option value={cat}>{cat}</option>
+        ))}
+      </select>
+      <span id="art-count" class="tzb-mono" style="font-size:0.82rem;color:var(--tzb-ink-sub);">共 {articles.length} 篇</span>
+    </div>
+
+    <div class="tzb-article-list" id="art-list">
+      {articles.map((art) => (
+        <article
+          class="tzb-article-row"
+          data-cat={art.category}
+          data-text={`${art.title} ${art.summary} ${art.primaryKeyword} ${art.secondaryKeywords.join(' ')}`.toLowerCase()}
+        >
+          <span class="tzb-article-date">{art.datePublished}</span>
+          <div style="min-width:0;">
+            <a class="tzb-article-title" href={`/articles/${art.slug}/`}>{art.title}</a>
+            <p class="tzb-article-desc">{art.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <span class="tzb-tag">{art.category}</span>
+              <span class="tzb-tag tzb-mono">约 {art.readingMinutes} 分钟</span>
+              <span class="tzb-tag tzb-mono">{art.faqs.length} 条问答</span>
+            </div>
+          </div>
+          <a class="tzb-btn tzb-btn-sm" href={`/articles/${art.slug}/`}>阅读全文</a>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const qEl = document.getElementById('art-q');
+      const catEl = document.getElementById('art-cat');
+      const countEl = document.getElementById('art-count');
+      const list = document.getElementById('art-list');
+      if (!qEl || !catEl || !list) return;
+
+      function apply() {
+        const q = qEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        let visible = 0;
+        for (const el of Array.from(list.querySelectorAll('article'))) {
+          const okCat = cat === 'all' || el.dataset.cat === cat;
+          const okQ = !q || (el.dataset.text || '').includes(q);
+          el.style.display = okCat && okQ ? '' : 'none';
+          if (okCat && okQ) visible++;
+        }
+        if (countEl) countEl.textContent = `共 ${visible} 篇`;
+      }
+
+      qEl.addEventListener('input', apply);
+      catEl.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>
