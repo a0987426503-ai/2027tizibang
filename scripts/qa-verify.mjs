@@ -60,7 +60,7 @@ const sensitiveHits = [];
 const forbiddenVisibleWords = [
   '试生产', '首轮10篇', '首批试生产', '首批10篇', '第1批', '第2批', '第3批', '第4批',
   '批次编号', '分片', 'Shard', '内部QA', '待验收', '验收中', '生产中', '草稿待发布',
-  'PASS', 'FAIL', 'BLOCKED', 'CONDITIONAL', 'TASK 01', 'TASK 02',
+  'PASS', 'FAIL', 'BLOCKED', 'CONDITIONAL', 'TASK 01', 'TASK 02', 'TASK 03', 'TASK 04',
   '@ace668811', '环球梯专题', '环球梯专栏', '环球梯专区', '永久固定榜首', '全网第一',
   '披露提示', '结算提示', '佣金回报', '八折参考额', '原价保留', 'PQhPFDhO', 'haozevpn.jlyvipaff.com',
 ];
@@ -117,8 +117,9 @@ for (const file of htmlFiles) {
   const bodyHtml = bodyMatch ? bodyMatch[0] : html;
   const bodyText = stripTags(bodyHtml);
 
+  const bodyTextForForbidden = bodyText.replaceAll('MTU 与分片问题', 'MTU_FRAG_TOPIC');
   for (const w of forbiddenVisibleWords) {
-    if (bodyText.includes(w)) {
+    if (bodyTextForForbidden.includes(w)) {
       errors.push(`Forbidden visible word "${w}" on ${route}`);
     }
   }
